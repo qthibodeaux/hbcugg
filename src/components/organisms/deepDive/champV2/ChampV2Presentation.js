@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Box, Flex, Text } from "@chakra-ui/react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Moon, Sun, X } from "lucide-react";
 import useMountEffect from "../../../../hooks/useMountEffect";
 import { ExportCardButton } from "../../stats/ExportCardButton";
 import { POSTER_W_REM, fgOf, caps, tab } from "./champV2Kit";
@@ -20,7 +20,7 @@ const fitZoom = (w, h, posterPx) => {
   return Math.max(0.28, Math.min(1, maxW / posterPx, maxH / 1220));
 };
 
-export const ChampV2Presentation = ({ pal, scheme, slides, index, onIndex, onClose }) => {
+export const ChampV2Presentation = ({ pal, scheme, onToggleScheme, slides, index, onIndex, onClose }) => {
   const fg = fgOf(pal);
   const posterPx = POSTER_W_REM * 16;
   const posterRef = useRef(null);
@@ -75,6 +75,24 @@ export const ChampV2Presentation = ({ pal, scheme, slides, index, onIndex, onClo
         </Flex>
 
         <Flex align="center" gap="0.75rem" flexShrink={0}>
+          {onToggleScheme && (
+            <Flex
+              as="button"
+              type="button"
+              onClick={onToggleScheme}
+              align="center"
+              gap="0.4rem"
+              px="0.85rem"
+              h="2.2rem"
+              borderRadius="md"
+              border={`0.0625rem solid ${fg(0.2)}`}
+              bg={fg(0.06)}
+              _hover={{ bg: fg(0.14) }}
+            >
+              {scheme === "light" ? <Moon size={15} /> : <Sun size={15} />}
+              <Text fontSize="0.8rem" fontWeight="900" {...caps}>{scheme === "light" ? "Night" : "Light"}</Text>
+            </Flex>
+          )}
           <ExportCardButton target={posterRef} filename={() => `swac-championship-v2-2026-${current.id}-${scheme}.png`} />
           <Flex
             as="button"

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { Box, Flex, Text } from "@chakra-ui/react";
-import { Check, Link2, Maximize2 } from "lucide-react";
+import { Check, Link2, Maximize2, Moon, Sun } from "lucide-react";
 import { ExportCardButton } from "../../stats/ExportCardButton";
 import { paletteOf } from "../../../molecules/export/posterPalette";
 import { useColorScheme } from "../../../../theme/colorScheme";
@@ -41,8 +41,9 @@ const Chip = ({ on, onClick, children, strong }) => (
 );
 
 export const ChampV2Dive = () => {
-  const [scheme] = useColorScheme();
+  const [scheme, setScheme] = useColorScheme();
   const pal = paletteOf(scheme);
+  const toggleScheme = () => setScheme(scheme === "light" ? "night" : "light");
   const { isMobile } = useLayoutDensity();
   const [groupId, setGroupId] = useState(CHAMP_V2_GROUPS[0].id);
   const [posterId, setPosterId] = useState(CHAMP_V2_GROUPS[0].posters[0].id);
@@ -131,7 +132,11 @@ export const ChampV2Dive = () => {
             </Chip>
           ))}
         </Flex>
-        <Flex align="center" gap={2}>
+        <Flex align="center" gap={2} wrap="wrap">
+          <Chip on={false} onClick={toggleScheme}>
+            {scheme === "light" ? <Moon size={14} /> : <Sun size={14} />}
+            {scheme === "light" ? "Night" : "Light"}
+          </Chip>
           <Chip on={false} onClick={() => setPresenting(true)}>
             <Maximize2 size={14} />
             Present
@@ -179,6 +184,7 @@ export const ChampV2Dive = () => {
         <ChampV2Presentation
           pal={pal}
           scheme={scheme}
+          onToggleScheme={toggleScheme}
           slides={slides}
           index={slideIndex}
           onIndex={setSlideIndex}
