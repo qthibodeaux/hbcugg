@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Box, Flex, Grid, Image, Text } from "@chakra-ui/react";
+import { compareVenueCapacity } from "../../../utils/venuesModel";
 
 // PageShell list region — every campus stadium as a row. Not a grid slot:
 // nineteen rows is however tall it is, and the page scrolls. Sort by
@@ -8,7 +9,7 @@ import { Box, Flex, Grid, Image, Text } from "@chakra-ui/react";
 const COLS = "2.5rem minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr) 6.5rem";
 
 const SORTS = {
-  capacity: (a, b) => (b.capacity ?? 0) - (a.capacity ?? 0),
+  capacity: compareVenueCapacity,
   name: (a, b) => a.name.localeCompare(b.name),
   team: (a, b) => (a.team?.name ?? "").localeCompare(b.team?.name ?? ""),
   state: (a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city),

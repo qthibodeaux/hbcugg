@@ -17,7 +17,7 @@ export const THEN_NOW_GROUP = {
   id: "then-now", label: "Then and now",
   posters: [
     { id: "rise-fall", chip: "Risers and fallers", tweet: "The biggest jumps and drops from last season", Poster: RiseFall },
-    { id: "team-yards", chip: "Team yards", tweet: "Alcorn nearly doubled its passing. B-CU lost more than half of its.", Poster: TeamYards },
+    { id: "team-yards", chip: "Team yards", tweet: "Alcorn nearly doubled its passing. Bethune lost more than half of its.", Poster: TeamYards },
     { id: "team-epa", chip: "Team EPA", tweet: "Which passing games actually got better", Poster: TeamEpa },
     { id: "seasons", chip: "League by season", tweet: "League passing over the last eight seasons", Poster: LeagueSeasons },
     { id: "timeline", chip: "Big timeline", tweet: "Every week of league passing since 2019", Poster: LeagueTimeline },

@@ -3,11 +3,8 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import { useAllPlayersByYear } from "../../hooks/useSWACData";
 import { buildIdentityIndex, resolveImages } from "../../utils/headshots";
 import { ExportCardButton } from "./stats/ExportCardButton";
-import { RushingPlot } from "./rushing/RushingPlot";
-import { RushingDirectionPlot } from "./rushing/RushingDirectionPlot";
-import { RushingDumbbell } from "./rushing/RushingDumbbell";
-import { RushingLine } from "./rushing/RushingLine";
-import { CHARTS, DATA, SUBTITLE } from "./rushing/rushingModel";
+import { RushingChart, RushingPoster } from "./rushing/RushingChartViews";
+import { CHARTS, DATA } from "./rushing/rushingModel";
 
 // Rushing — SWAC rushing, 2026 through Week 6. TEMPORARY tab: the backend sent
 // these charts as a one-off (src/data/swacRushing2026W6.json), and there is no
@@ -17,33 +14,6 @@ import { CHARTS, DATA, SUBTITLE } from "./rushing/rushingModel";
 // Players show their face, found by person_id; the PNG uses team marks, since
 // outside-hosted photos don't survive the capture.
 // Delete with src/components/organisms/rushing/ and the data file.
-
-const BRAND = "#A855F7";
-const POSTER = 1200;
-
-const Chart = ({ item, hover, setHover, srcsFor, poster }) => {
-  if (item.kind === "scatter" || item.kind === "bubble") {
-    return <RushingPlot id={item.id} chart={item.chart} hover={hover} setHover={setHover} srcsFor={srcsFor} />;
-  }
-  if (item.kind === "dot_plot") return <RushingDirectionPlot chart={item.chart} />;
-  if (item.kind === "dumbbell") return <RushingDumbbell chart={item.chart} leaders={item.slide.leaders} srcsFor={srcsFor} faces={!poster} />;
-  if (item.kind === "line") return <RushingLine tidbit={item.tidbit} teamId={item.teamId} />;
-  return null;
-};
-
-const RushingPoster = ({ item, posterRef }) => (
-  <Flex ref={posterRef} direction="column" w={`${POSTER}px`} h={`${POSTER}px`} bg="var(--gg-bg-primary)" color="var(--gg-ink)" px="48px" pt="44px" pb="44px" fontFamily="inherit">
-    <Flex align="center" gap="12px" mb="8px">
-      <Box w="8px" h="28px" bg={BRAND} />
-      <Text fontSize="20px" fontWeight="900" letterSpacing="0.24em" textTransform="uppercase">HBCU GRIDIRON <Text as="span" color={BRAND}>GLORY</Text></Text>
-    </Flex>
-    <Text fontSize="64px" fontWeight="900" fontStyle="italic" textTransform="uppercase" letterSpacing="-0.035em" lineHeight={0.95}>{item.title}</Text>
-    <Text fontSize="22px" fontWeight="800" color="text.secondary" mt="12px">{SUBTITLE}</Text>
-    <Box flex={1} minH={0} mt="22px" w="1104px">
-      <Chart item={item} hover={null} setHover={null} srcsFor={() => []} poster />
-    </Box>
-  </Flex>
-);
 
 const PlayerAnalyticsRushing = () => {
   const [id, setId] = useState(CHARTS[0].id);
@@ -98,7 +68,7 @@ const PlayerAnalyticsRushing = () => {
       </Flex>
 
       <Box bg="bg.secondary" border="1px solid" borderColor="line" borderRadius="lg" p={3}>
-        <Chart item={item} hover={hover} setHover={setHover} srcsFor={srcsFor} poster={false} />
+        <RushingChart item={item} hover={hover} setHover={setHover} srcsFor={srcsFor} poster={false} />
       </Box>
 
       {/* Export source: off screen, fixed size. */}

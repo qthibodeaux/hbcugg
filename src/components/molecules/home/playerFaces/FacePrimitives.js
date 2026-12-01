@@ -9,11 +9,11 @@ export const GOOD = "#22C55E";
 
 export const GOLD = "#5A9F68";
 
-export const INK = "rgba(255,255,255,0.88)";
+export const INK = "rgba(var(--gg-fg), 0.88)";
 
-export const FAINT = "rgba(255,255,255,0.14)";
+export const FAINT = "rgba(var(--gg-fg), 0.14)";
 
-export const DIM = "rgba(255,255,255,0.45)";
+export const DIM = "rgba(var(--gg-fg), 0.45)";
 
 export const PT_CSS = `
   @keyframes ptFlip { 0%, 86% { transform: rotateY(0); } 89%, 97% { transform: rotateY(180deg); } 100% { transform: rotateY(360deg); } }
@@ -73,7 +73,7 @@ export const Line = ({ cells, accent }) => (
   <Flex borderTop="0.4cqmin solid" borderColor={accent}>
     {cells.map((c) => (
       <Box key={c.label} flex={1} py="1.6cqmin" textAlign="center" borderRight="1px solid" borderColor={FAINT} _last={{ borderRight: "none" }} bg="rgba(0,0,0,0.35)">
-        <Text fontSize="5.4cqmin" fontWeight="black" fontStyle="italic" color="white" lineHeight={1}>{c.display}</Text>
+        <Text fontSize="5.4cqmin" fontWeight="black" fontStyle="italic" color="text.primary" lineHeight={1}>{c.display}</Text>
         <Micro size={2} mt="0.6cqmin">{c.label}</Micro>
       </Box>
     ))}

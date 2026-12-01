@@ -8,7 +8,7 @@ import { TEAM_ANALYTICS_UNITS, TEAM_ANALYTICS_METRICS } from "../../pages/analyt
 // Team Analytics hub queries and existing multi-season assembly orchestration.
 
 export const useTeamAnalyticsHub = () => {
-  const { data, isLoading, isError, error } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["team-analytics-hub-v2"],
     queryFn: async () => {
       const index = await file("index.json");
@@ -45,5 +45,6 @@ export const useTeamAnalyticsHub = () => {
     isLoading,
     isError,
     error,
+    refetch,
   };
 };

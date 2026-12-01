@@ -1,6 +1,7 @@
-import { fgOf, tab, rgbOf, logoOf, shortOf, caps, pct1, POSTER_W } from "./runGamePresentation";
+import { fgOf, tab, logoOf, shortOf, caps, pct1, POSTER_W } from "./runGamePresentation";
 import { Flex, Text, Box, Image, Grid } from "@chakra-ui/react";
 import { ExportWordmark } from "../../../molecules/export/ExportWordmark";
+import { buildScatterZones, ScatterZones, AverageLines } from "../../../molecules/charts/scatterZones";
 
 export const Scatter = ({ pal, side, teams, league, plays, compact }) => {
   const fg = fgOf(pal);
@@ -20,12 +21,8 @@ export const Scatter = ({ pal, side, teams, league, plays, compact }) => {
   const logo = compact ? "1.9em" : "2.3em";
   const small = { fontSize: "0.62em", fontWeight: "800", color: fg(0.45), ...tab, whiteSpace: "nowrap" };
   const title = { fontSize: "0.62em", fontWeight: "900", color: fg(0.65), textTransform: "uppercase", letterSpacing: "0.14em" };
-  const corners = [
-    { t: side.quads[0], pos: { top: "0.7em", left: "0.8em" }, color: fg(0.45) },
-    { t: side.quads[1], pos: { top: "0.7em", right: "0.8em" }, color: pal.up, align: "right" },
-    { t: side.quads[2], pos: { bottom: "0.7em", left: "0.8em" }, color: pal.down },
-    { t: side.quads[3], pos: { bottom: "0.7em", right: "0.8em" }, color: fg(0.45), align: "right" },
-  ];
+  // Exceptional / good / average / not good (molecules/charts/scatterZones.js): higher is better on offense, lower on defense.
+  const zones = buildScatterZones({ points: pts, domain: { x0, x1, y0, y1 }, to: (vx, vy) => [xPct(vx), yPct(vy)], betterX: side.low ? -1 : 1, betterY: side.low ? -1 : 1, midX: lx, midY: ly });
   return (
     <Flex>
       <Flex w="1.4em" flexShrink={0} align="center" justify="center" h={h}>
@@ -40,16 +37,10 @@ export const Scatter = ({ pal, side, teams, league, plays, compact }) => {
       </Box>
       <Box flex="1" minW={0}>
         <Box position="relative" h={h} w="100%" bg={fg(0.03)} borderLeft={`1px solid ${fg(0.18)}`} borderBottom={`1px solid ${fg(0.18)}`} overflow="hidden">
-          <Box position="absolute" left={`${cx}%`} right={0} top={0} h={`${cy}%`} bg={`rgba(${rgbOf(pal.up)}, 0.06)`} />
-          <Box position="absolute" left={0} w={`${cx}%`} bottom={0} top={`${cy}%`} bg={`rgba(${rgbOf(pal.down)}, 0.06)`} />
-          {corners.map((q) => (
-            <Text key={q.t} position="absolute" {...q.pos} textAlign={q.align ?? "left"} zIndex={1} pointerEvents="none"
-              fontSize="0.62em" fontWeight="900" color={q.color} textTransform="uppercase" letterSpacing="0.12em">{q.t}</Text>
-          ))}
+          <ScatterZones zones={zones} pal={pal} labelSize="0.62em" />
           {ticks(x0, x1).map((t) => <Box key={`gx${t}`} position="absolute" left={`${xPct(t)}%`} top={0} bottom={0} w="1px" bg={fg(0.07)} />)}
           {ticks(y0, y1).map((t) => <Box key={`gy${t}`} position="absolute" top={`${yPct(t)}%`} left={0} right={0} h="1px" bg={fg(0.07)} />)}
-          <Box position="absolute" left={`${cx}%`} top={0} bottom={0} w={0} borderLeft={`1px dashed rgba(${rgbOf(pal.brand)}, 0.7)`} />
-          <Box position="absolute" top={`${cy}%`} left={0} right={0} h={0} borderTop={`1px dashed rgba(${rgbOf(pal.brand)}, 0.7)`} />
+          <AverageLines x={cx} y={cy} pal={pal} size="0.55em" />
           {pts.map((p) => (
             <Image key={p.id} src={logoOf(p.id)} alt={shortOf(p.id)} position="absolute" w={logo} h={logo} objectFit="contain" zIndex={2}
               title={`${shortOf(p.id)} · ${p.y.toFixed(1)}% success · ${p.x.toFixed(1)}% explosive`}

@@ -10,6 +10,9 @@ import { ThreeAndOuts, ThirdAndLong } from "../../threeAndOuts/ThreeAndOuts";
 import { RunGame } from "../../runDefense/RunDefense";
 import { ExportCardButton } from "../ExportCardButton";
 import { TeamBarChart } from "../TeamBarChart";
+import { buildScatterZones, ScatterZones, AverageLines, OFF_DEF_MIXED, isOffDef } from "../../../molecules/charts/scatterZones";
+
+const ZONE_PAL = { up: "#68D391", down: "#FC8181", fg: "var(--gg-fg)" };
 
 // Existing implementation extracted along responsibility boundaries.
 
@@ -149,9 +152,9 @@ export const MapTab = ({ hub, season }) => {
     const t = 100 - ((v - yAxis.lo) / (yAxis.hi - yAxis.lo)) * 100;
     return flipY ? 100 - t : t;
   };
-  const quads = activePreset?.quadrants ?? null;
-  const cx = Number.isFinite(avgX) ? xPct(avgX) : 50;
-  const cy = Number.isFinite(avgY) ? yPct(avgY) : 50;
+  // A tinted preset has a better corner: it gets the shaded quadrants and tier lines
+  // (molecules/charts/scatterZones.js).
+  const zones = activePreset?.tint ? buildScatterZones({ points, domain: { x0: xAxis.lo, x1: xAxis.hi, y0: yAxis.lo, y1: yAxis.hi }, to: (vx, vy) => [xPct(vx), yPct(vy)], betterX: x.low ? -1 : 1, betterY: y.low ? -1 : 1, midX: avgX, midY: avgY, mixed: isOffDef(x.label, y.label) ? OFF_DEF_MIXED : null }) : [];
   const chartRef = useRef(null);
   const { isMobile: m } = useLayoutDensity();
 
@@ -375,23 +378,7 @@ export const MapTab = ({ hub, season }) => {
             </Flex>
             <Box position="relative" h="clamp(26rem, 140vw, 42rem)" w="100%" bg="line.subtle"
               borderTop="1px solid" borderBottom="1px solid" borderColor="line.strong" overflow="hidden">
-              {activePreset?.tint && (
-                <>
-                  <Box position="absolute" left={`${cx}%`} right={0} top={0} h={`${cy}%`} bg="rgba(72,187,120,0.07)" />
-                  <Box position="absolute" left={0} w={`${cx}%`} bottom={0} top={`${cy}%`} bg="rgba(239,68,68,0.07)" />
-                </>
-              )}
-              {quads && [
-                { t: quads[0], pos: { top: "0.5rem", left: "0.5rem" }, color: "text.muted" },
-                { t: quads[1], pos: { top: "0.5rem", right: "0.5rem" }, color: "#68D391", align: "right" },
-                { t: quads[2], pos: { bottom: "1.6rem", left: "0.5rem" }, color: "#FC8181" },
-                { t: quads[3], pos: { bottom: "1.6rem", right: "0.5rem" }, color: "text.muted", align: "right" },
-              ].map((q) => (
-                <Text key={q.t} position="absolute" {...q.pos} maxW="44%" textAlign={q.align ?? "left"} zIndex={1} pointerEvents="none"
-                  fontSize="0.6rem" fontWeight="900" color={q.color} textTransform="uppercase" letterSpacing="0.08em" lineHeight={1.2}>
-                  {q.t}
-                </Text>
-              ))}
+              <ScatterZones zones={zones} pal={ZONE_PAL} labelSize="0.6rem" />
               {xAxis.ticks.map((t) => (
                 <Box key={`gx-${t}`} position="absolute" left={`${xPct(t)}%`} top={0} bottom={0} w="1px"
                   bg={Math.abs(t) < 1e-9 ? "line.strong" : "line"} />
@@ -418,12 +405,7 @@ export const MapTab = ({ hub, season }) => {
                   </Text>
                 );
               })}
-              {Number.isFinite(avgX) && (
-                <Box position="absolute" left={`${xPct(avgX)}%`} top={0} bottom={0} w={0} borderLeft="1px dashed" borderColor="rgba(168,85,247,0.7)" />
-              )}
-              {Number.isFinite(avgY) && (
-                <Box position="absolute" top={`${yPct(avgY)}%`} left={0} right={0} h={0} borderTop="1px dashed" borderColor="rgba(168,85,247,0.7)" />
-              )}
+              <AverageLines x={Number.isFinite(avgX) ? xPct(avgX) : null} y={Number.isFinite(avgY) ? yPct(avgY) : null} pal={ZONE_PAL} size={m ? "0.55rem" : "0.7rem"} />
               {points.map((pt) => (
                 <Box key={pt.id} as={Link} to={`/teams/${pt.id}`} position="absolute"
                   left={`${xPct(pt.x)}%`} top={`${yPct(pt.y)}%`}
@@ -463,24 +445,8 @@ export const MapTab = ({ hub, season }) => {
           <Box flex="1" minW={0}>
             <Box position="relative" h={{ base: "340px", lg: "500px" }} w="100%" bg="line.subtle"
               borderLeft="1px solid" borderBottom="1px solid" borderColor="line.strong" overflow="hidden">
-              {/* Quadrants: best (top-right) washed green, worst (bottom-left) red. */}
-              {activePreset?.tint && (
-                <>
-                  <Box position="absolute" left={`${cx}%`} right={0} top={0} h={`${cy}%`} bg="rgba(72,187,120,0.06)" />
-                  <Box position="absolute" left={0} w={`${cx}%`} bottom={0} top={`${cy}%`} bg="rgba(239,68,68,0.06)" />
-                </>
-              )}
-              {quads && [
-                { t: quads[0], pos: { top: "10px", left: "12px" }, color: "text.muted" },
-                { t: quads[1], pos: { top: "10px", right: "12px" }, color: "#68D391", align: "right" },
-                { t: quads[2], pos: { bottom: "10px", left: "12px" }, color: "#FC8181" },
-                { t: quads[3], pos: { bottom: "10px", right: "12px" }, color: "text.muted", align: "right" },
-              ].map((q) => (
-                <Text key={q.t} position="absolute" {...q.pos} textAlign={q.align ?? "left"} zIndex={1} pointerEvents="none"
-                  fontSize="10px" fontWeight="900" color={q.color} textTransform="uppercase" letterSpacing="0.12em">
-                  {q.t}
-                </Text>
-              ))}
+              {/* Zones: exceptional / good / average / not good, on presets with a better corner. */}
+              <ScatterZones zones={zones} pal={ZONE_PAL} labelSize="11px" />
               {xAxis.ticks.map((t) => (
                 <Box key={`gx-${t}`} position="absolute" left={`${xPct(t)}%`} top={0} bottom={0} w="1px"
                   bg={Math.abs(t) < 1e-9 ? "line.strong" : "line"} />
@@ -489,12 +455,7 @@ export const MapTab = ({ hub, season }) => {
                 <Box key={`gy-${t}`} position="absolute" top={`${yPct(t)}%`} left={0} right={0} h="1px"
                   bg={Math.abs(t) < 1e-9 ? "line.strong" : "line"} />
               ))}
-              {Number.isFinite(avgX) && (
-                <Box position="absolute" left={`${xPct(avgX)}%`} top={0} bottom={0} w={0} borderLeft="1px dashed" borderColor="rgba(168,85,247,0.7)" />
-              )}
-              {Number.isFinite(avgY) && (
-                <Box position="absolute" top={`${yPct(avgY)}%`} left={0} right={0} h={0} borderTop="1px dashed" borderColor="rgba(168,85,247,0.7)" />
-              )}
+              <AverageLines x={Number.isFinite(avgX) ? xPct(avgX) : null} y={Number.isFinite(avgY) ? yPct(avgY) : null} pal={ZONE_PAL} size={m ? "0.55rem" : "0.7rem"} />
               {/* Logos only — no ring. A shadow lifts each one off the grid. */}
               {points.map((pt) => (
                 <Box key={pt.id} as={Link} to={`/teams/${pt.id}`} position="absolute"

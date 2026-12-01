@@ -1,11 +1,11 @@
-import { nameColWidth, scoreColWidth, scoreOf } from "./recapModel";
+import { nameColWidth, scoreColWidth, scoreOf, isSkipped, championsFor } from "./recapModel";
 import { Flex, Text, Box, Grid } from "@chakra-ui/react";
 import { POSTER_W, BG, INK, BRAND, GOLD, PANEL } from "./recapPresentation";
 import { posterVars } from "../../../molecules/export/posterPalette";
 import { Kick, SectionHead } from "./RecapPrimitives";
 import { MarginBoard } from "./MarginBoard";
 import { Performer, NextRow } from "./PerformerRows";
-import { Tile, RecordBook, RacePanel } from "./EventRecordPanels";
+import { Tile, RecordBook, RacePanel, ChampionsPanel } from "./EventRecordPanels";
 
 export const WeekRecapPoster = ({ recap, games = [], innerRef, scheme = "night", teamStyle = true }) => {
   const rows = recap.games ?? [];
@@ -22,9 +22,14 @@ export const WeekRecapPoster = ({ recap, games = [], innerRef, scheme = "night",
   const gamesById = Object.fromEntries(games.map((gm) => [gm.game_path_id, gm]));
   // The bottom row: the record book beside the title race.
   const BOTTOM = new Set(["performance_set", "record_book", "race"]);
-  const tiles = items.filter((it) => !BOTTOM.has(it.kind)).slice(0, 12);
+  // The twelve tiles in the backend's order. A skipped item gives up its place to the next unused one, so the
+  // grid keeps its shape and the replacements sit exactly where the dropped cards were.
+  const eligible = items.filter((it) => !BOTTOM.has(it.kind));
+  const spares = eligible.slice(12).filter((it) => !isSkipped(recap, it));
+  const tiles = eligible.slice(0, 12).map((it) => (isSkipped(recap, it) ? spares.shift() : it)).filter(Boolean);
   const records = items.filter((it) => it.kind === "record_book").slice(0, 3);
   const race = items.find((it) => it.kind === "race") ?? null;
+  const champions = championsFor(recap);
   return (
     <Flex ref={innerRef} direction="column" w={`${POSTER_W}px`} bg={BG} color={INK} style={posterVars(scheme)} px="56px" pt="36px" pb="28px" gap="18px" overflow="hidden">
       <Flex align="flex-end" justify="space-between" gap="24px">
@@ -62,10 +67,10 @@ export const WeekRecapPoster = ({ recap, games = [], innerRef, scheme = "night",
       )}
 
       {/* 1 x 2: the record book beside the title race. */}
-      {(records.length > 0 || race) && (
+      {(records.length > 0 || race || champions) && (
         <Grid templateColumns="minmax(0,1fr) minmax(0,1fr)" gap="14px" alignItems="stretch">
           {records.length > 0 ? <RecordBook items={records} /> : <Box />}
-          {race ? <RacePanel it={race} games={rows} /> : <Box />}
+          {champions ? <ChampionsPanel tiles={champions} /> : race ? <RacePanel it={race} games={rows} /> : <Box />}
         </Grid>
       )}
     </Flex>

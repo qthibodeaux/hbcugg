@@ -1,5 +1,6 @@
-import { Box, Flex, Grid, Image, Text } from "@chakra-ui/react";
-import { BURNT, FOREST, TEAL, TEAM_BY_V5, n1, shortOf } from "./ddModel";
+import { Box, Flex, Grid, Text } from "@chakra-ui/react";
+import { BURNT, FOREST, TEAL, n1 } from "./ddModel";
+import { DDTeamLabel } from "./DDTeamLabel";
 
 // Slide 6 — where 3rd down starts: each team's 3rd downs split into 1-2, 3-6
 // and 7+ to go, drawn as shares of the row, sorted by the 7+ share. The
@@ -35,10 +36,7 @@ export const DDStacked = ({ slide }) => {
           const total = c.segments.reduce((n, s) => n + (p[s.key] ?? 0), 0) || 1;
           return (
             <Grid key={p.team_id} flex={1} minH="34px" templateColumns={ROW_COLS} columnGap="14px" alignItems="center" borderBottom="1px solid rgba(var(--gg-fg), 0.05)" opacity={anyHl && !p.highlight ? 0.42 : 1}>
-              <Flex align="center" gap="10px" minW={0}>
-                <Image src={TEAM_BY_V5[p.team_id]?.logo} alt="" w="34px" h="34px" objectFit="contain" flexShrink={0} />
-                <Text fontSize="19px" fontWeight="900" color="var(--gg-ink)" textTransform="uppercase" whiteSpace="nowrap">{shortOf(p.team_id)}</Text>
-              </Flex>
+              <DDTeamLabel teamId={p.team_id} />
               <Flex h="62%" maxH="32px" borderRadius="4px" overflow="hidden">
                 {c.segments.map((s) => {
                   const share = (p[s.key] ?? 0) / total;

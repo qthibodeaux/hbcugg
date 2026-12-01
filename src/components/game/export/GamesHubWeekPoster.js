@@ -49,14 +49,25 @@ const TeamRow = ({ pal, team, score, win, played }) => {
   );
 };
 
-const GameCard = ({ pal, game }) => {
+// `onSelect(game)`, when given, makes the card a button (the Faux AI stage opens the game from it); the
+// exported image never passes it.
+const GameCard = ({ pal, game, onSelect }) => {
   const played = Boolean(game.isFinal);
   const awayWin = played && game.awayScore != null && game.homeScore != null && game.awayScore > game.homeScore;
   const homeWin = played && game.awayScore != null && game.homeScore != null && game.homeScore > game.awayScore;
   const kickoff = game.kickoffTime && game.kickoffTime !== "TBA" ? game.kickoffTime : "TBA";
   return (
-    <Flex direction="column" bg={pal.panel} px="1rem" pt="0.75rem" pb="0.75rem" gap="0.5625rem" minW={0}>
-      <Flex align="baseline" justify="space-between" gap="0.5rem">
+    <Flex
+      direction="column"
+      bg={pal.panel}
+      px="1rem"
+      pt="0.75rem"
+      pb="0.75rem"
+      gap="0.5625rem"
+      minW={0}
+      {...(onSelect ? { as: "button", type: "button", onClick: () => onSelect(game), cursor: "pointer", textAlign: "left", _hover: { outline: "0.125rem solid", outlineColor: pal.brand } } : {})}
+    >
+      <Flex align="baseline" justify="space-between" gap="0.5rem" w="full">
         <Text fontSize="0.875rem" color={`rgba(${pal.fg}, 0.65)`} {...caps}>{dayLabel(game)}</Text>
         {!played && <Text fontSize="1rem" color={pal.orange} {...caps} {...tab}>{kickoff}</Text>}
       </Flex>
@@ -68,7 +79,7 @@ const GameCard = ({ pal, game }) => {
   );
 };
 
-const Section = ({ pal, week, games, label, accent }) => (
+const Section = ({ pal, week, games, label, accent, onSelectGame }) => (
   <Box>
     <Flex align="baseline" gap="0.875rem" mb="0.75rem">
       <Text fontSize="3.375rem" fontWeight="950" fontStyle="italic" textTransform="uppercase" lineHeight={0.9} letterSpacing="-0.04em" whiteSpace="nowrap">
@@ -76,19 +87,19 @@ const Section = ({ pal, week, games, label, accent }) => (
       </Text>
     </Flex>
     <Grid templateColumns={`repeat(${colsFor(games.length)}, minmax(0, 1fr))`} gap="0.75rem">
-      {games.map((g) => <GameCard key={g.id} pal={pal} game={g} />)}
+      {games.map((g) => <GameCard key={g.id} pal={pal} game={g} onSelect={onSelectGame} />)}
     </Grid>
   </Box>
 );
 
-export const GamesHubWeekPoster = ({ pal, innerRef, season, last, next }) => (
+export const GamesHubWeekPoster = ({ pal, innerRef, season, last, next, onSelectGame }) => (
   <Flex ref={innerRef} direction="column" w={`${(POSTER_W) / 16}rem`} bg={pal.bg} color={pal.ink} px="3.5rem" pt="2.25rem" pb="2.75rem" gap="1.625rem" overflow="hidden">
     <Flex align="center" justify="space-between">
       <ExportWordmark ink={pal.ink} accent={pal.brand} size="2.125rem" />
       <Text fontSize="1.125rem" color={pal.orange} {...caps}>{season} season</Text>
     </Flex>
-    {last && <Section pal={pal} week={last.week} games={last.games} label="results" accent={pal.brand} />}
-    {next && <Section pal={pal} week={next.week} games={next.games} label="up next" accent={pal.orange} />}
+    {last && <Section pal={pal} week={last.week} games={last.games} label="results" accent={pal.brand} onSelectGame={onSelectGame} />}
+    {next && <Section pal={pal} week={next.week} games={next.games} label="up next" accent={pal.orange} onSelectGame={onSelectGame} />}
   </Flex>
 );
 

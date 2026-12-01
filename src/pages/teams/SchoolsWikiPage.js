@@ -14,12 +14,8 @@ import {
 import { SWAC, MEAC } from "../../data/wiki_data";
 import { useLayoutDensity } from "../../hooks/useLayoutDensity";
 
-// Desktop cards below all render h="full" and rely on PageShell.Slot's
-// explicit row-unit height to resolve it — reproduce that same row unit here
-// so they don't collapse when stacked in a plain auto-height column instead
-// (same fix as Teams.js/StandingsPage.js's mobile branches).
-const PAGE_SHELL_ROW_UNIT = "clamp(160px, 20vw, 260px)";
-const rowUnitHeight = (rows = 1) => (rows === 1 ? PAGE_SHELL_ROW_UNIT : `calc(${rows} * ${PAGE_SHELL_ROW_UNIT} + ${(rows - 1) * 0.25}rem)`);
+// Give the desktop directory card a definite height in the mobile stack.
+const MOBILE_DIRECTORY_HEIGHT = "clamp(160px, 20vw, 260px)";
 
 // Mobile — separate render tree, not PageShell (same architecture as every
 // other converted page). Only the banner has a mobile design so far; the
@@ -29,7 +25,7 @@ const rowUnitHeight = (rows = 1) => (rows === 1 ? PAGE_SHELL_ROW_UNIT : `calc(${
 const SchoolsWikiMobile = () => (
   <Box minH="100vh" bg="bg.primary" pt="var(--app-header-height)">
     <ConferenceWikiBanner />
-    <Box h={rowUnitHeight(1)}><WikiDirectory /></Box>
+    <Box h={MOBILE_DIRECTORY_HEIGHT}><WikiDirectory /></Box>
     <Flex direction="column" gap="0.75rem" p="0.75rem">
       <ConferencePassportCarousel />
       <ConferenceFootprint />

@@ -2270,7 +2270,7 @@ Browser checks for this batch
 
 Reviewed by **Codex (cleanup chat)** on **November 7, 2026**. Six entries were
 refactored and fourteen were reviewed and retained. Inventory claims were
-released. Browser verification is pending.
+released. The user reported that the checks passed on November 8.
 
 | Entry file | Before | After |
 |---|---:|---:|
@@ -2332,3 +2332,130 @@ Browser checks for this batch
 1. Game Center and the phone menu, plus a preview matchup and week poster.
 2. Roster line/card views and grouping, sorting and filters.
 3. Down & Distance chart switching and PNG export, plus the player Game Log.
+
+## 2026-11-08 — Twenty-file review of stats banners, school wiki and stadiums
+
+Reviewed by **Codex (cleanup chat)** on **November 8, 2026**. Ten of the next 20
+eligible entries were cleaned up and ten were retained. All 20 trace to the
+app entry. Grid Test and the Neon Glitch specimen serve the lab and design
+archive respectively. Review claims are unassigned.
+
+| Entry file | Before | After |
+|---|---:|---:|
+| src/components/molecules/maps/StateShape.js | 113 | 113 |
+| src/components/organisms/PlayerAnalyticsRushing.js | 112 | 82 |
+| src/components/organisms/wiki/WikiVariantGrid.js | 112 | 60 |
+| src/pages/GridTestPage.js | 110 | 110 |
+| src/components/molecules/stats/CountingTabRow.js | 109 | 53 |
+| src/components/organisms/stats/CountingStatsBanner.js | 109 | 58 |
+| src/utils/venuesModel.js | 109 | 111 |
+| src/pages/teams/TeamStatsPage.js | 108 | 102 |
+| src/components/organisms/TeamAnalyticsBanner.js | 107 | 63 |
+| src/components/organisms/wiki/NotableAlumniCard.js | 107 | 107 |
+| src/components/layouts/PageShell.js | 107 | 107 |
+| src/pages/coaches/coachesHubModel.js | 106 | 106 |
+| src/components/molecules/venues/VenueMapCard.js | 106 | 106 |
+| src/components/organisms/test/GamesHubNeonGlitchA.js | 104 | 104 |
+| src/components/organisms/PlayerAnalyticsBanner.js | 103 | 42 |
+| src/pages/teams/SchoolsWikiPage.js | 102 | 98 |
+| src/components/molecules/schools/CoachesHubSchoolsSection.js | 102 | 102 |
+| src/components/organisms/rushing/rushingModel.js | 102 | 102 |
+| src/components/organisms/spotlight/spotlightModel.js | 102 | 102 |
+| src/components/molecules/venues/VenueDirectoryList.js | 101 | 102 |
+
+- Counting Stats, Team Analytics and Player Analytics share the same banner
+  frame and title styling. The desktop and mobile branches keep their own
+  layout. Each caller supplies its own colors, heading details and controls.
+- Player Analytics Rushing keeps selection, roster lookup and export
+  controls in the tab. The chart dispatcher and PNG layout are in
+  RushingChartViews. Down & Distance still imports rushing team metadata,
+  so the temporary rushing model has a consumer outside the Rushing tab.
+- WikiVariantGrid owns the school card layout. WikiCtx owns the existing
+  fallback and merge policy for the production school wiki and lab. The
+  conference wiki's mobile directory now declares its single fixed height.
+- The stadium directory and venue model share the descending capacity
+  comparator. The venue name resolution and map pin logic remain separate.
+- Removed the unused CountingTabRow component and its default export after
+  tracing both counting pages to the named CountingTabGrid export.
+- The team stats season derives from football context until the user selects
+  a year. An explicit pick stays selected for that visit. The live route
+  still shows placeholder statistics across teams and seasons.
+- CoachesHubModel is used by CoachesPage. Its getMostVolatileSchools,
+  getAggressionLeaders and getRegionalPipelineSummary exports have no source
+  callers and are flagged for archive review. The Spotlight model's chartOf
+  export is also flagged. No entire file in this batch qualified for archive
+  review.
+
+Scoped ESLint and frontend-only Webpack compilation passed. Before-and-after
+checks matched in 141 cases, including 18 school wikis at both densities, all
+10 rushing views, banner controls, venue lookups and the team stats states.
+View comparisons used UI and hook stubs. The inventory reported zero source
+parse failures. Source size fell by 158 lines including support modules.
+
+Browser checks for this batch
+
+1. Team and Player Counting Stats and Team and Player Analytics banners on
+   desktop and phone, including the weekly Player Stats controls.
+2. Player Analytics Rushing chart switching and PNG export.
+3. A school wiki, the mobile conference wiki, and Stadiums capacity sort.
+
+## 2026-11-08 — Final size-ranked review of twenty app files
+
+Reviewed by **Codex (cleanup chat)** on **November 8, 2026**. Six entries
+were refactored, fourteen were retained and four supporting modules were
+reviewed with the change. All 20 entries trace to the app. The homepage
+and the Deep Dive entry and rank board with concurrent edits were left out.
+
+| Entry file | Before | After |
+|---|---:|---:|
+| src/components/organisms/downDistance/DDFieldMap.js | 101 | 99 |
+| src/components/organisms/player/PlayerCompareList.js | 101 | 101 |
+| src/components/organisms/stats/WeekLeadersTable.js | 100 | 100 |
+| src/components/organisms/wiki/FunFactsCard.js | 97 | 97 |
+| src/pages/teams/TeamSpotlightPage.js | 97 | 97 |
+| src/components/molecules/events/ThemeBoardCard.js | 96 | 96 |
+| src/pages/game-center/GamePreviewExportPage.js | 96 | 90 |
+| src/components/game/export/PreviewPoster.js | 94 | 94 |
+| src/components/molecules/events/UpNextStrip.js | 93 | 93 |
+| src/components/organisms/game-center/week/WeekCentralGameRowMobile.js | 93 | 93 |
+| src/theme/palette.css | 93 | 93 |
+| src/components/organisms/StatsBanner.js | 91 | 53 |
+| src/components/organisms/deepDive/gridPosterKit.js | 90 | 84 |
+| src/components/organisms/downDistance/DDBars.js | 90 | 88 |
+| src/components/organisms/rushing/RushingDumbbell.js | 90 | 90 |
+| src/components/molecules/schools/TeamStatsModules.js | 89 | 89 |
+| src/components/organisms/PlayersBanner.js | 88 | 88 |
+| src/components/molecules/venues/NeutralGroundsStrip.js | 86 | 86 |
+| src/pages/teams/TeamSchedulePage.js | 85 | 84 |
+| src/components/organisms/deepDive/teamProfileModel.js | 83 | 83 |
+
+- The Down & Distance field map, horizontal bars, dot strip and stacked
+  bars use one team label for the logo and site abbreviation. The small
+  stat card keeps its own label sizing.
+- Stats hub shares the desktop frame and title treatment with the counting
+  and analytics banners. Its mobile section switcher still owns navigation.
+- Deep Dive's poster name helpers share comma-name normalization. Removed
+  firstOf after finding no caller. The passing and rushing poster consumers
+  keep using person and surnameOf.
+- The team-specific schedule builds its summary band once for its two
+  layouts. The Game Center team schedule is a separate route.
+- Game Preview Export shares its loading and missing-game container and
+  reuses its matchup label across the toolbar and native share title.
+- No reviewed file qualified for archive review. The team rankings and
+  leader cards still serve the placeholder data on the team stats route.
+
+Scoped ESLint and frontend-only Webpack compilation passed. There were 69
+before-and-after checks for chart slides, banners, schedules, poster names
+and preview export, including mocked Save and Share actions and failure
+paths. The preceding batch's 141 comparisons also passed on rerun. The
+inventory reported zero parse failures. The change removes 45 source
+lines including the supporting modules.
+
+Browser checks for this batch
+
+1. Stats hub on desktop and phone, including opening the mobile section menu.
+2. Down & Distance First Snap and 4th & Short Map, plus a PNG export.
+3. A team schedule and a game preview export, including Save PNG.
+
+The next app reviews should group related files by feature. The archive
+queue needs its own entry-point and historical-use checks.

@@ -1,5 +1,6 @@
-import { Box, Flex, Grid, Image, Text } from "@chakra-ui/react";
-import { BURNT, GREEN, GREY, TEAM_BY_V5, pct0, shortOf } from "./ddModel";
+import { Box, Flex, Grid, Text } from "@chakra-ui/react";
+import { BURNT, GREEN, GREY, pct0 } from "./ddModel";
+import { DDTeamLabel } from "./DDTeamLabel";
 
 // Slide 7 — every 4th & 1 or 2, on a half field turned sideways: a lane per
 // team, the team's own goal line on the left, the opponent's 20 on the right
@@ -57,10 +58,7 @@ export const DDFieldMap = ({ slide }) => {
             const seen = {};
             return (
               <Grid key={t.team_id} flex={1} minH="34px" templateColumns={COLS} columnGap="14px" alignItems="center" borderBottom="1px solid rgba(var(--gg-fg), 0.05)">
-                <Flex align="center" gap="10px" minW={0}>
-                  <Image src={TEAM_BY_V5[t.team_id]?.logo} alt="" w="34px" h="34px" objectFit="contain" flexShrink={0} />
-                  <Text fontSize="19px" fontWeight="900" color="var(--gg-ink)" textTransform="uppercase" whiteSpace="nowrap">{shortOf(t.team_id)}</Text>
-                </Flex>
+                <DDTeamLabel teamId={t.team_id} />
                 <Box position="relative" h="100%">
                   {plays.map((p, i) => {
                     const k = Math.round(p.yards_to_goal / 2);

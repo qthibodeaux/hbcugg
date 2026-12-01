@@ -89,6 +89,9 @@ export const parseUrl = (pathname) => {
   if (parts[0] === "player-analytics") {
     return { hubId: "stats", sectionId: "player-analytics" };
   }
+  if (parts[0] === "swac-championship") {
+    return { hubId: "stats", sectionId: "deep-dive" };
+  }
 
   // Schedule
   if (parts[0] === "schedule") {

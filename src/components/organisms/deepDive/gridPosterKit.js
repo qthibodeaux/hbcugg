@@ -20,26 +20,20 @@ export const pct = (v) => (v == null ? "—" : `${Math.round(Number(v) * 100)}%`
 export const one = (v) => (v == null ? "—" : Number(v).toFixed(1));
 export const epa = (v) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Number(v)).toFixed(2)}`);
 
-// "Armstrong,McClure" and "Cornelious Brown IV" both read "C. Brown IV".
-export const person = (name) => {
+const displayName = (name) => {
   const raw = String(name ?? "").trim();
-  const full = raw.includes(",") ? raw.split(",").map((s) => s.trim()).reverse().join(" ") : raw;
+  return raw.includes(",") ? raw.split(",").map((s) => s.trim()).reverse().join(" ") : raw;
+};
+
+// Both "Brown IV,Cornelious" and "Cornelious Brown IV" read "C. Brown IV".
+export const person = (name) => {
+  const full = displayName(name);
   const first = full.split(/\s+/)[0] ?? "";
   return `${first ? `${first[0]}. ` : ""}${lastName(full)}`.trim();
 };
 
 /** The surname alone ("Brown IV"), from "Cornelious Brown IV" or "Armstrong,McClure". */
-export const surnameOf = (name) => {
-  const raw = String(name ?? "").trim();
-  return lastName(raw.includes(",") ? raw.split(",").map((s) => s.trim()).reverse().join(" ") : raw);
-};
-
-/** The given names ("Cornelious") from the same two name forms; "" when there are none. */
-export const firstOf = (name) => {
-  const raw = String(name ?? "").trim();
-  const full = raw.includes(",") ? raw.split(",").map((s) => s.trim()).reverse().join(" ") : raw;
-  return full.slice(0, full.length - surnameOf(raw).length).trim();
-};
+export const surnameOf = (name) => lastName(displayName(name));
 
 /** What a number means on these posters, by colour. Night: success rate teal, TD the
  *  secondary green. Light: the secondary (hunter) green is nearly black on the light

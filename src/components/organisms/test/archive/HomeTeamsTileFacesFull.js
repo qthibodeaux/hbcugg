@@ -17,8 +17,6 @@ import { teamLogo, teamMeta, teamName, teamShort, withAlpha } from "../../../gam
 // else is read from the item's `data`. TEAM_FACES[item.key] is the whole API.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const GOOD = "#22C55E";
-const BAD = "#EF4444";
 const GOLD = "#EAB308";
 const INK = "rgba(255,255,255,0.88)";
 const FAINT = "rgba(255,255,255,0.14)";

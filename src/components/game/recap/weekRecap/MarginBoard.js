@@ -24,6 +24,7 @@ const ratesOf = (g, gamesById) => {
   return { away: rate(g.away.team_id), home: rate(g.home.team_id) };
 };
 
+// The winner of the game is at full strength and the loser is faded, so the eye lands on who won.
 const DumbbellCell = ({ g, r, scale }) => {
   if (r.away == null || r.home == null) return <Box />;
   const awayAhead = r.away >= r.home;
@@ -35,7 +36,7 @@ const DumbbellCell = ({ g, r, scale }) => {
       {scale.ticks.map((t) => <Box key={t} position="absolute" top="-10px" bottom="-10px" w="1px" bg={fg(0.08)} style={{ left: `${axPct(t, scale)}%` }} />)}
       <Box position="absolute" top="50%" h="6px" mt="-3px" bg={brandOf(leadId)} borderRadius="3px" style={{ left: `${lo}%`, width: `${Math.max(hi - lo, 0.5)}%` }} />
       {[[g.away.team_id, r.away], [g.home.team_id, r.home]].map(([id, v]) => (
-        <Image key={id} src={teamLogo(id)} alt="" position="absolute" top="50%" w="34px" h="34px" objectFit="contain"
+        <Image key={id} src={teamLogo(id)} alt="" position="absolute" top="50%" w="34px" h="34px" objectFit="contain" opacity={id === g.winner_team_id ? 1 : 0.4}
           filter="drop-shadow(0 2px 4px rgba(0,0,0,var(--rc-shadow)))" style={{ left: `${axPct(v, scale)}%`, transform: "translate(-50%, -50%)" }} />
       ))}
     </Box>

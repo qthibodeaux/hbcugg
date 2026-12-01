@@ -11,7 +11,6 @@ export const ThenNowInfo = ({ pal, innerRef }) => {
   const fg = fgOf(pal);
   const seasons = DATA.league_seasons;
   const alcorn = teamOf("swacalc"), bcu = teamOf("swacbcu"), asu = teamOf("swacasu");
-  const gone = DATA.top15_fate.filter((r) => r.status === "not on a 2026 roster").length;
   return (
     <InfoPoster pal={pal} innerRef={innerRef} title="Who got better" accent="through the air">
       <Cols t="minmax(0,1.5fr) minmax(0,1fr)">
@@ -22,7 +21,7 @@ export const ThenNowInfo = ({ pal, innerRef }) => {
           <Panel pal={pal} kicker="League · EPA per attempt"><Line pal={pal} rows={seasons} y={(r) => r.epa} yFmt={(v) => v.toFixed(2)} xLabelOf={(r) => String(r.season).slice(2)} w={465} h={170} /></Panel>
           <Panel pal={pal} kicker="League · Yards per attempt"><Line pal={pal} rows={seasons} y={(r) => r.ypa} yFmt={(v) => v.toFixed(1)} xLabelOf={(r) => String(r.season).slice(2)} w={465} h={170} /></Panel>
           <NumberTile pal={pal} value={epa(alcorn.epa_26)} ink={pal.up} title="Alcorn: EPA per pass" text={`Up from ${alcorn.epa_25.toFixed(2)}, the best of either season.`} />
-          <NumberTile pal={pal} value={epa(bcu.epa_26)} ink={pal.down} title="B-CU: EPA per pass" text={`Down from ${bcu.epa_25.toFixed(2)}.`} />
+          <NumberTile pal={pal} value={epa(bcu.epa_26)} ink={pal.down} title="Bethune: EPA per pass" text={`Down from ${bcu.epa_25.toFixed(2)}.`} />
           <NumberTile pal={pal} value={epa(asu.epa_26)} ink={pal.down} title="Bama State: the biggest fall" text={`The best of 2025 at ${asu.epa_25.toFixed(2)}, now below zero.`} />
         </Flex>
       </Cols>

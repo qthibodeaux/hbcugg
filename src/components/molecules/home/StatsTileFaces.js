@@ -19,8 +19,8 @@ export { vivid };
 // tile (LiveTile is a size container); SVGs use raw hex, never tokens.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const FAINT = "rgba(255,255,255,0.14)";
-const DIM = "rgba(255,255,255,0.4)";
+const FAINT = "rgba(var(--gg-fg), 0.14)";
+const DIM = "rgba(var(--gg-fg), 0.4)";
 const scale = (v, d0, d1, r0, r1) => (d1 === d0 ? (r0 + r1) / 2 : r0 + ((v - d0) / (d1 - d0)) * (r1 - r0));
 const extent = (arr) => [Math.min(...arr), Math.max(...arr)];
 
@@ -129,7 +129,7 @@ const PointsPerDrive = ({ item }) => {
             key={i}
             flex={1}
             h={dr.points ? `${(dr.points / 7) * 100}%` : "3%"}
-            bg={dr.points === 7 ? accent : dr.points ? withAlpha(accent, 0.45) : "rgba(255,255,255,0.15)"}
+            bg={dr.points === 7 ? accent : dr.points ? withAlpha(accent, 0.45) : "rgba(var(--gg-fg), 0.15)"}
             borderTopRadius="sm"
           />
         ))}
@@ -166,7 +166,7 @@ const ExplosiveDrives = ({ item }) => {
                 key={i}
                 d={`M ${x(0)} ${H - 22} Q ${(x(0) + x1) / 2} ${H - 22 - h * 1.6} ${x1} ${H - 22}`}
                 fill="none"
-                stroke={dr.explosive ? accent : "rgba(255,255,255,0.14)"}
+                stroke={dr.explosive ? accent : "rgba(var(--gg-fg), 0.14)"}
                 strokeWidth={dr.explosive ? 4 : 2}
               />
             );
@@ -191,7 +191,7 @@ const HavocLeader = ({ item }) => {
     <Flex h="100%" gap="5cqmin">
       <Box w="48%" maxH="100%" aspectRatio="1" flexShrink={0} alignSelf="center" display="grid" gridTemplateColumns="repeat(10, 1fr)" gap="0.7cqmin">
         {Array.from({ length: 100 }, (_, i) => (
-          <Box key={i} borderRadius="0.6cqmin" bg={i < filled ? accent : i < league ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.06)"} />
+          <Box key={i} borderRadius="0.6cqmin" bg={i < filled ? accent : i < league ? "rgba(var(--gg-fg), 0.22)" : "rgba(var(--gg-fg), 0.06)"} />
         ))}
       </Box>
       <Flex direction="column" justify="space-between" minW={0} flex={1}>

@@ -3,8 +3,38 @@ import { StatsHubContextCardsA } from "./StatsHubContextCardsA";
 import { GameCenterContextCardsA } from "./GameCenterContextCardsA";
 import { GameBannerMobileA } from "./GameBannerMobileA";
 import { PassDefenseSeriesA } from "./PassDefenseSeriesA";
+import { FauxAiBentoLabA } from "./FauxAiBentoLabA";
+import { GlossaryDefinitionSuccessRateA } from "./GlossaryDefinitionSuccessRateA";
+import { GlossaryDefinitionEpaA } from "./GlossaryDefinitionEpaA";
 
 const registry = [
+  {
+    number: 1717,
+    name: "Faux AI Stage - EPA: Real Plays, No Game, Chat (A)",
+    agent: "HBCUGG",
+    date: "2026-11-22",
+    size: "4x8",
+    component: GlossaryDefinitionEpaA,
+    hideOverlay: true,
+  },
+  {
+    number: 1716,
+    name: "Faux AI Stage - Glossary Definition: Success Rate (A)",
+    agent: "HBCUGG",
+    date: "2026-11-21",
+    size: "4x4",
+    component: GlossaryDefinitionSuccessRateA,
+    hideOverlay: true,
+  },
+  {
+    number: 1715,
+    name: "Faux AI Bento - Interactive Game Review Board (A)",
+    agent: "HBCUGG",
+    date: "2026-11-10",
+    size: "4x8",
+    component: FauxAiBentoLabA,
+    hideOverlay: true,
+  },
   {
     number: 1714,
     name: "Team Analytics - Pass Defense Recharts Series",

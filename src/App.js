@@ -12,6 +12,8 @@ import MobileMenu from "./components/organisms/nav/MobileMenu";
 import MobileMenuErrorBoundary from "./components/organisms/nav/MobileMenuErrorBoundary";
 import Home from "./pages/Home";
 import ComponentLab from "./pages/ComponentLab";
+import FauxAiStagePage from "./pages/home/FauxAiStagePage";
+import FauxAiGptStagePage from "./pages/home/FauxAiGptStagePage";
 import PageLab from "./pages/PageLab";
 import GridTestPage from "./pages/GridTestPage";
 import Teams from "./pages/teams/Teams";
@@ -32,6 +34,7 @@ import GameBoxScorePacketLabRoute from "./pages/game-center/GameBoxScorePacketLa
 import GameTeamStatsPacketLabRoute from "./pages/game-center/GameTeamStatsPacketLabRoute";
 import GameCenterPage from "./pages/game-center/GameCenterPage";
 import GamesHubPage from "./pages/game-center/GamesHubPage";
+import WeeklySkinnyPage from "./pages/game-center/WeeklySkinnyPage";
 import GameCenterMicroHubPage from "./pages/game-center/GameCenterMicroHubPage";
 import GameCenterLayoutLabPage from "./pages/game-center/GameCenterLayoutLabPage";
 import WeekCentralPage from "./pages/game-center/WeekCentralPage";
@@ -102,6 +105,7 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/game-center" element={<GameCenterPage />} />
                 <Route path="/game-center/games" element={<GamesHubPage />} />
+                <Route path="/game-center/games/skinny" element={<WeeklySkinnyPage />} />
                 <Route path="/game-center/week" element={<WeekCentralPage />} />
                 <Route path="/game-center/week/:season/:week" element={<GameCenterMicroHubPage mode="week" />} />
                 <Route path="/game-center/conferenceslate" element={<ConferenceSlatePage />} />
@@ -153,6 +157,8 @@ function App() {
                 <Route path="/stats/team" element={<TeamCountingStatsPage />} />
                 <Route path="/stats/player" element={<PlayerCountingStatsPage />} />
                 <Route path="/stats/deep-dive" element={<DeepDiveStatsPage />} />
+                <Route path="/stats/deep-dive/:subject" element={<DeepDiveStatsPage />} />
+                <Route path="/swac-championship" element={<DeepDiveStatsPage forcedSubject="swac-championship-v2" />} />
                 <Route path="/stat-lab" element={<StatLabPage />} />
                 <Route path="/team-analytics" element={<TeamAnalyticsPage />} />
                 <Route path="/player-analytics" element={<PlayerAnalyticsPage />} />
@@ -172,6 +178,8 @@ function App() {
                 {!IS_DEMO && <Route path="/lab/tested-designs" element={<TestedDesignsPage />} />}
                 {!IS_DEMO && <Route path="/lab/grid" element={<GridTestPage />} />}
                 {!IS_DEMO && <Route path="/lab/faux-ai" element={<HomeFauxChatSection />} />}
+                {!IS_DEMO && <Route path="/lab/faux-ai-stage" element={<FauxAiStagePage />} />}
+                {!IS_DEMO && <Route path="/lab/faux-ai-gpt" element={<FauxAiGptStagePage />} />}
               </Routes>
               </RouteErrorBoundary>
             </MainLayout>

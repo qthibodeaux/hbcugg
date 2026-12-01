@@ -15,7 +15,7 @@ export const TransferImpact = ({ item }) => {
       <Flex position="relative" direction="column" h="100%" justify="space-between" p="var(--hl-pad, 5cqmin)">
         <Title color={accent}>{item.title}</Title>
         <Flex align="center" gap="3cqmin" maxW="62%">
-          <Box px="2.5cqmin" py="2cqmin" border="0.4cqmin solid" borderColor={FAINT} borderRadius="md" bg="rgba(255,255,255,0.04)" minW={0}>
+          <Box px="2.5cqmin" py="2cqmin" border="0.4cqmin solid" borderColor={FAINT} borderRadius="md" bg="bg.card" minW={0}>
             <Text fontSize="4.4cqmin" fontWeight="black" color={DIM} textTransform="uppercase" lineHeight={1} lineClamp={2}>{from.name}</Text>
             {from.tier ? <Micro size={2} mt="1cqmin">{from.tier}</Micro> : null}
           </Box>
@@ -52,11 +52,11 @@ export const Freshman = ({ item }) => {
         <Box>
           {[
             { label: teamShort(d.player.team_id), v: d.production, c: accent },
-            { label: "Freshman avg", v: d.freshman_avg, c: "rgba(255,255,255,0.25)" },
+            { label: "Freshman avg", v: d.freshman_avg, c: "rgba(var(--gg-fg), 0.25)" },
           ].map((r) => (
             <Flex key={r.label} align="center" gap="2cqmin" mt="1.6cqmin">
               <Box h="5cqmin" w={`${(r.v / max) * 70}%`} bg={r.c} borderRadius="sm" />
-              <Text fontSize="4cqmin" fontWeight="black" color="white" flexShrink={0}>{r.v}</Text>
+              <Text fontSize="4cqmin" fontWeight="black" color="text.primary" flexShrink={0}>{r.v}</Text>
             </Flex>
           ))}
         </Box>

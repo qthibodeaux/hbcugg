@@ -10,6 +10,7 @@ import { TEAM_PROFILE_POSTERS } from "./TeamProfilePosters";
 import { PENALTY_POSTERS, PEN_META } from "./PenaltyPosters";
 import { PASSING_POSTERS, PG_META } from "./PassingGridPosters";
 import { RUSHING_LANES_POSTERS, RL_META } from "./RushingLanesPosters";
+import { RANK_BOARD_POSTERS, RB_META } from "./RankBoardPosters";
 import { PassDefenseSection } from "./PassDefenseSection";
 import { PASS_DEFENSE_POSTERS, PD_META } from "./PassDefensePosters";
 
@@ -30,6 +31,7 @@ const DIVES = [
   { id: "passing", label: "SWAC passing grid", file: PG_META, slug: "swac-passing-grid", posters: PASSING_POSTERS },
   { id: "rushing", label: "SWAC rushing lanes", file: RL_META, slug: "swac-rushing-lanes", posters: RUSHING_LANES_POSTERS },
   { id: "passd", label: "Pass defense", file: PD_META, slug: "pass-defense", posters: PASS_DEFENSE_POSTERS },
+  { id: "rankboard", label: "Rank board", file: RB_META, slug: "advanced-rank-board", posters: RANK_BOARD_POSTERS },
 ];
 
 const Chip = ({ on, onClick, children }) => (
@@ -60,7 +62,7 @@ export const DeepDiveCharts = () => {
         {/* The pass-defense series as first built (stock Recharts, every PD view); kept for comparison while the house-style posters replace it. */}
         <Chip on={diveId === "pass-defense"} onClick={() => setDiveId("pass-defense")}>Pass Defense (series draft)</Chip>
       </Flex>
-      {diveId === "pass-defense" ? <PassDefenseSection pal={pal} scheme={scheme} /> : <>
+      diveId === "pass-defense" ? <PassDefenseSection pal={pal} scheme={scheme} /> : <>
       <Flex align="center" justify="space-between" gap={3} mb={5} wrap="wrap">
         <Flex gap={2} wrap="wrap">
           {dive.posters.map((p) => <Chip key={p.id} on={p.id === item.id} onClick={() => setId(p.id)}>{p.chip}</Chip>)}

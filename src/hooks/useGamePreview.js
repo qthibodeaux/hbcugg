@@ -18,7 +18,7 @@ export const gamePreviewPath = (season, gameId) => `${GAME_PREVIEW_BASE}/${seaso
 
 // The dev server answers a missing file with index.html (200), so a successful
 // status is not proof of JSON — a non-JSON body counts as missing.
-const fetchPreviewFile = async (season, gameId) => {
+export const fetchPreviewFile = async (season, gameId) => {
   const res = await fetch(gamePreviewPath(season, gameId));
   if (!res.ok) throw new Error("preview missing");
   const type = res.headers.get("content-type") ?? "";

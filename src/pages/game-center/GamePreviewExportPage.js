@@ -18,27 +18,21 @@ const GamePreviewExportPage = () => {
   const [busy, setBusy] = useState(null);
   const [error, setError] = useState(null);
 
-  if (isLoading) {
+  if (isLoading || notFound) {
     return (
       <Box bg="#08080A" minH="100vh" pt="calc(var(--app-header-height) + 2rem)" px={4}>
-        <Flex justify="center" align="center" py={20} gap={3}>
-          <Spinner color="brand.500" />
-          <Text color="text.muted">Loading preview…</Text>
-        </Flex>
-      </Box>
-    );
-  }
-  if (notFound) {
-    return (
-      <Box bg="#08080A" minH="100vh" pt="calc(var(--app-header-height) + 2rem)" px={4}>
-        <Flex justify="center" py={20}>
-          <Text color="text.muted">We couldn’t find that game on the schedule.</Text>
+        <Flex justify="center" align={isLoading ? "center" : undefined} py={20} gap={isLoading ? 3 : undefined}>
+          {isLoading && <Spinner color="brand.500" />}
+          <Text color="text.muted">{isLoading ? "Loading preview…" : "We couldn’t find that game on the schedule."}</Text>
         </Flex>
       </Box>
     );
   }
 
-  const file = `${model.date}-${teamShort(model.away.id)}-at-${teamShort(model.home.id)}-preview.png`.toLowerCase();
+  const away = teamShort(model.away.id);
+  const home = teamShort(model.home.id);
+  const matchup = `${away} at ${home}`;
+  const file = `${model.date}-${away}-at-${home}-preview.png`.toLowerCase();
 
   const run = async (label, fn) => {
     setBusy(label);
@@ -56,7 +50,7 @@ const GamePreviewExportPage = () => {
   const share = () => run("share", async () => {
     const files = [await dataUrlToFile(await toPng(ref.current), file)];
     if (navigator.canShare?.({ files })) {
-      await navigator.share({ files, title: `${teamShort(model.away.id)} at ${teamShort(model.home.id)} — game preview` });
+      await navigator.share({ files, title: `${matchup} — game preview` });
     } else {
       throw new Error("Sharing files isn't supported in this browser — use Save and post the image.");
     }
@@ -68,7 +62,7 @@ const GamePreviewExportPage = () => {
         <Box>
           <Text fontSize="xs" fontWeight="black" color="text.secondary" textTransform="uppercase" letterSpacing="0.2em">Export preview</Text>
           <Text fontSize="lg" fontWeight="black" color="text.primary" textTransform="uppercase">
-            {teamShort(model.away.id)} at {teamShort(model.home.id)}
+            {matchup}
           </Text>
         </Box>
         <Flex gap={2} flexWrap="wrap">

@@ -66,8 +66,11 @@ const TILE_CSS = `
   .hl-tile:hover .hl-tick { animation-play-state: paused; }
   .hl-pulse { animation: hlPulse 1.6s ease-in-out infinite; }
   .hl-mount { animation: hlMount 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--hl-mount-delay, 0ms); }
+  @keyframes hlNudge { 0%, 55%, 100% { transform: translateX(0); } 65% { transform: translateX(0.35em); } 75% { transform: translateX(0); } 85% { transform: translateX(0.2em); } }
+  .hl-nudge { animation: hlNudge 2.2s ease-in-out infinite; }
+  .hl-tile:hover .hl-nudge { animation-duration: 0.9s; }
   @media (prefers-reduced-motion: reduce) {
-    [class*="hl-x-"], .hl-pulse, .hl-mount { animation: none !important; }
+    [class*="hl-x-"], .hl-pulse, .hl-mount, .hl-nudge { animation: none !important; }
     .hl-prev { display: none; }
   }
 `;
@@ -135,19 +138,19 @@ export const lastName = (full) => {
 
 // ── Atoms the face builders share (all cqmin = the tile's shorter side) ──────
 
-export const Micro = ({ children, color = "rgba(255,255,255,0.5)", size = 2.8, ...rest }) => (
+export const Micro = ({ children, color = "rgba(var(--gg-fg), 0.5)", size = 2.8, ...rest }) => (
   <Text fontSize={`calc(${size}cqmin * var(--hl-boost-micro, 1))`} fontWeight="black" color={color} textTransform="uppercase" letterSpacing="0.14em" lineHeight={1.25} lineClamp={2} {...rest}>
     {children}
   </Text>
 );
 
-export const BigNumber = ({ children, color = "white", size = 14, ...rest }) => (
+export const BigNumber = ({ children, color = "text.primary", size = 14, ...rest }) => (
   <Text fontSize={`calc(${size}cqmin * var(--hl-boost-big, 1))`} fontWeight="black" fontStyle="italic" color={color} lineHeight={0.9} letterSpacing="-0.04em" fontVariantNumeric="tabular-nums" lineClamp={1} {...rest}>
     {children}
   </Text>
 );
 
-export const Headline = ({ children, color = "white", size = 5, lines = 3, ...rest }) => (
+export const Headline = ({ children, color = "text.primary", size = 5, lines = 3, ...rest }) => (
   <Text fontSize={`calc(${size}cqmin * var(--hl-boost-head, 1))`} fontWeight="black" fontStyle="italic" color={color} textTransform="uppercase" letterSpacing="-0.02em" lineHeight={1.02} lineClamp={lines} {...rest}>
     {children}
   </Text>
@@ -157,8 +160,8 @@ export const Mark = ({ logo, label, size = 10 }) =>
   logo ? (
     <Image src={logo} alt="" w={`${size}cqmin`} h={`${size}cqmin`} objectFit="contain" flexShrink={0} />
   ) : (
-    <Flex w={`${size}cqmin`} h={`${size}cqmin`} align="center" justify="center" borderRadius="md" bg="whiteAlpha.100" flexShrink={0}>
-      <Text fontSize={`${size * 0.34}cqmin`} fontWeight="black" color="whiteAlpha.700">{String(label ?? "?").slice(0, 3).toUpperCase()}</Text>
+    <Flex w={`${size}cqmin`} h={`${size}cqmin`} align="center" justify="center" borderRadius="md" bg="bg.raised" flexShrink={0}>
+      <Text fontSize={`${size * 0.34}cqmin`} fontWeight="black" color="text.secondary">{String(label ?? "?").slice(0, 3).toUpperCase()}</Text>
     </Flex>
   );
 
@@ -170,6 +173,21 @@ export const TileStyles = () => <style>{TILE_CSS}</style>;
 // tap goes right now — the face's own page (a game, a player, a school, a
 // team's profile), or the hub for a face about the whole league. It changes
 // with the face. Dark at rest, filled with the accent when the tile is hovered.
+// `solid` (opt in, the Faux AI stage): a bigger bar on top of the tile, filled with the accent, white letters,
+// and an arrow that nudges so it reads as a call to action. The home page keeps the quiet bottom bar.
+const SolidCtaBar = ({ cta, accent }) => {
+  const Icon = cta.icon;
+  return (
+    <Flex flexShrink={0} position="relative" zIndex={1} align="center" gap="0.75rem" px="1.15rem" h="3.4rem" bg={accent} color="white" borderBottom="1px solid" borderColor="line">
+      {Icon && <Box w="1.4rem" h="1.4rem" flexShrink={0}><Icon size="100%" strokeWidth={2.6} /></Box>}
+      <Text flex={1} minW={0} fontSize="1.15rem" fontWeight="black" textTransform="uppercase" letterSpacing="0.08em" lineClamp={1}>
+        {cta.label}
+      </Text>
+      <Box className="hl-nudge" w="1.5rem" h="1.5rem" flexShrink={0}><ArrowRight size="100%" strokeWidth={3} /></Box>
+    </Flex>
+  );
+};
+
 const CtaBar = ({ cta, accent, mobile }) => {
   const Icon = cta.icon;
   return (
@@ -181,12 +199,12 @@ const CtaBar = ({ cta, accent, mobile }) => {
       gap={mobile ? "0.45rem" : "0.65rem"}
       px={mobile ? "0.6rem" : "1rem"}
       h={mobile ? "2.2rem" : "2.75rem"}
-      bg="rgba(255,255,255,0.06)"
+      bg="bg.raised"
       borderTop="1px solid"
-      borderColor="whiteAlpha.100"
-      color="white"
+      borderColor="line"
+      color="text.primary"
       transition="background 0.15s"
-      _groupHover={{ bg: accent }}
+      _groupHover={{ bg: accent, color: "white" }}
     >
       {Icon && <Box w={mobile ? "0.95rem" : "1.15rem"} h={mobile ? "0.95rem" : "1.15rem"} flexShrink={0} color={accent} _groupHover={{ color: "white" }}><Icon size="100%" strokeWidth={2.5} /></Box>}
       <Text flex={1} minW={0} fontSize={mobile ? "0.72rem" : "0.9rem"} fontWeight="black" textTransform="uppercase" letterSpacing="0.08em" lineClamp={1}>
@@ -197,9 +215,13 @@ const CtaBar = ({ cta, accent, mobile }) => {
   );
 };
 
-const LiveTile = ({ href, hrefs, faces, rotateMs = 7000, transition = "slide", mountDelay = 0, accent = TILE_BRAND, variant = "standard", onClick, cta = null, ctas = null }) => {
+const LiveTile = ({ href, hrefs, faces, rotateMs = 7000, transition = "slide", mountDelay = 0, accent = TILE_BRAND, variant = "standard", onClick, cta = null, ctas = null, cycleControl = null, ctaSolid = false }) => {
   const mobile = variant === "mobile";
-  const [n, setN] = useState(0);
+  // `cycleControl`: a parent that steps several tiles together passes the face index; the tile then
+  // runs no timer of its own.
+  const controlled = cycleControl != null;
+  const [nState, setN] = useState(0);
+  const n = controlled ? cycleControl : nState;
   const count = faces.length;
   const cycle = count ? n % count : 0;
 
@@ -223,16 +245,16 @@ const LiveTile = ({ href, hrefs, faces, rotateMs = 7000, transition = "slide", m
       border={mobile ? "none" : "1px solid"}
       borderBottom="1px solid"
       borderRight="1px solid"
-      borderColor="whiteAlpha.200"
+      borderColor="line.strong"
       overflow="hidden"
       position="relative"
-      bg="#141416"
-      boxShadow={mobile ? "none" : "0 18px 40px rgba(0,0,0,0.35)"}
+      bg="bg.secondary"
+      boxShadow="none"
       transition="border-color 0.15s, transform 0.2s"
       _hover={mobile ? { textDecoration: "none" } : { borderColor: accent, transform: "translateY(-2px)", textDecoration: "none" }}
       _focusVisible={{ outline: "2px solid", outlineColor: accent, outlineOffset: "2px" }}
     >
-      {count > 1 && (
+      {count > 1 && !controlled && (
         <Box
           key={n}
           className="hl-tick"
@@ -244,6 +266,8 @@ const LiveTile = ({ href, hrefs, faces, rotateMs = 7000, transition = "slide", m
         />
       )}
 
+      {ctaSolid && (ctas?.[cycle] ?? cta) && <SolidCtaBar cta={ctas?.[cycle] ?? cta} accent={accent} />}
+
       <Flex direction="column" flex={1} minH={0} position="relative" zIndex={1} p="var(--hl-pad)">
         {count > 1 && <Box className="hl-pulse" position="absolute" top="4cqmin" right="4cqmin" w="1.8cqmin" h="1.8cqmin" borderRadius="full" bg={accent} />}
         <TileVariantContext.Provider value={variant}>
@@ -251,7 +275,7 @@ const LiveTile = ({ href, hrefs, faces, rotateMs = 7000, transition = "slide", m
         </TileVariantContext.Provider>
       </Flex>
 
-      {(ctas?.[cycle] ?? cta) && <CtaBar cta={ctas?.[cycle] ?? cta} accent={accent} mobile={mobile} />}
+      {!ctaSolid && (ctas?.[cycle] ?? cta) && <CtaBar cta={ctas?.[cycle] ?? cta} accent={accent} mobile={mobile} />}
     </Box>
   );
 };

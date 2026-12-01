@@ -2,11 +2,13 @@ import { useGamesHubData } from "../../hooks/useGamesHubData";
 import { useLayoutDensity } from "../../hooks/useLayoutDensity";
 import { useColorScheme } from "../../theme/colorScheme";
 import { useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { pickWeeks, GamesHubWeekPoster } from "../../components/game/export/GamesHubWeekPoster";
 import GamesHubBanner from "../../components/molecules/game/GamesHubBanner";
 import { GAME_CENTER_SEASONS } from "../../components/molecules/game/SeasonSelector";
 import teamsData from "../../data/teams.json";
-import { Box, Flex, Spinner } from "@chakra-ui/react";
+import { Box, Flex, Spinner, Text } from "@chakra-ui/react";
+import { Columns3 } from "lucide-react";
 import { GamesGrid } from "../../components/molecules/game/gamesGrid/GamesGrid";
 import PageShell from "../../components/layouts/PageShell";
 import { ExportCardButton } from "../../components/organisms/stats/ExportCardButton";
@@ -31,6 +33,7 @@ const GamesHubPage = () => {
   } = useGamesHubData();
 
   const { isMobile } = useLayoutDensity();
+  const navigate = useNavigate();
 
   // Quick export: last week's results and the coming week's games, as one poster.
   const [scheme] = useColorScheme();
@@ -96,7 +99,28 @@ const GamesHubPage = () => {
         ) : (
           <>
             {(weeks.last || weeks.next) && (
-              <Flex justify="flex-end" mb={2}>
+              <Flex justify="flex-end" gap={2} mb={2}>
+                <Flex
+                  as="button"
+                  type="button"
+                  onClick={() => navigate(`/game-center/games/skinny?season=${season}${weeks.last?.week ? `&week=${weeks.last.week}` : ""}`)}
+                  align="center"
+                  justify="center"
+                  gap={1.5}
+                  px={3}
+                  h="2rem"
+                  borderRadius="md"
+                  border="1px solid"
+                  borderColor="line.strong"
+                  color="text.secondary"
+                  flexShrink={0}
+                  _hover={{ bg: "line", color: "text.primary" }}
+                >
+                  <Columns3 size={14} />
+                  <Text fontSize="11px" fontWeight="900" textTransform="uppercase" letterSpacing="0.1em">
+                    Weekly Skinny
+                  </Text>
+                </Flex>
                 <ExportCardButton target={posterRef} filename={() => `games-hub-week-${weeks.next?.week ?? weeks.last?.week}-${season}-${scheme}.png`} />
               </Flex>
             )}

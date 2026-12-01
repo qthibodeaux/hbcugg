@@ -14,9 +14,9 @@ import { teamLogo, teamMeta, teamShort, withAlpha } from "../../game/export/expo
 // ─────────────────────────────────────────────────────────────────────────────
 
 const GOLD = "#5A9F68"; // the brand's secondary green (was burnt orange, then gold)
-const INK = "rgba(255,255,255,0.88)";
-const FAINT = "rgba(255,255,255,0.14)";
-const DIM = "rgba(255,255,255,0.45)";
+const INK = "rgba(var(--gg-fg), 0.88)";
+const FAINT = "rgba(var(--gg-fg), 0.14)";
+const DIM = "rgba(var(--gg-fg), 0.45)";
 
 const Title = ({ children, color = DIM, ...rest }) => <Micro color={color} size={2.6} {...rest}>{children}</Micro>;
 const colorsOf = (id) => {
@@ -36,10 +36,10 @@ const DivisionRace = ({ item }) => {
     <Flex direction="column" h="100%" gap="2cqmin">
       <Flex justify="space-between" align="baseline">
         <Title>{item.title}</Title>
-        <Text fontSize="4.6cqmin" fontWeight="black" fontStyle="italic" color="white" textTransform="uppercase">{label}</Text>
+        <Text fontSize="4.6cqmin" fontWeight="black" fontStyle="italic" color="text.primary" textTransform="uppercase">{label}</Text>
       </Flex>
       <Flex direction="column" flex={1} minH={0} justify="space-between" position="relative">
-        <Box position="absolute" right="11cqmin" top={0} bottom={0} w="0.6cqmin" bg="repeating-linear-gradient(180deg, #fff 0 1.5cqmin, transparent 1.5cqmin 3cqmin)" opacity={0.5} />
+        <Box position="absolute" right="11cqmin" top={0} bottom={0} w="0.6cqmin" bg="repeating-linear-gradient(180deg, rgba(var(--gg-fg), 1) 0 1.5cqmin, transparent 1.5cqmin 3cqmin)" opacity={0.5} />
         {rows.map((r, i) => {
           const pct = total ? r.conf_wins / total : 0;
           const accent = vivid(r.team_id);
@@ -49,7 +49,7 @@ const DivisionRace = ({ item }) => {
               <Box position="absolute" style={{ left: `calc((100% - 11cqmin) * ${pct} - 3cqmin)` }}>
                 <Mark logo={teamLogo(r.team_id)} label={teamShort(r.team_id)} size={i === 0 ? 8 : 6} />
               </Box>
-              <Text ml="auto" w="10cqmin" textAlign="right" fontSize="3cqmin" fontWeight="black" color={i === 0 ? "white" : DIM} fontVariantNumeric="tabular-nums">
+              <Text ml="auto" w="10cqmin" textAlign="right" fontSize="3cqmin" fontWeight="black" color={i === 0 ? "text.primary" : DIM} fontVariantNumeric="tabular-nums">
                 {r.conf_wins}-{r.conf_losses}
               </Text>
             </Flex>
@@ -75,7 +75,7 @@ const HotStreak = ({ item }) => {
           <Mark logo={teamLogo(d.team_id)} label={teamShort(d.team_id)} size={16} />
           <Box>
             <Title color={accent}>{item.title}</Title>
-            <Text fontSize="5cqmin" fontWeight="black" color="white" mt="1cqmin">{d.record}</Text>
+            <Text fontSize="5cqmin" fontWeight="black" color="text.primary" mt="1cqmin">{d.record}</Text>
           </Box>
         </Flex>
         <Headline size={7} lines={2}>{item.headline}</Headline>
@@ -174,26 +174,26 @@ const Rivalry = ({ item }) => {
   const ca = vivid(d.team_a);
   const cb = vivid(d.team_b);
   return (
-    <Box position="relative" h="100%" m="calc(-1 * var(--hl-pad, 5cqmin))" overflow="hidden">
+    <Box position="relative" h="100%" m="calc(-1 * var(--hl-pad, 5cqmin))" overflow="hidden" bg="bg.secondary">
       <Box position="absolute" inset={0} bg={`linear-gradient(110deg, ${withAlpha(ca, 0.35)} 0%, ${withAlpha(ca, 0.08)} 49.8%, ${withAlpha(cb, 0.08)} 50.2%, ${withAlpha(cb, 0.35)} 100%)`} />
       <Flex position="relative" direction="column" h="100%" p="var(--hl-pad, 5cqmin)" justify="space-between">
         <Box textAlign="center">
           <Title>{item.title}</Title>
-          <Text fontSize="6.4cqmin" fontWeight="black" fontStyle="italic" color="white" textTransform="uppercase" lineHeight={1} mt="1cqmin" lineClamp={1}>{d.event_name}</Text>
+          <Text fontSize="6.4cqmin" fontWeight="black" fontStyle="italic" color="text.primary" textTransform="uppercase" lineHeight={1} mt="1cqmin" lineClamp={1}>{d.event_name}</Text>
         </Box>
         <Flex align="center" justify="space-between">
           <Mark logo={teamLogo(d.team_a)} label={teamShort(d.team_a)} size={26} />
           <Flex align="baseline" gap="3cqmin">
-            <BigNumber size={20} color={d.wins_a >= d.wins_b ? "white" : DIM}>{d.wins_a}</BigNumber>
+            <BigNumber size={20} color={d.wins_a >= d.wins_b ? "text.primary" : DIM}>{d.wins_a}</BigNumber>
             <Text fontSize="7cqmin" fontWeight="black" color={DIM}>–</Text>
-            <BigNumber size={20} color={d.wins_b >= d.wins_a ? "white" : DIM}>{d.wins_b}</BigNumber>
+            <BigNumber size={20} color={d.wins_b >= d.wins_a ? "text.primary" : DIM}>{d.wins_b}</BigNumber>
           </Flex>
           <Mark logo={teamLogo(d.team_b)} label={teamShort(d.team_b)} size={26} />
         </Flex>
         <Flex justify="space-between" align="flex-end" gap="4cqmin">
           {d.last_meeting ? (
             <Box>
-              <Text fontSize="4.4cqmin" fontWeight="black" color="white">{d.last_meeting.a_score}–{d.last_meeting.b_score}</Text>
+              <Text fontSize="4.4cqmin" fontWeight="black" color="text.primary">{d.last_meeting.a_score}–{d.last_meeting.b_score}</Text>
               <Micro size={2.1}>{shortDate(d.last_meeting.date)}</Micro>
             </Box>
           ) : <Box />}

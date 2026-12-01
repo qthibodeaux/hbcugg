@@ -3,6 +3,7 @@ import { Box, Grid, Text, Image } from "@chakra-ui/react";
 import { Head, Who } from "./PosterTables";
 import { Fragment } from "react";
 import { logoOf } from "../../deepDiveModel";
+import { buildScatterZones, ScatterZonePolygons } from "../../../../molecules/charts/scatterZones";
 
 export const Dumbbell = ({ pal, rows, a, b, fmt, aLabel, bLabel, name = (r) => r.name, lowerBetter = false, rowH = 50, whoW = "330px" }) => {
   const fg = fgOf(pal);
@@ -53,7 +54,9 @@ const placeLabels = (points, logo, charW = 10.6, h = 20) => {
   });
 };
 
-export const Scatter = ({ pal, rows, x, y, xFmt, yFmt, xLabel, yLabel, label, logo = 42, h = 780, w }) => {
+// `betterX` / `betterY` (1 higher is better, -1 lower is better) turn on the exceptional / good / average / not good
+// zones (molecules/charts/scatterZones.js). A style chart (target depth, height) passes neither and gets none.
+export const Scatter = ({ pal, rows, x, y, xFmt, yFmt, xLabel, yLabel, label, logo = 42, h = 780, w, betterX = 0, betterY = 0 }) => {
   const fg = fgOf(pal);
   const W = w ?? POSTER_W - 112 - 56, H = h, L = 70, B = 44, T = 26, R = 20;
   const xs = rows.map(x), ys = rows.map(y);
@@ -65,8 +68,14 @@ export const Scatter = ({ pal, rows, x, y, xFmt, yFmt, xLabel, yLabel, label, lo
   const points = rows.map((r) => ({ r, px: px(x(r)), py: py(y(r)), text: label ? label(r) : null }));
   const spots = placeLabels(points, logo);
   const ticks = [0, 0.25, 0.5, 0.75, 1];
+  const zones = buildScatterZones({ points: rows.map((r) => ({ x: x(r), y: y(r) })), domain: { x0, x1, y0, y1 }, to: (vx, vy) => [px(vx), py(vy)], betterX, betterY, midX: (x0 + x1) / 2, midY: (y0 + y1) / 2 });
   return (
     <Box position="relative" w={`${W}px`} h={`${H}px`}>
+      {zones.length > 0 && (
+        <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}>
+          <ScatterZonePolygons zones={zones} pal={pal} labelSize={17} />
+        </svg>
+      )}
       {ticks.map((t) => {
         const vx = x0 + (x1 - x0) * t, vy = y0 + (y1 - y0) * t;
         const mid = t === 0.5;

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Box, Flex, Spinner, Text } from "@chakra-ui/react";
+import { Box, Button, Flex, Spinner, Text } from "@chakra-ui/react";
 import PageShell from "../../components/layouts/PageShell";
 import ContentContainer from "../../components/layouts/ContentContainer";
 import TeamAnalyticsBanner from "../../components/organisms/TeamAnalyticsBanner";
@@ -83,8 +83,12 @@ const TeamAnalyticsPage = () => {
   };
   // Opens on the backend's current season; the banner can pick any other.
   const [pickedSeason, setSeason] = useState(null);
-  const season = pickedSeason ?? hub.currentSeason ?? 2025;
-  const firstPair = useMemo(() => drawPair(hub.teams), [hub.teams]);
+  const requestedSeason = Number(searchParams.get("season"));
+  const season = pickedSeason ?? (hub.seasons.includes(requestedSeason) ? requestedSeason : hub.currentSeason) ?? 2025;
+  const requestedA = searchParams.get("teamA");
+  const requestedB = searchParams.get("teamB");
+  const firstPair = useMemo(() => hub.teams?.[requestedA] && hub.teams?.[requestedB] && requestedA !== requestedB
+    ? { a: requestedA, b: requestedB } : drawPair(hub.teams), [hub.teams, requestedA, requestedB]);
   const [picks, setPicks] = useState(null);
   const teamA = (picks ?? firstPair).a;
   const teamB = (picks ?? firstPair).b;
@@ -104,9 +108,12 @@ const TeamAnalyticsPage = () => {
     return (
       <Box pt="var(--app-header-height)" minH="100vh" bg="bg.primary">
         <ContentContainer py={10}>
-          <Text fontSize="sm" color="text.muted">
-            Team analytics data is not available yet.
-          </Text>
+          <Flex role={hub.isError ? "alert" : "status"} direction="column" align="flex-start" gap={3}>
+            <Text fontSize="sm" color="text.secondary">
+              {hub.isError ? "Unable to load team analytics. The data request failed." : "Team analytics data is not available yet."}
+            </Text>
+            {hub.isError && <Button size="sm" bg="brand.500" color="white" onClick={() => hub.refetch()}>Try again</Button>}
+          </Flex>
         </ContentContainer>
       </Box>
     );

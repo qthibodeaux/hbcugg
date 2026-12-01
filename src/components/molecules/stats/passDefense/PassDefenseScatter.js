@@ -1,5 +1,6 @@
 import { Box, Flex, Text } from "@chakra-ui/react";
-import { CartesianGrid, ReferenceLine, ResponsiveContainer, ScatterChart, Scatter, Tooltip, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Customized, ReferenceLine, ResponsiveContainer, ScatterChart, Scatter, Tooltip, XAxis, YAxis } from "recharts";
+import { buildScatterZones, ScatterZonePolygons } from "../../charts/scatterZones";
 import { passDefenseTeam } from "../../../../utils/passDefenseModel";
 import { formatPassDefenseValue } from "../../../../utils/passDefenseConfig";
 import { passDefenseAxis, passDefenseChartColor } from "../../../../utils/passDefensePresentation";
@@ -18,6 +19,16 @@ const TeamPoint = ({ cx, cy, payload, pal, data }) => {
       <text x={cx} y={cy + 32} textAnchor="middle" fill={pal.ink} fontSize={14} fontWeight={900} stroke={pal.panel} strokeWidth={4} paintOrder="stroke">{team.short}{unranked ? " *" : ""}</text>
     </g>
   );
+};
+
+// Both axes are "allowed" (lower is better): the exceptional / good / average / not good zones, drawn with the chart's
+// own scales (molecules/charts/scatterZones.js). The halves view (equal axes) compares two rates, so it gets none.
+const Zones = ({ xAxisMap, yAxisMap, points, xDomain, yDomain, pal }) => {
+  const xs = Object.values(xAxisMap ?? {})[0]?.scale;
+  const ys = Object.values(yAxisMap ?? {})[0]?.scale;
+  if (!xs || !ys) return null;
+  const zones = buildScatterZones({ points, domain: { x0: xDomain[0], x1: xDomain[1], y0: yDomain[0], y1: yDomain[1] }, to: (vx, vy) => [xs(vx), ys(vy)], betterX: -1, betterY: -1 });
+  return <ScatterZonePolygons zones={zones} pal={pal} labelSize={15} />;
 };
 
 export const PassDefenseScatter = ({ view, data, pal }) => {
@@ -42,6 +53,7 @@ export const PassDefenseScatter = ({ view, data, pal }) => {
             <XAxis type="number" dataKey="x" domain={xAxis.domain} ticks={xAxis.ticks} tickFormatter={(v) => formatPassDefenseValue(v)} tick={{ fill: pal.ink, fontSize: 15 }} name={view.xLabel} height={40} />
             <YAxis type="number" dataKey="y" domain={yAxis.domain} ticks={yAxis.ticks} tickFormatter={(v) => formatPassDefenseValue(v)} tick={{ fill: pal.ink, fontSize: 15 }} name={view.yLabel} width={85} />
             {view.equalAxes && <ReferenceLine segment={[{ x: shared.domain[0], y: shared.domain[0] }, { x: shared.domain[1], y: shared.domain[1] }]} stroke={pal.brand} strokeDasharray="6 5" label={{ value: "Same rate in both halves", fill: pal.brand, fontSize: 13, position: "insideTopRight" }} />}
+            {!view.equalAxes && <Customized component={(props) => <Zones {...props} points={points} xDomain={xAxis.domain} yDomain={yAxis.domain} pal={pal} />} />}
             <Tooltip content={<PassDefenseTooltip view={view} pal={pal} />} cursor={{ stroke: pal.brand, strokeDasharray: "3 3" }} />
             <Scatter data={points} shape={(props) => <TeamPoint {...props} pal={pal} data={data} />} isAnimationActive={false} />
           </ScatterChart>

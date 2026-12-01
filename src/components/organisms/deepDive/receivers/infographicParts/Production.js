@@ -32,7 +32,7 @@ export const LeadersInfo = ({ pal, innerRef }) => {
       </Cols>
       <Cols t="minmax(0,1.65fr) minmax(0,1fr)">
         <Panel pal={pal} kicker="Yards per game × value per target">
-          <Scatter pal={pal} rows={uniqueBy([...DATA.value, ...DATA.low_value], "name")} w={752} h={640} logo={34} x={(r) => r.ypg} y={(r) => r.epa} xFmt={(v) => v.toFixed(0)} yFmt={epa} xLabel="Yards per game" yLabel="EPA per target" label={(r) => lastName(r.name)} />
+          <Scatter pal={pal} rows={uniqueBy([...DATA.value, ...DATA.low_value], "name")} w={752} h={640} logo={34} betterX={1} betterY={1} x={(r) => r.ypg} y={(r) => r.epa} xFmt={(v) => v.toFixed(0)} yFmt={epa} xLabel="Yards per game" yLabel="EPA per target" label={(r) => lastName(r.name)} />
         </Panel>
         <Flex direction="column" gap="2px">
           <Panel pal={pal} kicker="The rest of the top 9">

@@ -9,12 +9,17 @@ import { backgroundOf, downloadDataUrl } from "../../game/export/exportImage";
 // inside it marked data-export-skip="true" (controls, this button) is left out.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// A picture that can't be fetched (a school site that blocks other sites) is swapped for this empty
+// pixel instead of failing the whole export; the poster keeps whatever sits behind it.
+const BLANK = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+
 export const exportCardPng = async (node, filename) => {
   const { toPng } = await import("html-to-image");
   const url = await toPng(node, {
     pixelRatio: 2,
     backgroundColor: backgroundOf(node, "#141416"),
     cacheBust: true,
+    imagePlaceholder: BLANK,
     filter: (n) => !(n instanceof HTMLElement && n.dataset.exportSkip === "true"),
   });
   downloadDataUrl(url, filename);
@@ -31,6 +36,9 @@ export const ExportCardButton = ({ target, filename, compact = false }) => {
     setBusy(true);
     try {
       await exportCardPng(target.current, typeof filename === "function" ? filename() : filename);
+    } catch (err) {
+      // html-to-image rejects with a bare Event when an image fails to load; keep it out of the overlay.
+      console.error("Export failed", err);
     } finally {
       setBusy(false);
     }

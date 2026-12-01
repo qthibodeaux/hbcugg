@@ -94,6 +94,58 @@ const wikiDataFallback = {
   alumniRoster: [],
 };
 
+export const mergeWikiData = (team, data) => ({
+  ...wikiDataFallback,
+  name: team?.name || wikiDataFallback.name,
+  shortName: team?.shortName || wikiDataFallback.shortName,
+  bannerShort: team?.bannerShort || wikiDataFallback.bannerShort,
+  mascot: team?.mascot || wikiDataFallback.mascot,
+  founded: team?.founded || wikiDataFallback.founded,
+  enrollment: team?.enrollment || wikiDataFallback.enrollment,
+  conference: team?.conference || wikiDataFallback.conference,
+  division: team?.division || wikiDataFallback.division,
+  logo: team?.logo || wikiDataFallback.logo,
+  colors: {
+    primary: team?.colors?.primary || wikiDataFallback.colors.primary,
+    secondary: team?.colors?.secondary || wikiDataFallback.colors.secondary,
+    accent: team?.colors?.accent || wikiDataFallback.colors.accent,
+  },
+  location: {
+    ...wikiDataFallback.location,
+    city: team?.city || wikiDataFallback.location.city,
+    state: team?.state || wikiDataFallback.location.state,
+    ...(data?.location || {}),
+  },
+  ...(data || {}),
+  stadium: {
+    ...wikiDataFallback.stadium,
+    name: team?.stadium || wikiDataFallback.stadium.name,
+    capacity: team?.stadiumCapacity || wikiDataFallback.stadium.capacity,
+    ...(data?.stadium || {}),
+  },
+  marching_band: {
+    ...wikiDataFallback.marching_band,
+    ...(data?.marching_band || {}),
+  },
+  gameday: {
+    ...wikiDataFallback.gameday,
+    ...(data?.gameday || {}),
+  },
+  athletics: {
+    ...wikiDataFallback.athletics,
+    ...(data?.athletics || {}),
+  },
+  history: {
+    ...wikiDataFallback.history,
+    ...data?.history,
+    briefHistory: data?.briefHistory || data?.history?.briefHistory || wikiDataFallback.history.briefHistory,
+  },
+  social: {
+    ...wikiDataFallback.social,
+    ...(data?.social || {}),
+  },
+});
+
 const WikiCtx = React.createContext(wikiDataFallback);
 
 export { WikiCtx, wikiDataFallback };

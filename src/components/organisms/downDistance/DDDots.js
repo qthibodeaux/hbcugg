@@ -1,5 +1,6 @@
-import { Box, Flex, Grid, Image, Text } from "@chakra-ui/react";
-import { PURPLE, TEAM_BY_V5, pct0, shortOf } from "./ddModel";
+import { Box, Flex, Grid, Text } from "@chakra-ui/react";
+import { PURPLE, pct0 } from "./ddModel";
+import { DDTeamLabel } from "./DDTeamLabel";
 
 // Slide 2 — 1st-down shots as a dot strip: one row per team, one dot per throw
 // of 20+ air yards, the completed ones filled. The share of the team's 1st-down
@@ -28,10 +29,7 @@ export const DDDots = ({ slide }) => {
       <Flex direction="column" flex={1} minH={0}>
         {rows.map((p) => (
           <Grid key={p.team_id} flex={1} minH="34px" templateColumns={ROW_COLS} columnGap="14px" alignItems="center" borderBottom="1px solid rgba(var(--gg-fg), 0.05)" opacity={anyHl && !p.highlight ? 0.42 : 1}>
-            <Flex align="center" gap="10px" minW={0}>
-              <Image src={TEAM_BY_V5[p.team_id]?.logo} alt="" w="34px" h="34px" objectFit="contain" flexShrink={0} />
-              <Text fontSize="19px" fontWeight="900" color="var(--gg-ink)" textTransform="uppercase" whiteSpace="nowrap">{shortOf(p.team_id)}</Text>
-            </Flex>
+            <DDTeamLabel teamId={p.team_id} />
             {/* Dots on a shared scale, so a row's length is its count. */}
             <Flex align="center" gap="0" minW={0}>
               {Array.from({ length: p.shots }, (_, i) => (

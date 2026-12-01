@@ -5,7 +5,7 @@ import { getTeamLogo, getTeamLabel, getTeamName } from "./scoreboardModel";
 
 export const ScoreboardAway = ({ isCompact, awayId, getRecordConf, getMascotLocal, getRecordOverall, awayScore, homeScore }) => (<Flex 
             align="center" 
-            gap={isCompact ? 4.5 : 8} 
+            gap={isCompact ? 3 : 5} 
             minW={0} 
             pl={{ base: 2, lg: 6 }} 
             py={2}
@@ -14,7 +14,8 @@ export const ScoreboardAway = ({ isCompact, awayId, getRecordConf, getMascotLoca
             <Image 
               src={getTeamLogo(awayId)} 
               alt="" 
-              h={isCompact ? "clamp(48px, 6.5vw, 62px)" : "clamp(80px, 9vw, 110px)"} 
+              h={isCompact ? "clamp(3rem, 6.5vw, 3.875rem)" : "clamp(5rem, 9vw, 6.875rem)"}
+              w={isCompact ? "clamp(3rem, 6.5vw, 3.875rem)" : "clamp(5rem, 9vw, 6.875rem)"}
               objectFit="contain" 
               flexShrink={0} 
             />
@@ -107,7 +108,7 @@ export const ScoreboardAway = ({ isCompact, awayId, getRecordConf, getMascotLoca
 
 export const ScoreboardHome = ({ isCompact, homeId, getRecordConf, getMascotLocal, getRecordOverall, homeScore, awayScore }) => (<Flex 
             align="center" 
-            gap={isCompact ? 4.5 : 8} 
+            gap={isCompact ? 3 : 5} 
             direction="row-reverse" 
             minW={0} 
             pr={{ base: 2, lg: 6 }} 
@@ -117,7 +118,8 @@ export const ScoreboardHome = ({ isCompact, homeId, getRecordConf, getMascotLoca
             <Image 
               src={getTeamLogo(homeId)} 
               alt="" 
-              h={isCompact ? "clamp(48px, 6.5vw, 62px)" : "clamp(80px, 9vw, 110px)"} 
+              h={isCompact ? "clamp(3rem, 6.5vw, 3.875rem)" : "clamp(5rem, 9vw, 6.875rem)"}
+              w={isCompact ? "clamp(3rem, 6.5vw, 3.875rem)" : "clamp(5rem, 9vw, 6.875rem)"}
               objectFit="contain" 
               flexShrink={0} 
             />

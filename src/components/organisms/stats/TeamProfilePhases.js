@@ -616,7 +616,8 @@ export const TeamProfilePhases = ({ season, teamId, row, vals, adv, maps, tapeRa
   );
   const total = (countingTeams ?? []).length || 18;
 
-  // Ranks over the counting export, worked out once per field and kept.
+  // Ranks over the counting export, worked out once per field and kept. A new export starts an empty cache.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const cache = useMemo(() => ({}), [countingTeams]);
   const countRank = (root, cacheKey, getter, high) => {
     const key = `${root}|${cacheKey}|${high}`;

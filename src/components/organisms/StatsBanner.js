@@ -1,13 +1,8 @@
-import { Box, Text } from "@chakra-ui/react";
-import {
-  BannerGhostWord,
-  BannerTitleArea,
-  BannerControlStrip,
-  BannerSegmentedPills,
-  BANNER_STRIP_BG,
-} from "./BannerControls";
+import { Box } from "@chakra-ui/react";
+import { BannerTitleArea, BannerSegmentedPills, BANNER_STRIP_BG } from "./BannerControls";
 import { useLayoutDensity } from "../../hooks/useLayoutDensity";
 import { MobileSectionSwitcher } from "./MobileSectionSwitcher";
+import { StatsDesktopBanner, StatsScopeHeading } from "./stats/StatsScopeBanner";
 
 // Stats hub banner — AgentDesignBible.md §2b, same construction as
 // PlayerAnalyticsBanner. Violet gradient ties every page in the Stats section
@@ -29,45 +24,12 @@ import { MobileSectionSwitcher } from "./MobileSectionSwitcher";
 
 const GRADIENT = `linear-gradient(115deg, #C084FC 0%, #6D28D9 36%, ${BANNER_STRIP_BG} 84%)`;
 
-const Title = () => (
-  <>
-    <BannerGhostWord text="NUMBERS" />
-    <Box position="relative" zIndex={1}>
-      <Text
-        fontWeight="black"
-        fontStyle="italic"
-        color="white"
-        textTransform="uppercase"
-        lineHeight={0.85}
-        letterSpacing="-0.04em"
-        fontSize="clamp(2.6rem, 7vw, 7.5rem)" whiteSpace="nowrap"
-      >
-        Stats
-      </Text>
-    </Box>
-  </>
-);
+const Title = () => <StatsScopeHeading title="Stats" ghost="NUMBERS" />;
 
-const Controls = ({ section, setSection, sections }) => (
-  <BannerSegmentedPills options={sections} value={section} onChange={setSection} />
-);
-
-const DesktopBanner = (props) => (
-  <Box
-    position="relative"
-    overflow="hidden"
-    borderRadius="2xl"
-    border="1px solid"
-    borderColor="whiteAlpha.100"
-    h="full"
-    w="full"
-    bg={GRADIENT}
-    display="flex"
-    flexDirection="column"
-  >
-    <BannerTitleArea><Title /></BannerTitleArea>
-    {props.sections?.length ? <BannerControlStrip><Controls {...props} /></BannerControlStrip> : null}
-  </Box>
+const DesktopBanner = ({ section, setSection, sections }) => (
+  <StatsDesktopBanner gradient={GRADIENT} heading={<Title />}>
+    {sections?.length ? <BannerSegmentedPills options={sections} value={section} onChange={setSection} /> : null}
+  </StatsDesktopBanner>
 );
 
 // Mobile — the Game Center mobile pattern: a title tier exactly the nav

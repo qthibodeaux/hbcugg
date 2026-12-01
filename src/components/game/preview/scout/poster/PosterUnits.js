@@ -1,9 +1,11 @@
 import { Grid, Box, Flex, Text, Image } from "@chakra-ui/react";
-import { PASS_DIRS, PASS_DEPTHS, brandOf, P_SEAM, COUNTING, GOLD, P_BG } from "../scoutPresentation";
+import { PASS_DIRS, PASS_DEPTHS, brandOf, P_SEAM, COUNTING, P_BG } from "../scoutPresentation";
 import { PKick, PChip, PBox } from "./PosterHeader";
 import { Fragment } from "react";
 import { withAlpha, teamShort, teamLogo } from "../../../export/exportData";
 import { MirrorTrack } from "../ScoutUnits";
+import { useQbMap } from "../../../../../hooks/useQbMapData";
+import { useFootballCurrentContext } from "../../../../../hooks/useFootballCurrentContext";
 
 // Full-size scout export passing grids, unit rows and player leaders.
 
@@ -39,6 +41,9 @@ const PPassGrid = ({ cells, color }) => {
 };
 
 export const PSide = ({ sd, total }) => {
+  // The quarterback's success rate comes from the published QB map; the synthetic fallback file is ignored.
+  const { currentSeason } = useFootballCurrentContext();
+  const { data: qbMap } = useQbMap(currentSeason);
   const c = brandOf(sd.team_id);
   const col = (rows, data) => (
     <Box minW={0}>
@@ -58,7 +63,8 @@ export const PSide = ({ sd, total }) => {
   );
   const qb = sd.qb;
   const l = qb?.line ?? {};
-  const ay = qb?.air_yards;
+  // The preview's own figure when it carries one (Backend Notes 2026-11-12), else the QB map's.
+  const sr = qb?.passing_success_rate ?? (qbMap && !qbMap._mock ? (qbMap.all_passers ?? qbMap.players ?? []).find((x) => x.player_id === qb?.person_id)?.success_rate : null);
   return (
     <Flex direction="column" gap="1px" bg={P_SEAM} minW={0}>
       <PBox title={`${teamShort(sd.team_id)} · season`} color={c} right={<PKick size={10} color="rgba(var(--gg-fg), 0.75)">{sd.games} G · rank of {total}</PKick>}>
@@ -66,17 +72,21 @@ export const PSide = ({ sd, total }) => {
         {col(COUNTING, sd.counting)}
       </PBox>
       {qb && (
-        <PBox title={`${teamShort(sd.team_id)} · ${qb.name}`} color={c} flex={1}
-          right={qb.air_yards?.mock ? <PKick size={10} color={GOLD}>Mock</PKick> : null}>
-          <Flex gap="14px" mb="8px">
-            {[["C/A", l.att != null ? `${l.cmp}/${l.att}` : "—"], ["Yds", l.yds ?? "—"], ["TD", l.td ?? "—"], ["INT", l.int ?? "—"], ["Sk", l.sacks ?? "—"], ["aDOT", ay?.adot != null ? ay.adot.toFixed(1) : "—"]].map(([k, v]) => (
-              <Flex key={k} align="baseline" gap="4px">
-                <Text fontSize="16px" fontWeight="900" fontFamily="mono">{v}</Text>
-                <PKick size={9}>{k}</PKick>
-              </Flex>
-            ))}
-          </Flex>
-          {qb.pass_map?.cells && <PPassGrid cells={qb.pass_map.cells} color={c} />}
+        <PBox title={`${teamShort(sd.team_id)} · ${qb.name}`} color={c} flex={1}>
+          {[
+            [["C/A", l.att != null ? `${l.cmp}/${l.att}` : "—"], ["Yds", l.yds ?? "—"], ["TD", l.td ?? "—"], ["INT", l.int ?? "—"], ["Sk", l.sacks ?? "—"]],
+            [["Y/A", l.att ? (l.yds / l.att).toFixed(1) : "—"], ["Cmp%", l.att ? `${Math.round((l.cmp / l.att) * 100)}%` : "—"], ["Pass SR", sr != null ? `${Math.round(sr * 100)}%` : "—"]],
+          ].map((row, ri) => (
+            <Flex key={ri} gap="14px" mb="8px">
+              {row.map(([k, v]) => (
+                <Flex key={k} align="baseline" gap="4px">
+                  <Text fontSize="16px" fontWeight="900" fontFamily="mono">{v}</Text>
+                  <PKick size={9}>{k}</PKick>
+                </Flex>
+              ))}
+            </Flex>
+          ))}
+          {qb.pass_map?.cells && <Box mt="1rem"><PPassGrid cells={qb.pass_map.cells} color={c} /></Box>}
         </PBox>
       )}
     </Flex>
@@ -124,14 +134,14 @@ export const PLeaders = ({ sd, max }) => {
     <PBox title={`${teamShort(sd.team_id)} · production leaders`} color={c} right={<PKick size={10} color="rgba(var(--gg-fg), 0.75)">Season</PKick>}>
       {sd.leaders.slice(0, 5).map((p, i) => (
         // Fixed narrow columns with tight gaps, so the stat line gets the rest of the row.
-        <Grid key={p.person_id} templateColumns="12px 88px 24px 84px 34px minmax(0,1fr)" alignItems="center" columnGap="6px" h="25px">
+        <Grid key={p.person_id} templateColumns="12px 88px 24px 76px 42px minmax(0,1fr)" alignItems="center" columnGap="6px" h="25px">
           <Text fontSize="13px" fontWeight="900" fontStyle="italic" color={i === 0 ? c : "rgba(var(--gg-fg), 0.45)"}>{i + 1}</Text>
           <Text fontSize="14px" fontWeight="900" whiteSpace="nowrap" overflow="hidden" textOverflow="ellipsis">{p.last_name}</Text>
           <PKick size={10}>{p.position}</PKick>
           <Box h="12px" bg="rgba(var(--gg-fg), 0.1)" borderRadius="full" overflow="hidden">
             <Box h="full" bg={c} borderRadius="full" style={{ width: `${(p.production / max) * 100}%` }} />
           </Box>
-          <Text fontSize="14px" fontWeight="900" fontFamily="mono" textAlign="right">{p.production.toFixed(1)}</Text>
+          <Text fontSize="14px" fontWeight="900" fontFamily="mono" textAlign="right" whiteSpace="nowrap">{p.production.toFixed(1)}</Text>
           <Text fontSize="12px" fontWeight="700" color="rgba(var(--gg-fg), 0.62)" fontFamily="mono" whiteSpace="nowrap" overflow="hidden" textOverflow="ellipsis">
             {(p.stats ?? []).map((st) => `${st.value} ${st.label}`).join(" · ")}
           </Text>

@@ -18,7 +18,7 @@ const LeadersTable = (props) => (
 
 const ValueScatter = (props) => (
   <RPoster {...props} title="Yards per game × EPA per target">
-    <Scatter pal={props.pal} rows={uniqueBy([...DATA.value, ...DATA.low_value], "name")} x={(r) => r.ypg} y={(r) => r.epa} xFmt={(v) => v.toFixed(0)} yFmt={(v) => epa(v)} xLabel="Yards per game" yLabel="EPA per target" label={(r) => lastName(r.name)} />
+    <Scatter pal={props.pal} rows={uniqueBy([...DATA.value, ...DATA.low_value], "name")} betterX={1} betterY={1} x={(r) => r.ypg} y={(r) => r.epa} xFmt={(v) => v.toFixed(0)} yFmt={(v) => epa(v)} xLabel="Yards per game" yLabel="EPA per target" label={(r) => lastName(r.name)} />
   </RPoster>
 );
 

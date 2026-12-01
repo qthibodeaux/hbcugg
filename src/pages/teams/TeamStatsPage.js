@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useTeam } from "../../hooks/useTeams";
 import { useFootballCurrentContext } from "../../hooks/useFootballCurrentContext";
@@ -35,14 +35,8 @@ const TeamStatsPage = () => {
   const { teamId } = useParams();
   const { data: team, isLoading } = useTeam(teamId);
   const { currentSeason, isLoading: contextLoading } = useFootballCurrentContext();
-  const [year, setYear] = useState(2025);
-
-  // Sync with global context on load
-  useEffect(() => {
-    if (!contextLoading && currentSeason) {
-      setYear(currentSeason);
-    }
-  }, [currentSeason, contextLoading]);
+  const [pickedSeason, setSeason] = useState(null);
+  const year = pickedSeason ?? currentSeason;
 
   if (isLoading || contextLoading) {
     return (
@@ -67,7 +61,7 @@ const TeamStatsPage = () => {
   return (
     <PageShell>
       <PageShell.Slot cols={4}>
-        <BannerTeamDetailPage team={team} season={year} setSeason={setYear} />
+        <BannerTeamDetailPage team={team} season={year} setSeason={setSeason} />
       </PageShell.Slot>
 
       <PageShell.Slot cols={2}>

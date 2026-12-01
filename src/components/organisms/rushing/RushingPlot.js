@@ -3,10 +3,11 @@ import { RushingPlotHover, RushingOffChart } from "./RushingPlotDetails";
 import { Box } from "@chakra-ui/react";
 import { PlotBox, RushingMarker } from "./RushingMarker";
 import { EXTRAS, TEAM_BY_V5, lastName, shortOf, tickText, ticksFor } from "./rushingModel";
+import { buildScatterZones, ScatterZonePolygons } from "../../molecules/charts/scatterZones";
 
 // Scatter and bubble: slides 1-5 and 7. One component, driven by the chart
-// object — axes with min/max/reference lines, quadrant corner labels, a y = x
-// diagonal, a reversed x axis, coloured quadrants, an off-chart strip,
+// object — axes with min/max/reference lines, the better / worse zones where a chart
+// has quadrants, a y = x diagonal, a reversed x axis, an off-chart strip,
 // highlighted points at full colour with a label and the rest muted.
 // Points are the team mark, or a player's face (`srcsFor`) when it has one.
 
@@ -14,13 +15,7 @@ export const PLOT_W = 1000;
 export const PLOT_H = 720;
 const PAD = { l: 74, r: 34, t: 58, b: 72 };
 const GREY = "rgba(var(--gg-fg), 0.42)";
-// Each quadrant its own colour: a light wash, and the corner label in the same hue.
-const QUAD = {
-  top_left: { fill: "rgba(214,190,120,0.09)", ink: "#D6BE78" },
-  top_right: { fill: "rgba(72,187,120,0.11)", ink: "#68D391" },
-  bottom_left: { fill: "rgba(229,62,62,0.10)", ink: "#FC8181" },
-  bottom_right: { fill: "rgba(99,130,190,0.10)", ink: "#93A9D6" },
-};
+const ZONE_PAL = { up: "#68D391", down: "#FC8181", fg: "var(--gg-fg)" };
 export const RushingPlot = ({ id, chart, hover = null, setHover = null, srcsFor = () => [] }) => {
   const { x: ax, y: ay } = chart;
   const left = PAD.l;
@@ -63,10 +58,10 @@ export const RushingPlot = ({ id, chart, hover = null, setHover = null, srcsFor 
   const dLo = Math.max(ax.min, ay.min);
   const dHi = Math.min(ax.max, ay.max);
 
-  // Quadrants split at the reference lines (the frame's middle where an axis has none).
-  const qx = xRef ? px(xRef.value) : (left + right) / 2;
-  const qy = yRef ? py(yRef.value) : (top + bottom) / 2;
 
+  // A chart with quadrants has a better corner (top right, after any reversed x): those get the exceptional / good /
+  // average / not good zones (molecules/charts/scatterZones.js) in place of the four quadrant washes.
+  const zones = chart.quadrants ? buildScatterZones({ points: pts, domain: { x0: ax.min, x1: ax.max, y0: ay.min, y1: ay.max }, to: (vx, vy) => [px(vx), py(vy)], betterX: flip ? -1 : 1, betterY: 1, midX: xRef ? xRef.value : (ax.min + ax.max) / 2, midY: yRef ? yRef.value : (ay.min + ay.max) / 2 }) : [];
   const hovered = hover ? pts.find((p) => p.key === hover) : null;
   const extras = EXTRAS[id] ?? [];
 
@@ -87,22 +82,13 @@ export const RushingPlot = ({ id, chart, hover = null, setHover = null, srcsFor 
               <text x={px(t)} y={bottom + 26} textAnchor="middle" fontSize="15" fontWeight="800" fill="#A1A1AA">{tickText(ax)(t)}</text>
             </g>
           ))}
-          {chart.quadrants && (
-            <g>
-              <rect x={left} y={top} width={qx - left} height={qy - top} fill={QUAD.top_left.fill} />
-              <rect x={qx} y={top} width={right - qx} height={qy - top} fill={QUAD.top_right.fill} />
-              <rect x={left} y={qy} width={qx - left} height={bottom - qy} fill={QUAD.bottom_left.fill} />
-              <rect x={qx} y={qy} width={right - qx} height={bottom - qy} fill={QUAD.bottom_right.fill} />
+          {zones.length > 0 && (
+            <g transform={`translate(${left} ${top})`}>
+              <ScatterZonePolygons zones={zones.map((z) => ({ ...z, points: z.points.map(([u, v]) => [u - left, v - top]), center: [z.center[0] - left, z.center[1] - top] }))}
+                pal={ZONE_PAL} labelSize={16} w={right - left} h={bottom - top} />
             </g>
           )}
           <rect x={left} y={top} width={right - left} height={bottom - top} fill="none" stroke="rgba(var(--gg-fg), 0.14)" />
-
-          {chart.quadrants && [
-            ["top_left", left + 12, top + 24, "start"],
-            ["top_right", right - 12, top + 24, "end"],
-            ["bottom_left", left + 12, bottom - 14, "start"],
-            ["bottom_right", right - 12, bottom - 14, "end"],
-          ].map(([k, lx, ly, anchor]) => (chart.quadrants[k] ? <text key={k} x={lx} y={ly} textAnchor={anchor} fontSize="14" fontWeight="900" fill={QUAD[k].ink}>{chart.quadrants[k]}</text> : null))}
 
           {xRef && (
             <g>

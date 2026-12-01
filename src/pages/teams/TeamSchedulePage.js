@@ -61,13 +61,14 @@ const TeamSchedulePage = () => {
       season={season}
     />
   );
+  const summary = <TeamScheduleSummaryBand team={team} season={season} setSeason={setSeason} seasonGames={seasonGames} />;
 
   // Mobile — no PageShell (desktop grid concept), no page padding, no
   // rounded corners: the band and the schedule list run edge-to-edge.
   if (isMobile) {
     return (
       <Box minH="100vh" bg="bg.primary" pt="var(--app-header-height)">
-        <TeamScheduleSummaryBand team={team} season={season} setSeason={setSeason} seasonGames={seasonGames} />
+        {summary}
         {listContent}
       </Box>
     );
@@ -75,9 +76,7 @@ const TeamSchedulePage = () => {
 
   return (
     <PageShell listContent={listContent}>
-      <PageShell.Slot cols={4}>
-        <TeamScheduleSummaryBand team={team} season={season} setSeason={setSeason} seasonGames={seasonGames} />
-      </PageShell.Slot>
+      <PageShell.Slot cols={4}>{summary}</PageShell.Slot>
     </PageShell>
   );
 };

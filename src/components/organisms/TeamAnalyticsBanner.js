@@ -1,12 +1,9 @@
-import { Box, Image, Text } from "@chakra-ui/react";
+import { Image } from "@chakra-ui/react";
 import {
-  BannerGhostWord,
-  BannerTitleArea,
-  BannerControlStrip,
   BannerDropdown,
   BANNER_STRIP_BG,
 } from "./BannerControls";
-import { useLayoutDensity } from "../../hooks/useLayoutDensity";
+import { StatsScopeBanner, StatsScopeHeading } from "./stats/StatsScopeBanner";
 
 // Team Analytics banner — AgentDesignBible.md §2b, built to match
 // StatsBanner and PlayerAnalyticsBanner so the whole Stats section reads as
@@ -28,8 +25,7 @@ import { useLayoutDensity } from "../../hooks/useLayoutDensity";
 const GRADIENT = `linear-gradient(115deg, #9333EA 0%, #3B0764 40%, ${BANNER_STRIP_BG} 84%)`;
 
 const Title = ({ logo }) => (
-  <>
-    <BannerGhostWord text="TEAMS" />
+  <StatsScopeHeading title="Team Analytics" ghost="TEAMS">
     {logo && (
       <Image
         src={logo}
@@ -43,20 +39,7 @@ const Title = ({ logo }) => (
         zIndex={0}
       />
     )}
-    <Box position="relative" zIndex={1}>
-      <Text
-        fontWeight="black"
-        fontStyle="italic"
-        color="white"
-        textTransform="uppercase"
-        lineHeight={0.85}
-        letterSpacing="-0.04em"
-        fontSize="clamp(2.6rem, 7vw, 7.5rem)" whiteSpace="nowrap"
-      >
-        Team Analytics
-      </Text>
-    </Box>
-  </>
+  </StatsScopeHeading>
 );
 
 const Controls = ({ season, setSeason, seasons, seasonDisabled }) => (
@@ -71,37 +54,10 @@ const Controls = ({ season, setSeason, seasons, seasonDisabled }) => (
   />
 );
 
-const DesktopBanner = ({ logo, ...controls }) => (
-  <Box
-    position="relative"
-    overflow="hidden"
-    borderRadius="2xl"
-    border="1px solid"
-    borderColor="whiteAlpha.100"
-    h="full"
-    w="full"
-    bg={GRADIENT}
-    display="flex"
-    flexDirection="column"
-  >
-    <BannerTitleArea><Title logo={logo} /></BannerTitleArea>
-    <BannerControlStrip><Controls {...controls} /></BannerControlStrip>
-  </Box>
+const TeamAnalyticsBanner = ({ logo, ...controls }) => (
+  <StatsScopeBanner gradient={GRADIENT} heading={<Title logo={logo} />}>
+    <Controls {...controls} />
+  </StatsScopeBanner>
 );
-
-const MobileBanner = ({ logo, ...controls }) => (
-  <Box position="relative" overflow="hidden" h="full" w="full" display="flex" flexDirection="column">
-    <Box position="relative" overflow="hidden" flex="1" minH={0} bg={GRADIENT} display="flex" flexDirection="column">
-      <BannerTitleArea><Title logo={logo} /></BannerTitleArea>
-    </Box>
-    <BannerControlStrip bg="transparent" borderTop="none"><Controls {...controls} /></BannerControlStrip>
-  </Box>
-);
-
-const TeamAnalyticsBanner = (props) => {
-  const { isMobile } = useLayoutDensity();
-  const Banner = isMobile ? MobileBanner : DesktopBanner;
-  return <Banner {...props} />;
-};
 
 export default TeamAnalyticsBanner;

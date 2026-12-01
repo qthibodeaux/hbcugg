@@ -46,6 +46,19 @@ Share the data rules and navigation across desktop, compact and phone where they
 4. Run scoped lint and check the normal `/` route in the existing dev preview. Check desktop, compact and phone widths, tile and CTA destinations, rotation and reduced motion, keyboard focus, missing images, and missing data. Spot-check any other route that shares a changed primitive. The normal `npm run build` also syncs data, so use the repo’s frontend-only checks when validating code in isolation.
 5. In the handoff, list the changed sections, which files own their data and rendering, any intentional behavior changes, archive candidates, and what was verified in the browser.
 
+## November 24, 2026 · Maintenance checkpoint
+
+The same ownership rules apply to Faux AI work: stage pages compose the workspace; section components render and own their controls; shared hooks own data access; pure interpreters/models own request and entity rules. File length prompts a responsibility review, not automatic splitting or deletion.
+
+Use `npm run lint` for the full frontend check. It fails on errors or warnings and does not run the data sync or backend builders. Scoped lint remains useful during implementation, but does not establish repository-wide cleanliness.
+
+Final verification for this pass: full-source `eslint src --max-warnings 0` passed with zero errors and warnings. This was a lint/ownership review, not a browser regression or full structural refactor.
+
+- **Lint baseline:** full ESLint scan of 1,466 source files found zero errors and three `no-unused-vars` warnings. The homepage/chat/Bento scoped scan was clean. Unused declarations in the two Weekly Skinny collector files were removed; no rendered content, exports or data contracts were changed. Old `eslint_out*` files are historical artifacts, not the current diagnostic source.
+- **Duplication review:** both `/lab/faux-ai-stage` and `/lab/faux-ai-gpt` are routed. Their `fauxAiBento` / `fauxAiGpt` component trees have 36 matching JavaScript filenames; 25 are byte-identical, totaling 5,037 physical lines at review time. This is maintenance risk, not evidence that either experiment is dead. Confirm the intended independent visual experiment before consolidating; preserve both routes. Share stable domain models and capability rules first, and keep genuinely different visual variants separate.
+- **Review candidates:** `HomeFauxChatSection.js` (~1,958 lines) mixes rehearsal UI and interaction responsibilities; `fauxAiEngine.js` (~2,067) merits review of parsing/entity responsibilities; the dictionary (~1,876) is a data registry and should not be split merely for length. `FauxAiScoringSpotlight.js` (~826) mixes entity views, remote controls and selected state. The stage pages (~366 each) mix async request orchestration, navigation and composition. Counts are a dated snapshot, not audited defects.
+- **Next sequence:** agree the shared selected-context contract in the coordination file; isolate pure scope/navigation snapshots; separate request/data orchestration from stage composition; then extract cohesive spotlight views where needed. Preserve current breadcrumb/filter behavior and existing React Query keys. Do one boundary at a time, verify its consumers, and update ownership notes. Avoid parallel engines, copied domain models, pass-through-only files, warning suppressions, or broad visual refactors as cleanup.
+
 ## Repo references
 
 - Workspace rules, Component Lab workflow and encoding. [AGENTS.md](../../../../AGENTS.md)

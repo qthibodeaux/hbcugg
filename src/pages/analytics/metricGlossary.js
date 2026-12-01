@@ -3,10 +3,8 @@
 // The Glossary tab renders this; every tooltip on the site reads from it. Add
 // a term once and it shows up in both.
 //
-// DEFINITIONS: where GameOnPaper defines a term we also carry, their wording
-// is used verbatim and marked `source: "gop"` — there is no reason to invent
-// a second definition of success rate. Terms they don't cover are ours,
-// marked `source: "ours"`.
+// Published metric definitions take precedence for the measures we compute.
+// Other entries retain their attributed source.
 //
 // ONE MAPPING TO WATCH: GOP's "Stop Rate" is a DRIVE stat (drives ending in a
 // punt or turnover). Ours is a RUSHING stat, so it maps to their "Stopped
@@ -35,10 +33,21 @@ const E = (term, def, opts = {}) => ({
 
 export const GLOSSARY = [
   // ── The core ideas ────────────────────────────────────────────────────────
-  E("Expected Points Added", "The change in expected points caused by one play, based on down, distance, field position, and time.", {
+  E("Expected Points Added", "EPA measures how much a play improves or worsens the offense’s scoring outlook. Expected Points is the estimated scoring value of a football situation, including down, yards needed and field position. EPA measures how that value changes because of the play.", {
     source: "gop", status: "real", aliases: ["epa"],
+    short: "EPA",
     formula: "EPA = expected points after − expected points before",
     math: { expr: "EP after − EP before" },
+    examples: [
+      "Positive EPA helps the offense; negative EPA favors the defense.",
+      "A gain can still have negative EPA if using a down leaves the offense in a worse situation.",
+    ],
+    learnMore: [
+      { id: "baseline", label: "Where do Expected Points come from?", text: "A model uses historical football data to estimate the net scoring value of a situation. Down, distance and field position help describe it; other inputs depend on the model. An expectation can be a decimal or negative. It is not points already scored, a guarantee of a score, or a probability of winning." },
+      { id: "gains", label: "Why can gaining yards lose value?", text: "The offense uses a down on each play. A gain that falls short can leave it in a worse situation, especially when third down becomes fourth down. Converting earns a fresh set of downs. The play’s published EPA reflects the full situation, not yardage alone." },
+      { id: "defense", label: "How do I read defensive EPA?", text: "For defensive EPA allowed, lower is better. Negative EPA means the opposing offense lost scoring value on the play; positive means it gained value. A chart of value created by the defense may reverse those signs, so always read the label." },
+      { id: "limits", label: "What does EPA leave out?", text: "EPA values the outcome of the whole play. It does not isolate how much credit belongs to the passer, receiver or blocking. Raw EPA also does not automatically adjust for opponent strength. Score, clock and late-game context still matter when interpreting a performance." },
+    ],
   }),
   E("EPA / Play", "Total expected points added divided by plays, to measure offensive and defensive efficiency.", {
     source: "gop", status: "real", aliases: ["epa / play", "epa/play"],
@@ -58,18 +67,37 @@ export const GLOSSARY = [
   E("EPA / Drive", "Expected points added per possession.", {
     status: "real", family: "scoring", aliases: ["epa / drive"],
   }),
-  E("Success Rate", "A play with positive EPA; success rate measures the share of plays achieving this threshold.", {
-    source: "gop", metric: "rushing.successRate",
-    math: { num: "plays with EPA > 0", den: "all plays" },
-    aliases: ["success rate", "offense success", "defense success", "rush success", "rush success allowed"],
+  E("Success Rate", "The share of plays gaining at least 50% of the yards needed on first down, 70% on second down, and 100% on third or fourth down.", {
+    source: "ours", metric: "rushing.successRate",
+    short: "SR%",
+    definitionSource: "Published Team Analytics advanced notes and hub metric definitions",
+    formula: "Success rate = successful plays / eligible plays × 100%",
+    math: { num: "successful plays", den: "eligible plays" },
+    examples: ["On 1st and 10, a gain of 5 yards is successful.", "On 2nd and 10, a gain of 7 yards is successful.", "On 3rd and 4, a gain of 3 yards is unsuccessful."],
+    aliases: ["success rate", "sr", "sr%", "sucess rate", "succes rate", "offense success", "defense success", "rush success", "rush success allowed"],
   }),
-  E("Explosiveness", "Pass plays gaining over 2.4 EPA or rush plays over 1.8 EPA; explosiveness is the share of plays exceeding these thresholds.", {
-    source: "gop", status: "real", aliases: ["explosive rate", "explosive play", "explosiveness"],
-    metric: "passing.explosiveRate",
+  E("Net Success Rate", "A team's offensive success rate minus the success rate it allows on defense. A positive value means its offense succeeds more often than opposing offenses do against its defense.", {
+    source: "ours",
+    short: "Net SR",
+    definitionSource: "Team Analytics net_success axis, using published offense and defense success_rate",
+    math: { expr: "offensive success rate − defensive success rate allowed" },
+    examples: ["If the offense succeeds on 45% of plays and the defense allows 38%, net success rate is +7 percentage points."],
+    aliases: ["net success rate", "net success", "net sr", "net sr%"],
   }),
-  E("Havoc Rate", "The share of a defense's plays on which it either recorded a tackle for loss, forced a fumble or defensed a pass.", {
-    source: "gop", status: "real", family: "defense", aliases: ["havoc"],
-    math: { num: "TFL + FF + passes defensed", den: "all plays" },
+  E("Explosiveness", "Average expected points added on successful plays.", {
+    source: "ours", status: "real", aliases: ["explosiveness"],
+    definitionSource: "Published Team Analytics advanced notes",
+    math: { num: "EPA on successful plays", den: "successful plays" },
+  }),
+  E("Explosive Play Rate", "The share of eligible plays that gain at least 12 yards on a run or 16 yards on a pass.", {
+    source: "ours", status: "real", aliases: ["explosive rate", "explosive play", "explosive play rate"],
+    definitionSource: "Published Team Analytics advanced notes",
+    math: { num: "explosive plays", den: "eligible plays" },
+  }),
+  E("Havoc Rate", "The share of plays with a tackle for loss, sack, forced fumble, pass defensed, or interception. A play with multiple havoc events counts once.", {
+    source: "ours", status: "real", family: "defense", aliases: ["havoc"],
+    definitionSource: "Published Team Analytics advanced notes",
+    math: { num: "plays with at least one havoc event", den: "eligible plays" },
   }),
   E("Front-Seven Havoc", "Havoc plays made by the defensive line and linebackers.", {
     status: "real", family: "defense", aliases: ["front-seven havoc"],
@@ -111,7 +139,7 @@ export const GLOSSARY = [
   E("Open-Field Yards", "Rushing yards earned more than 10 yards past the line — the back beating the secondary.", {
     status: "real", family: "rushing", aliases: ["open field", "open-field yards"],
   }),
-  E("TFL Rate", "Runs losing yardage. Worth knowing: in this league, forcing more run TFLs correlates slightly negatively with winning.", {
+  E("TFL Rate", "The share of carries stopped for a loss of yardage.", {
     family: "rushing", metric: "rushing.tflRate", aliases: ["tfl rate"],
   }),
   E("Yards / Carry", "Rushing yards per attempt.", { family: "rushing", tier: "box", aliases: ["yards / carry", "avg"] }),

@@ -58,6 +58,38 @@ export const nameColWidth = (players) => Math.ceil(Math.max(0, ...players.map((p
 ))) + 6);
 
 // A performer's number: PAR, the figure the backend ranks the set by (Week 10 on).
+// Editorial calls: items the host chose not to feature, by recap ("season-week") and item id. The tiles then
+// fill from the next items in the backend's order. Item ids are per file, so a skip never carries to another week.
+const EDITORIAL_SKIPS = {
+  // Week 11: DSU's goal-line stand came in a loss, and PVAMU already has its walk-off card.
+  "2026-11": ["situational-15", "game_result-17"],
+  // Week 12: FAMU vs BCU already has Defense Came Up Big (and two record book lines), so its crowd and Won It Anyway tiles give way.
+  "2026-12": ["crowd-13", "game_result-17"],
+};
+
+// HOT EDIT (2026-11-23): the title race section should be dynamic (the backend's `race` item, or the standings
+// once a race is decided). Every 2026 race is decided, so from Week 12 the section is the champions, typed in here
+// from the Game Center hub standings (game_center_hub_2026.json, Nov 22). Replace with real data when we build the
+// dynamic version; see src/pages/game-center/md/Week Recap Title Race Note 2026-11-23.md.
+const CHAMPIONS = {
+  2026: {
+    fromWeek: 12,
+    tiles: [
+      { label: "SWAC East", team_id: "swacaamu", record: "9-3", conference_record: "6-2" },
+      { label: "SWAC West", team_id: "swacpvamu", record: "7-5", conference_record: "6-2" },
+      { label: "MEAC", team_id: "meacscsu", record: "10-2", conference_record: "5-0" },
+      { label: "SWAC Championship", matchup: ["swacaamu", "swacpvamu"] },
+    ],
+  },
+};
+
+export const championsFor = (recap) => {
+  const c = CHAMPIONS[recap?.season];
+  return c && Number(recap?.week) >= c.fromWeek ? c.tiles : null;
+};
+
+export const isSkipped = (recap, item) => (EDITORIAL_SKIPS[`${recap?.season}-${recap?.week}`] ?? []).includes(item?.id);
+
 export const scoreOf = (p) => Number(p?.par);
 
 export const scoreColWidth = (players) => Math.ceil(Math.max(0, ...players.map((p) => textWidth(scoreOf(p).toFixed(1), "900 38px", 0, 38))) + 4);

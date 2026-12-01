@@ -1,6 +1,10 @@
 # Source Cleanup Inventory
 
-Snapshot: 2026-11-07. Companion to [CLEANUP_MAP.md](CLEANUP_MAP.md).
+## November 24, 2026 · Narrow lint pass
+
+Completed by Codex chat/data agent; active ownership released. Removed only unused declarations in `src/components/game/export/WeeklySkinnyCollectorStrip.js` (`MiniBoxScore`, `margin`) and `WeeklySkinnyW12CollectorStrip.js` (`inkFor`). Existing renderers and exports stay unchanged. Full-source baseline: 1,466 files, zero errors, three unused-variable warnings. Final full-source `eslint src --max-warnings 0` passed with zero errors and warnings. Added the same check as `npm run lint`; no data-sync or backend build ran. This note does not refresh the historical inventory below or claim ownership of the visual work.
+
+Snapshot: 2026-11-08. Companion to [CLEANUP_MAP.md](CLEANUP_MAP.md).
 
 Scope: all .js/.jsx/.ts/.tsx/.css files under src, including labs, archives, fixtures and tests. JSON data, public assets, scripts, dependencies and build output are excluded. Counts measure physical lines after trailing whitespace is trimmed; they are not executable-code counts.
 
@@ -8,7 +12,7 @@ A review status describes work in this chat only. Other agents may have reviewed
 
 Importers counts distinct src files with resolvable relative static imports, re-exports, literal require or literal dynamic imports. It is NOT entry-point reachability or proof of live/dead code. It excludes nonliteral imports, external tooling and documentation references. CSS has no parsed outbound imports. Zero does not authorize deletion.
 
-Files: 1,343. Lines: 180,468. Source parse failures: 0.
+Files: 1,349. Lines: 181,463. Source parse failures: 0.
 
 Review dates record the last inspection/refactor in this chat, at the depth stated in Review status. They do not imply a full audit. Active owner is a temporary edit claim, separate from historical reviewer; Unassigned does not mean the file is safe to edit without checking current work.
 
@@ -19,9 +23,9 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/pages/teams/models/fullRosterModel.js](<src/pages/teams/models/fullRosterModel.js>) | 25 | 1 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/analytics/ratingLab/presets.js](<src/pages/analytics/ratingLab/presets.js>) | 82 | 1 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/analytics/ratingLab/scoring.js](<src/pages/analytics/ratingLab/scoring.js>) | 116 | 1 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/pages/home/chat/fauxAiDictionary.js](<src/pages/home/chat/fauxAiDictionary.js>) | 963 | 2 | Not reviewed | Yes | - | - | Unassigned | Reachable |
-| [src/pages/home/chat/fauxAiEngine.js](<src/pages/home/chat/fauxAiEngine.js>) | 1291 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
-| [src/pages/home/chat/HomeFauxChatSection.js](<src/pages/home/chat/HomeFauxChatSection.js>) | 1263 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/pages/home/chat/fauxAiDictionary.js](<src/pages/home/chat/fauxAiDictionary.js>) | 1072 | 2 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/pages/home/chat/fauxAiEngine.js](<src/pages/home/chat/fauxAiEngine.js>) | 1453 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/pages/home/chat/HomeFauxChatSection.js](<src/pages/home/chat/HomeFauxChatSection.js>) | 1407 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
 | [src/pages/teams/models/rosterHub/documentModel.js](<src/pages/teams/models/rosterHub/documentModel.js>) | 120 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/teams/models/rosterHub/rollupModel.js](<src/pages/teams/models/rosterHub/rollupModel.js>) | 119 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/teams/models/rosterHub/rosterPresentation.js](<src/pages/teams/models/rosterHub/rosterPresentation.js>) | 66 | 3 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -37,7 +41,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/pages/analytics/playerAnalytics/playerAnalyticsConfig.js](<src/pages/analytics/playerAnalytics/playerAnalyticsConfig.js>) | 101 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/analytics/scatter/advancedAxes.js](<src/pages/analytics/scatter/advancedAxes.js>) | 105 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/analytics/scatter/baseAxes.js](<src/pages/analytics/scatter/baseAxes.js>) | 69 | 2 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/pages/analytics/scatter/presetRegistry.js](<src/pages/analytics/scatter/presetRegistry.js>) | 84 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/pages/analytics/scatter/presetRegistry.js](<src/pages/analytics/scatter/presetRegistry.js>) | 105 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/stats/countingTables/playerCountingTables.js](<src/pages/stats/countingTables/playerCountingTables.js>) | 184 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/stats/countingTables/teamCountingTables.js](<src/pages/stats/countingTables/teamCountingTables.js>) | 136 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/coaches/career/CareerTimeline.js](<src/pages/coaches/career/CareerTimeline.js>) | 125 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -106,17 +110,17 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/pages/analytics/matchupMetrics.js](<src/pages/analytics/matchupMetrics.js>) | 160 | 5 | Reviewed cohesive module / retained | No | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/analytics/trendSeries.js](<src/pages/analytics/trendSeries.js>) | 147 | 1 | Reviewed cohesive module / retained | No | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/teams/Teams.js](<src/pages/teams/Teams.js>) | 136 | 1 | Consumer import updated / body verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/pages/game-center/GameExportPage.js](<src/pages/game-center/GameExportPage.js>) | 115 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/pages/game-center/GamePage.js](<src/pages/game-center/GamePage.js>) | 129 | 2 | Reviewed / cleaned | Yes | 2026-10-30 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/pages/GridTestPage.js](<src/pages/GridTestPage.js>) | 110 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/pages/teams/TeamStatsPage.js](<src/pages/teams/TeamStatsPage.js>) | 108 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/pages/coaches/coachesHubModel.js](<src/pages/coaches/coachesHubModel.js>) | 106 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/pages/game-center/GameExportPage.js](<src/pages/game-center/GameExportPage.js>) | 149 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/pages/game-center/GamePage.js](<src/pages/game-center/GamePage.js>) | 130 | 2 | Reviewed / cleaned | Yes | 2026-10-30 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/pages/GridTestPage.js](<src/pages/GridTestPage.js>) | 110 | 1 | Reviewed grid lab / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/pages/teams/TeamStatsPage.js](<src/pages/teams/TeamStatsPage.js>) | 102 | 1 | Reviewed / season state cleaned / placeholder data | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/pages/coaches/coachesHubModel.js](<src/pages/coaches/coachesHubModel.js>) | 106 | 1 | Reviewed / three unused exports flagged for archive | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/stats/TeamCountingStatsPage.js](<src/pages/stats/TeamCountingStatsPage.js>) | 115 | 1 | Reviewed cohesive module / retained | No | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/pages/teams/SchoolsWikiPage.js](<src/pages/teams/SchoolsWikiPage.js>) | 102 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/pages/teams/TeamSpotlightPage.js](<src/pages/teams/TeamSpotlightPage.js>) | 97 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
-| [src/pages/game-center/GamePreviewExportPage.js](<src/pages/game-center/GamePreviewExportPage.js>) | 96 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/pages/teams/SchoolsWikiPage.js](<src/pages/teams/SchoolsWikiPage.js>) | 98 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/pages/teams/TeamSpotlightPage.js](<src/pages/teams/TeamSpotlightPage.js>) | 97 | 1 | Reviewed cohesive module / retained | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/pages/game-center/GamePreviewExportPage.js](<src/pages/game-center/GamePreviewExportPage.js>) | 90 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/game-center/SeasonSchedulePage.js](<src/pages/game-center/SeasonSchedulePage.js>) | 95 | 1 | Reviewed / refactored | Yes | 2026-10-30 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/pages/teams/TeamSchedulePage.js](<src/pages/teams/TeamSchedulePage.js>) | 85 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/pages/teams/TeamSchedulePage.js](<src/pages/teams/TeamSchedulePage.js>) | 84 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/pages/game-center/GamePageMagazineRoute.js](<src/pages/game-center/GamePageMagazineRoute.js>) | 82 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/pages/stats/StatsPage.js](<src/pages/stats/StatsPage.js>) | 77 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/pages/teams/StadiumsPage.js](<src/pages/teams/StadiumsPage.js>) | 75 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
@@ -145,9 +149,9 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/game/preview/shortPoster/ShortPosterPanels.js](<src/components/game/preview/shortPoster/ShortPosterPanels.js>) | 116 | 1 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/export/exportData/headerModel.js](<src/components/game/export/exportData/headerModel.js>) | 28 | 2 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/export/exportData/passingZones.js](<src/components/game/export/exportData/passingZones.js>) | 24 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/export/exportData/productionModel.js](<src/components/game/export/exportData/productionModel.js>) | 102 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/export/exportData/productionModel.js](<src/components/game/export/exportData/productionModel.js>) | 118 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/export/exportData/statRows.js](<src/components/game/export/exportData/statRows.js>) | 109 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/export/exportData/teamIdentity.js](<src/components/game/export/exportData/teamIdentity.js>) | 94 | 2 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/export/exportData/teamIdentity.js](<src/components/game/export/exportData/teamIdentity.js>) | 113 | 2 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/export/exportData/valueFormat.js](<src/components/game/export/exportData/valueFormat.js>) | 27 | 4 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/preview/scout/ExportScout.js](<src/components/game/preview/scout/ExportScout.js>) | 63 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/preview/scout/poster/GamePreviewScoutPoster.js](<src/components/game/preview/scout/poster/GamePreviewScoutPoster.js>) | 39 | 2 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -167,16 +171,16 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/game/preview/tables/PreviewHistorySheet.js](<src/components/game/preview/tables/PreviewHistorySheet.js>) | 183 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/preview/tables/PreviewMatchupSheet.js](<src/components/game/preview/tables/PreviewMatchupSheet.js>) | 78 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/preview/tables/PreviewTablePrimitives.js](<src/components/game/preview/tables/PreviewTablePrimitives.js>) | 38 | 2 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/export/GamesHubWeekPoster.js](<src/components/game/export/GamesHubWeekPoster.js>) | 95 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/export/GamesHubWeekPoster.js](<src/components/game/export/GamesHubWeekPoster.js>) | 95 | 1 | Structural refactor verified / checks passed per user | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/recap/weekRecap/recapModel.test.js](<src/components/game/recap/weekRecap/recapModel.test.js>) | 38 | 0 | Not reviewed | Yes | - | - | Unassigned | Test tooling / retain |
-| [src/components/game/recap/weekRecap/EventRecordPanels.js](<src/components/game/recap/weekRecap/EventRecordPanels.js>) | 92 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/recap/weekRecap/EventRecordPanels.js](<src/components/game/recap/weekRecap/EventRecordPanels.js>) | 104 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/recap/weekRecap/MarginBoard.js](<src/components/game/recap/weekRecap/MarginBoard.js>) | 100 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/recap/weekRecap/PerformerRows.js](<src/components/game/recap/weekRecap/PerformerRows.js>) | 57 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/recap/weekRecap/PreviewModal.js](<src/components/game/recap/weekRecap/PreviewModal.js>) | 62 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/recap/weekRecap/recapModel.js](<src/components/game/recap/weekRecap/recapModel.js>) | 108 | 4 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/recap/weekRecap/recapModel.js](<src/components/game/recap/weekRecap/recapModel.js>) | 111 | 5 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/recap/weekRecap/recapPresentation.js](<src/components/game/recap/weekRecap/recapPresentation.js>) | 93 | 8 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/recap/weekRecap/RecapPrimitives.js](<src/components/game/recap/weekRecap/RecapPrimitives.js>) | 25 | 4 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/recap/weekRecap/WeekRecapPoster.js](<src/components/game/recap/weekRecap/WeekRecapPoster.js>) | 71 | 2 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/recap/weekRecap/RecapPrimitives.js](<src/components/game/recap/weekRecap/RecapPrimitives.js>) | 26 | 4 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/recap/weekRecap/WeekRecapPoster.js](<src/components/game/recap/weekRecap/WeekRecapPoster.js>) | 73 | 2 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/teamstats/DataRoomChrome.js](<src/components/game/page/teamstats/DataRoomChrome.js>) | 207 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/mobile/MobileSummaryCards.js](<src/components/game/page/mobile/MobileSummaryCards.js>) | 173 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/mobile/MobileSummaryPrimitives.js](<src/components/game/page/mobile/MobileSummaryPrimitives.js>) | 38 | 3 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -190,7 +194,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/game/page/summary/summaryAnimations.js](<src/components/game/page/summary/summaryAnimations.js>) | 68 | 2 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/summary/GameFactoidsCard.js](<src/components/game/page/summary/GameFactoidsCard.js>) | 119 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/summary/ScoringPlaysCard.js](<src/components/game/page/summary/ScoringPlaysCard.js>) | 267 | 2 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/page/summary/NotablePerformersCard.js](<src/components/game/page/summary/NotablePerformersCard.js>) | 57 | 2 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/page/summary/NotablePerformersCard.js](<src/components/game/page/summary/NotablePerformersCard.js>) | 46 | 2 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/summary/GameLeadersCard.js](<src/components/game/page/summary/GameLeadersCard.js>) | 243 | 2 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/summary/CandidateImage.js](<src/components/game/page/summary/CandidateImage.js>) | 17 | 2 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/summary/TeamStatsComparisonCard.js](<src/components/game/page/summary/TeamStatsComparisonCard.js>) | 151 | 1 | Extracted / parity verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -209,18 +213,18 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/game/page/mobile/SummaryMobile.js](<src/components/game/page/mobile/SummaryMobile.js>) | 108 | 1 | Refactored / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/boxscore/DefenseProductionClean.js](<src/components/game/page/boxscore/DefenseProductionClean.js>) | 182 | 2 | Structural refactor verified / visual pending | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/drives/DriveSummaryCards.js](<src/components/game/page/drives/DriveSummaryCards.js>) | 296 | 3 | Extracted / parity verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/export/BoxscorePoster.js](<src/components/game/export/BoxscorePoster.js>) | 324 | 1 | Import migrated / parent not audited | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/export/BoxscorePoster.js](<src/components/game/export/BoxscorePoster.js>) | 471 | 1 | Import migrated / parent not audited | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/summary/TeamMetrics.js](<src/components/game/summary/TeamMetrics.js>) | 218 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/game/page/boxscore/PassingProductionClean.js](<src/components/game/page/boxscore/PassingProductionClean.js>) | 200 | 2 | Reviewed / refactored | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/summary/GameInfoPassport.js](<src/components/game/page/summary/GameInfoPassport.js>) | 187 | 2 | Reviewed / unused imports removed | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/summary/WinProbabilityCard.js](<src/components/game/page/summary/WinProbabilityCard.js>) | 190 | 2 | Extracted / parity verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/page/summary/SeriesCards.js](<src/components/game/page/summary/SeriesCards.js>) | 183 | 3 | Reviewed / retained | No | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/page/summary/SeriesCards.js](<src/components/game/page/summary/SeriesCards.js>) | 193 | 3 | Reviewed / retained | No | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/GamePageShell.js](<src/components/game/page/GamePageShell.js>) | 178 | 1 | Reviewed caller / props cleaned | Yes | 2026-10-30 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/export/GameFlowStrip.js](<src/components/game/export/GameFlowStrip.js>) | 177 | 1 | Reviewed cohesive module / retained | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/export/GameFlowStrip.js](<src/components/game/export/GameFlowStrip.js>) | 187 | 1 | Reviewed cohesive module / retained | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/summary/ScoringSummaryCard.js](<src/components/game/page/summary/ScoringSummaryCard.js>) | 169 | 1 | Extracted / parity verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/preview/GamePreviewShortPoster.js](<src/components/game/preview/GamePreviewShortPoster.js>) | 52 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/boxscore/HavocSpatialChart.js](<src/components/game/page/boxscore/HavocSpatialChart.js>) | 139 | 1 | Structural refactor verified / visual pending | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/export/PosterChrome.js](<src/components/game/export/PosterChrome.js>) | 154 | 8 | Reviewed cohesive module / retained | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/export/PosterChrome.js](<src/components/game/export/PosterChrome.js>) | 224 | 8 | Reviewed cohesive module / retained | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/mobile/GameBannerMobile.js](<src/components/game/page/mobile/GameBannerMobile.js>) | 153 | 2 | Reviewed / retained | No | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/mobile/GamePageMobile.js](<src/components/game/page/mobile/GamePageMobile.js>) | 152 | 1 | Refactored / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/summary/DrivesPanel.js](<src/components/game/page/summary/DrivesPanel.js>) | 148 | 1 | Archive review / barrel export only | No | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -230,13 +234,13 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/game/summary/HiddenEdges.js](<src/components/game/summary/HiddenEdges.js>) | 128 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/game/page/mobile/GameSectionHeader.js](<src/components/game/page/mobile/GameSectionHeader.js>) | 126 | 1 | Reviewed / retained | No | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/preview/GamePreviewBanner.js](<src/components/game/preview/GamePreviewBanner.js>) | 124 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/game/export/DrivesPoster.js](<src/components/game/export/DrivesPoster.js>) | 118 | 1 | Reviewed cohesive module / retained | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/export/DrivesPoster.js](<src/components/game/export/DrivesPoster.js>) | 285 | 1 | Reviewed cohesive module / retained | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/boxscore/BoxScoreV2.js](<src/components/game/page/boxscore/BoxScoreV2.js>) | 118 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/game/export/OffensePoster.js](<src/components/game/export/OffensePoster.js>) | 132 | 1 | Reviewed cohesive module / retained | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/export/PreviewPoster.js](<src/components/game/export/PreviewPoster.js>) | 94 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/components/game/export/OffensePoster.js](<src/components/game/export/OffensePoster.js>) | 162 | 1 | Reviewed cohesive module / retained | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/export/PreviewPoster.js](<src/components/game/export/PreviewPoster.js>) | 94 | 1 | Reviewed cohesive module / retained | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/summary/QuarterStrip.js](<src/components/game/summary/QuarterStrip.js>) | 91 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/game/page/utils/normalizePlays.js](<src/components/game/page/utils/normalizePlays.js>) | 89 | 2 | Reviewed / retained | No | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/game/page/drives/DriveFieldStrip.js](<src/components/game/page/drives/DriveFieldStrip.js>) | 86 | 2 | Extracted / parity verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/game/page/drives/DriveFieldStrip.js](<src/components/game/page/drives/DriveFieldStrip.js>) | 94 | 3 | Extracted / parity verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/summary/gameSummaryUtils.js](<src/components/game/summary/gameSummaryUtils.js>) | 77 | 8 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/game/preview/PreviewCountdown.js](<src/components/game/preview/PreviewCountdown.js>) | 70 | 4 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/game/page/mobile/useJumpSections.js](<src/components/game/page/mobile/useJumpSections.js>) | 69 | 3 | Reviewed / retained | No | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -255,7 +259,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/game/page/summary/SummaryTab.js](<src/components/game/page/summary/SummaryTab.js>) | 36 | 2 | Reviewed / unused input removed | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/summary/SummaryPrimitives.js](<src/components/game/page/summary/SummaryPrimitives.js>) | 33 | 10 | Extracted / parity verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/panels/DualStatRow.js](<src/components/game/page/panels/DualStatRow.js>) | 32 | 3 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/game/export/exportImage.js](<src/components/game/export/exportImage.js>) | 31 | 8 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/components/game/export/exportImage.js](<src/components/game/export/exportImage.js>) | 32 | 8 | Not reviewed | Yes | - | - | Unassigned | Reachable |
 | [src/components/game/page/pbp/PlayByPlayTab.js](<src/components/game/page/pbp/PlayByPlayTab.js>) | 28 | 3 | Reviewed / retained | No | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/index.js](<src/components/game/page/index.js>) | 27 | 1 | Inspected / not fully audited | No | 2026-10-30 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/game/page/summary/GameInfoPanel.js](<src/components/game/page/summary/GameInfoPanel.js>) | 25 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
@@ -307,7 +311,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/molecules/game/weekBrief/BriefTeamStats.js](<src/components/molecules/game/weekBrief/BriefTeamStats.js>) | 113 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/game/weekBrief/HeadshotOrInitials.js](<src/components/molecules/game/weekBrief/HeadshotOrInitials.js>) | 25 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/game/weekBrief/performerChips.js](<src/components/molecules/game/weekBrief/performerChips.js>) | 99 | 2 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/molecules/game/weekBrief/performerModel.js](<src/components/molecules/game/weekBrief/performerModel.js>) | 25 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/molecules/game/weekBrief/performerModel.js](<src/components/molecules/game/weekBrief/performerModel.js>) | 29 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/stats/contextCards/SharedStatsCards.js](<src/components/molecules/stats/contextCards/SharedStatsCards.js>) | 118 | 2 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/stats/contextCards/StatsCardPrimitives.js](<src/components/molecules/stats/contextCards/StatsCardPrimitives.js>) | 47 | 3 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/stats/contextCards/StatsLiveViews.js](<src/components/molecules/stats/contextCards/StatsLiveViews.js>) | 175 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -509,24 +513,24 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/molecules/game/GameCenterFeaturedGameCardMobile.js](<src/components/molecules/game/GameCenterFeaturedGameCardMobile.js>) | 130 | 1 | Reviewed cohesive module / retained | No | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/postseason/PostseasonMolecules.js](<src/components/molecules/postseason/PostseasonMolecules.js>) | 123 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/molecules/stats/StatTable.js](<src/components/molecules/stats/StatTable.js>) | 114 | 3 | Reviewed cohesive module / retained | No | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/molecules/maps/StateShape.js](<src/components/molecules/maps/StateShape.js>) | 113 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/molecules/maps/StateShape.js](<src/components/molecules/maps/StateShape.js>) | 113 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/schools/RosterComparator.js](<src/components/molecules/schools/RosterComparator.js>) | 109 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/molecules/stats/CountingTabRow.js](<src/components/molecules/stats/CountingTabRow.js>) | 109 | 2 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/molecules/stats/CountingTabRow.js](<src/components/molecules/stats/CountingTabRow.js>) | 53 | 2 | Reviewed / removed unused row export | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/schools/RosterStatusCards.js](<src/components/molecules/schools/RosterStatusCards.js>) | 108 | 1 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/molecules/wiki/ConferenceWikiBanner.js](<src/components/molecules/wiki/ConferenceWikiBanner.js>) | 107 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/molecules/venues/VenueMapCard.js](<src/components/molecules/venues/VenueMapCard.js>) | 106 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/molecules/venues/VenueMapCard.js](<src/components/molecules/venues/VenueMapCard.js>) | 106 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/data/StatsStrip.js](<src/components/molecules/data/StatsStrip.js>) | 104 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/molecules/schools/CoachesHubSchoolsSection.js](<src/components/molecules/schools/CoachesHubSchoolsSection.js>) | 102 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/molecules/venues/VenueDirectoryList.js](<src/components/molecules/venues/VenueDirectoryList.js>) | 101 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/molecules/schools/CoachesHubSchoolsSection.js](<src/components/molecules/schools/CoachesHubSchoolsSection.js>) | 102 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/molecules/venues/VenueDirectoryList.js](<src/components/molecules/venues/VenueDirectoryList.js>) | 102 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/schools/RosterCommandHeader.js](<src/components/molecules/schools/RosterCommandHeader.js>) | 100 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/molecules/events/ThemeBoardCard.js](<src/components/molecules/events/ThemeBoardCard.js>) | 96 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/molecules/events/ThemeBoardCard.js](<src/components/molecules/events/ThemeBoardCard.js>) | 96 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/game/GameScheduleBatch1x2.js](<src/components/molecules/game/GameScheduleBatch1x2.js>) | 94 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/molecules/events/UpNextStrip.js](<src/components/molecules/events/UpNextStrip.js>) | 93 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/molecules/events/UpNextStrip.js](<src/components/molecules/events/UpNextStrip.js>) | 93 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/data/BreakthroughTracker.js](<src/components/molecules/data/BreakthroughTracker.js>) | 90 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/molecules/schools/TeamStatsModules.js](<src/components/molecules/schools/TeamStatsModules.js>) | 89 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/molecules/schools/TeamStatsModules.js](<src/components/molecules/schools/TeamStatsModules.js>) | 89 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/data/SchoolsHeroBanner.js](<src/components/molecules/data/SchoolsHeroBanner.js>) | 87 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/molecules/layouts/HeroSection.js](<src/components/molecules/layouts/HeroSection.js>) | 86 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/molecules/venues/NeutralGroundsStrip.js](<src/components/molecules/venues/NeutralGroundsStrip.js>) | 86 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/molecules/venues/NeutralGroundsStrip.js](<src/components/molecules/venues/NeutralGroundsStrip.js>) | 86 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/molecules/game/SeasonSelector.js](<src/components/molecules/game/SeasonSelector.js>) | 82 | 29 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/molecules/events/EventPrimitives.js](<src/components/molecules/events/EventPrimitives.js>) | 81 | 6 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/molecules/events/HomecomingSlateCard.js](<src/components/molecules/events/HomecomingSlateCard.js>) | 78 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
@@ -547,7 +551,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/molecules/visualizations/FieldZoneRatings.js](<src/components/molecules/visualizations/FieldZoneRatings.js>) | 23 | 1 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/molecules/layouts/HubGrid.js](<src/components/molecules/layouts/HubGrid.js>) | 19 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/molecules/layouts/DesktopBoard4x.js](<src/components/molecules/layouts/DesktopBoard4x.js>) | 16 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/molecules/export/ExportWordmark.js](<src/components/molecules/export/ExportWordmark.js>) | 11 | 14 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/components/molecules/export/ExportWordmark.js](<src/components/molecules/export/ExportWordmark.js>) | 11 | 16 | Not reviewed | Yes | - | - | Unassigned | Reachable |
 | [src/components/molecules/home/usTileGrid.js](<src/components/molecules/home/usTileGrid.js>) | 11 | 3 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/molecules/layouts/LayoutSlot.js](<src/components/molecules/layouts/LayoutSlot.js>) | 11 | 7 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/molecules/layouts/index.js](<src/components/molecules/layouts/index.js>) | 9 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
@@ -564,6 +568,10 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 
 | File | Lines | Direct importers | Review status | Working changes | Last reviewed | Reviewed by | Active owner | App-entry usage |
 |---|---:|---:|---|---|---|---|---|---|
+| [src/components/organisms/downDistance/DDTeamLabel.js](<src/components/organisms/downDistance/DDTeamLabel.js>) | 11 | 4 | Extracted / shared team label parity verified | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/deepDive/RankBoardPosters.js](<src/components/organisms/deepDive/RankBoardPosters.js>) | 131 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/components/organisms/rushing/RushingChartViews.js](<src/components/organisms/rushing/RushingChartViews.js>) | 33 | 1 | Extracted / chart and poster parity verified | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/stats/StatsScopeBanner.js](<src/components/organisms/stats/StatsScopeBanner.js>) | 61 | 4 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/downDistance/DownDistanceViews.js](<src/components/organisms/downDistance/DownDistanceViews.js>) | 65 | 1 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/player/PlayerGameLog.js](<src/components/organisms/player/PlayerGameLog.js>) | 55 | 1 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/tabs/roster/rosterListModel.js](<src/components/organisms/tabs/roster/rosterListModel.js>) | 75 | 1 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -655,7 +663,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/organisms/stats/leaderboards/LeaderboardRows.js](<src/components/organisms/stats/leaderboards/LeaderboardRows.js>) | 81 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/banner/BannerButtons.js](<src/components/organisms/banner/BannerButtons.js>) | 111 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/banner/BannerDropdown.js](<src/components/organisms/banner/BannerDropdown.js>) | 135 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/organisms/banner/BannerFrame.js](<src/components/organisms/banner/BannerFrame.js>) | 62 | 3 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/banner/BannerFrame.js](<src/components/organisms/banner/BannerFrame.js>) | 62 | 4 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/deepDive/receivers/infographics.js](<src/components/organisms/deepDive/receivers/infographics.js>) | 5 | 1 | Structural refactor verified / user browser passed 2026-11-06 | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/deepDive/receivers/sections.js](<src/components/organisms/deepDive/receivers/sections.js>) | 33 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
 | [src/components/organisms/game-center/week/banner/DesktopWeekCentralBanner.js](<src/components/organisms/game-center/week/banner/DesktopWeekCentralBanner.js>) | 60 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -823,7 +831,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/organisms/stats/analyticsTabs/TrendsTab.js](<src/components/organisms/stats/analyticsTabs/TrendsTab.js>) | 236 | 1 | Extracted / compiled-body verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/stats/analyticsTabs/RatingLabTab.js](<src/components/organisms/stats/analyticsTabs/RatingLabTab.js>) | 266 | 1 | Extracted / compiled-body verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/stats/analyticsTabs/MatchupTab.js](<src/components/organisms/stats/analyticsTabs/MatchupTab.js>) | 445 | 1 | Extracted / compiled-body verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/organisms/stats/analyticsTabs/MapTab.js](<src/components/organisms/stats/analyticsTabs/MapTab.js>) | 531 | 1 | Extracted / compiled-body verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/stats/analyticsTabs/MapTab.js](<src/components/organisms/stats/analyticsTabs/MapTab.js>) | 542 | 1 | Extracted / compiled-body verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/stats/analyticsTabs/BoardTab.js](<src/components/organisms/stats/analyticsTabs/BoardTab.js>) | 214 | 1 | Extracted / compiled-body verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/stats/analyticsTabs/AnalyticsPrimitives.js](<src/components/organisms/stats/analyticsTabs/AnalyticsPrimitives.js>) | 144 | 16 | Extracted / compiled-body verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/test/conferenceWiki/ConferenceCulture.js](<src/components/organisms/test/conferenceWiki/ConferenceCulture.js>) | 158 | 1 | Extracted / compiled-body verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -1062,54 +1070,54 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/organisms/test/CoachesHeroBanner.js](<src/components/organisms/test/CoachesHeroBanner.js>) | 121 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/GameCenterQuickCardsShared.js](<src/components/organisms/test/GameCenterQuickCardsShared.js>) | 120 | 15 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/player/PlayerSeasonStatsPanel.js](<src/components/organisms/player/PlayerSeasonStatsPanel.js>) | 119 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/organisms/tabs/RosterTab.js](<src/components/organisms/tabs/RosterTab.js>) | 47 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/tabs/RosterTab.js](<src/components/organisms/tabs/RosterTab.js>) | 47 | 1 | Structural refactor verified / checks passed per user | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/test/GamesHubMarqueeMatchupA.js](<src/components/organisms/test/GamesHubMarqueeMatchupA.js>) | 119 | 1 | Reviewed cohesive module / retained | No | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/organisms/downDistance/DownDistanceCharts.js](<src/components/organisms/downDistance/DownDistanceCharts.js>) | 45 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/organisms/player/PlayerStatsTab.js](<src/components/organisms/player/PlayerStatsTab.js>) | 64 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/downDistance/DownDistanceCharts.js](<src/components/organisms/downDistance/DownDistanceCharts.js>) | 45 | 1 | Structural refactor verified / checks passed per user | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/player/PlayerStatsTab.js](<src/components/organisms/player/PlayerStatsTab.js>) | 64 | 1 | Structural refactor verified / checks passed per user | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/TeamHero.js](<src/components/organisms/TeamHero.js>) | 117 | 1 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/GamesHubGlassMatchupA.js](<src/components/organisms/test/GamesHubGlassMatchupA.js>) | 115 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/GamesHubPlaymakerSpotlightA.js](<src/components/organisms/test/GamesHubPlaymakerSpotlightA.js>) | 115 | 1 | Reviewed cohesive module / retained | No | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/test/GamesHubIdentityClashA.js](<src/components/organisms/test/GamesHubIdentityClashA.js>) | 114 | 1 | Reviewed cohesive module / retained | No | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/components/organisms/PlayerAnalyticsRushing.js](<src/components/organisms/PlayerAnalyticsRushing.js>) | 112 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
-| [src/components/organisms/wiki/WikiVariantGrid.js](<src/components/organisms/wiki/WikiVariantGrid.js>) | 112 | 2 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/organisms/PlayerAnalyticsRushing.js](<src/components/organisms/PlayerAnalyticsRushing.js>) | 82 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/wiki/WikiVariantGrid.js](<src/components/organisms/wiki/WikiVariantGrid.js>) | 60 | 2 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/TeamCTAs.js](<src/components/organisms/TeamCTAs.js>) | 110 | 1 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/organisms/stats/CountingStatsBanner.js](<src/components/organisms/stats/CountingStatsBanner.js>) | 109 | 3 | Not reviewed | Yes | - | - | Unassigned | Reachable |
-| [src/components/organisms/TeamAnalyticsBanner.js](<src/components/organisms/TeamAnalyticsBanner.js>) | 107 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/organisms/wiki/NotableAlumniCard.js](<src/components/organisms/wiki/NotableAlumniCard.js>) | 107 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/organisms/stats/CountingStatsBanner.js](<src/components/organisms/stats/CountingStatsBanner.js>) | 58 | 3 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/TeamAnalyticsBanner.js](<src/components/organisms/TeamAnalyticsBanner.js>) | 63 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/wiki/NotableAlumniCard.js](<src/components/organisms/wiki/NotableAlumniCard.js>) | 107 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/test/GameCenterResultsRailD.js](<src/components/organisms/test/GameCenterResultsRailD.js>) | 106 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/GamesHubNewsClippingA.js](<src/components/organisms/test/GamesHubNewsClippingA.js>) | 105 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/organisms/test/GamesHubNeonGlitchA.js](<src/components/organisms/test/GamesHubNeonGlitchA.js>) | 104 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/organisms/PlayerAnalyticsBanner.js](<src/components/organisms/PlayerAnalyticsBanner.js>) | 103 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/organisms/rushing/rushingModel.js](<src/components/organisms/rushing/rushingModel.js>) | 102 | 8 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/organisms/spotlight/spotlightModel.js](<src/components/organisms/spotlight/spotlightModel.js>) | 102 | 6 | Not reviewed | Yes | - | - | Unassigned | Reachable |
-| [src/components/organisms/downDistance/DDFieldMap.js](<src/components/organisms/downDistance/DDFieldMap.js>) | 101 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
-| [src/components/organisms/player/PlayerCompareList.js](<src/components/organisms/player/PlayerCompareList.js>) | 101 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/organisms/test/GamesHubNeonGlitchA.js](<src/components/organisms/test/GamesHubNeonGlitchA.js>) | 104 | 1 | Reviewed design archive / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/PlayerAnalyticsBanner.js](<src/components/organisms/PlayerAnalyticsBanner.js>) | 42 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/rushing/rushingModel.js](<src/components/organisms/rushing/rushingModel.js>) | 102 | 9 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/spotlight/spotlightModel.js](<src/components/organisms/spotlight/spotlightModel.js>) | 102 | 6 | Reviewed / chartOf export flagged for archive | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/downDistance/DDFieldMap.js](<src/components/organisms/downDistance/DDFieldMap.js>) | 99 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/player/PlayerCompareList.js](<src/components/organisms/player/PlayerCompareList.js>) | 101 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/test/legacy/SchoolDirectoryConferenceStrip.js](<src/components/organisms/test/legacy/SchoolDirectoryConferenceStrip.js>) | 101 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/organisms/stats/WeekLeadersTable.js](<src/components/organisms/stats/WeekLeadersTable.js>) | 100 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
-| [src/components/organisms/wiki/WikiCtx.js](<src/components/organisms/wiki/WikiCtx.js>) | 99 | 15 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/organisms/wiki/FunFactsCard.js](<src/components/organisms/wiki/FunFactsCard.js>) | 97 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/organisms/stats/WeekLeadersTable.js](<src/components/organisms/stats/WeekLeadersTable.js>) | 100 | 1 | Reviewed cohesive module / retained | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/wiki/WikiCtx.js](<src/components/organisms/wiki/WikiCtx.js>) | 151 | 15 | Reviewed / wiki data merge relocated | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/wiki/FunFactsCard.js](<src/components/organisms/wiki/FunFactsCard.js>) | 97 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/MomentumGraph.js](<src/components/organisms/MomentumGraph.js>) | 96 | 1 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/views/LeaderboardsView.js](<src/components/organisms/views/LeaderboardsView.js>) | 94 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/organisms/game-center/week/WeekCentralGameRowMobile.js](<src/components/organisms/game-center/week/WeekCentralGameRowMobile.js>) | 93 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/organisms/game-center/week/WeekCentralGameRowMobile.js](<src/components/organisms/game-center/week/WeekCentralGameRowMobile.js>) | 93 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/test/GameCenterFeaturedGameCardD.js](<src/components/organisms/test/GameCenterFeaturedGameCardD.js>) | 93 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/GamesHubVintageCardA.js](<src/components/organisms/test/GamesHubVintageCardA.js>) | 93 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/organisms/test/GamesHubMetroFlipA.js](<src/components/organisms/test/GamesHubMetroFlipA.js>) | 92 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/organisms/StatsBanner.js](<src/components/organisms/StatsBanner.js>) | 91 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/organisms/deepDive/gridPosterKit.js](<src/components/organisms/deepDive/gridPosterKit.js>) | 90 | 9 | Not reviewed | Yes | - | - | Unassigned | Reachable |
-| [src/components/organisms/downDistance/DDBars.js](<src/components/organisms/downDistance/DDBars.js>) | 90 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
-| [src/components/organisms/rushing/RushingDumbbell.js](<src/components/organisms/rushing/RushingDumbbell.js>) | 90 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
-| [src/components/organisms/PlayersBanner.js](<src/components/organisms/PlayersBanner.js>) | 88 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/organisms/StatsBanner.js](<src/components/organisms/StatsBanner.js>) | 53 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/deepDive/gridPosterKit.js](<src/components/organisms/deepDive/gridPosterKit.js>) | 84 | 10 | Reviewed / deduplicated name formatting and removed unused export | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/downDistance/DDBars.js](<src/components/organisms/downDistance/DDBars.js>) | 88 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/rushing/RushingDumbbell.js](<src/components/organisms/rushing/RushingDumbbell.js>) | 90 | 1 | Reviewed cohesive module / retained | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/components/organisms/PlayersBanner.js](<src/components/organisms/PlayersBanner.js>) | 88 | 1 | Reviewed cohesive module / retained | No | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/roster-hub/ExperienceMatrix.js](<src/components/organisms/roster-hub/ExperienceMatrix.js>) | 85 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/legacy/SchoolDirectoryMosaicWall.js](<src/components/organisms/test/legacy/SchoolDirectoryMosaicWall.js>) | 85 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/legacy/WikiBannerCopilotMatrix.js](<src/components/organisms/test/legacy/WikiBannerCopilotMatrix.js>) | 85 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/legacy/WikiBannerCopilotPulse.js](<src/components/organisms/test/legacy/WikiBannerCopilotPulse.js>) | 85 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/WeekCentralGameRowI.js](<src/components/organisms/test/WeekCentralGameRowI.js>) | 85 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/GameCenterResultsRailE.js](<src/components/organisms/test/GameCenterResultsRailE.js>) | 84 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/organisms/deepDive/teamProfileModel.js](<src/components/organisms/deepDive/teamProfileModel.js>) | 83 | 9 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/components/organisms/deepDive/teamProfileModel.js](<src/components/organisms/deepDive/teamProfileModel.js>) | 83 | 9 | Reviewed cohesive module / retained | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/test/legacy/SchoolDirectoryRibbon.js](<src/components/organisms/test/legacy/SchoolDirectoryRibbon.js>) | 83 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/WeekCentralGameRowH.js](<src/components/organisms/test/WeekCentralGameRowH.js>) | 83 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/legacy/TeamEntryCardGridC.js](<src/components/organisms/test/legacy/TeamEntryCardGridC.js>) | 82 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/organisms/downDistance/ddModel.js](<src/components/organisms/downDistance/ddModel.js>) | 81 | 7 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/organisms/downDistance/ddModel.js](<src/components/organisms/downDistance/ddModel.js>) | 81 | 8 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/organisms/test/GameCenterGameOfWeekD.js](<src/components/organisms/test/GameCenterGameOfWeekD.js>) | 81 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/legacy/SchoolDirectoryBrandCards.js](<src/components/organisms/test/legacy/SchoolDirectoryBrandCards.js>) | 81 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/BannerGameCenter.js](<src/components/organisms/test/BannerGameCenter.js>) | 80 | 3 | Not reviewed | No | - | - | Unassigned | Reachable |
@@ -1122,7 +1130,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/organisms/test/legacy/TransferDeepDive.js](<src/components/organisms/test/legacy/TransferDeepDive.js>) | 76 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/legacy/TransferFaceOff.js](<src/components/organisms/test/legacy/TransferFaceOff.js>) | 76 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/wiki/IdentityCard.js](<src/components/organisms/wiki/IdentityCard.js>) | 76 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/organisms/deepDive/DeepDiveCharts.js](<src/components/organisms/deepDive/DeepDiveCharts.js>) | 89 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/components/organisms/deepDive/DeepDiveCharts.js](<src/components/organisms/deepDive/DeepDiveCharts.js>) | 91 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
 | [src/components/organisms/test/QGamePageTest.js](<src/components/organisms/test/QGamePageTest.js>) | 75 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/LabSection.js](<src/components/organisms/LabSection.js>) | 74 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/GameCenterFeaturedGameCardF.js](<src/components/organisms/test/GameCenterFeaturedGameCardF.js>) | 73 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
@@ -1158,12 +1166,12 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/organisms/wiki/StadiumCard.js](<src/components/organisms/wiki/StadiumCard.js>) | 61 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/organisms/game/PassingTable.js](<src/components/organisms/game/PassingTable.js>) | 60 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/GameCenterFeaturedGameCardG.js](<src/components/organisms/test/GameCenterFeaturedGameCardG.js>) | 60 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/organisms/downDistance/DDStacked.js](<src/components/organisms/downDistance/DDStacked.js>) | 59 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/components/organisms/downDistance/DDStacked.js](<src/components/organisms/downDistance/DDStacked.js>) | 57 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/test/GameCenterResultsRailA.js](<src/components/organisms/test/GameCenterResultsRailA.js>) | 59 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/GameCenterUpcomingStretchE.js](<src/components/organisms/test/GameCenterUpcomingStretchE.js>) | 58 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/wiki/TraditionsBanner.js](<src/components/organisms/wiki/TraditionsBanner.js>) | 58 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/organisms/test/componentLabRegistry.js](<src/components/organisms/test/componentLabRegistry.js>) | 67 | 2 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/components/organisms/ThemeSwitch.js](<src/components/organisms/ThemeSwitch.js>) | 57 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/components/organisms/ThemeSwitch.js](<src/components/organisms/ThemeSwitch.js>) | 57 | 2 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/organisms/test/legacy/WikiBannerCopilotAurora.js](<src/components/organisms/test/legacy/WikiBannerCopilotAurora.js>) | 56 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/game/RushingTable.js](<src/components/organisms/game/RushingTable.js>) | 55 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/GameCenterLookAheadE.js](<src/components/organisms/test/GameCenterLookAheadE.js>) | 55 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
@@ -1173,7 +1181,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/organisms/game-center/week/WeekCentralShell.js](<src/components/organisms/game-center/week/WeekCentralShell.js>) | 53 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/organisms/game-center/week/WeekGameRow.js](<src/components/organisms/game-center/week/WeekGameRow.js>) | 53 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/organisms/test/GameInfoPassportLab.js](<src/components/organisms/test/GameInfoPassportLab.js>) | 53 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/organisms/downDistance/DDDots.js](<src/components/organisms/downDistance/DDDots.js>) | 50 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/components/organisms/downDistance/DDDots.js](<src/components/organisms/downDistance/DDDots.js>) | 48 | 1 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/organisms/player/PlayerDetailSidebar.js](<src/components/organisms/player/PlayerDetailSidebar.js>) | 50 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/TeamIdentityBar.js](<src/components/organisms/TeamIdentityBar.js>) | 50 | 1 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/organisms/test/GameCenterGameOfWeekA.js](<src/components/organisms/test/GameCenterGameOfWeekA.js>) | 50 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
@@ -1210,7 +1218,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/hooks/gameCenterHub/hubModel.js](<src/hooks/gameCenterHub/hubModel.js>) | 94 | 1 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/gamePreview/previewModel.js](<src/hooks/gamePreview/previewModel.js>) | 87 | 1 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/teamAnalytics/hubModel.js](<src/hooks/teamAnalytics/hubModel.js>) | 99 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/hooks/teamAnalytics/queryShared.js](<src/hooks/teamAnalytics/queryShared.js>) | 44 | 4 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/hooks/teamAnalytics/queryShared.js](<src/hooks/teamAnalytics/queryShared.js>) | 44 | 5 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/teamAnalytics/useTeamAnalyticsHub.js](<src/hooks/teamAnalytics/useTeamAnalyticsHub.js>) | 49 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/teamAnalytics/useWeekReview.js](<src/hooks/teamAnalytics/useWeekReview.js>) | 75 | 1 | Extracted / AST verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/useLeaderboards.js](<src/hooks/useLeaderboards.js>) | 37 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
@@ -1224,7 +1232,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/hooks/swac/coachDirectoryQueries.js](<src/hooks/swac/coachDirectoryQueries.js>) | 115 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/swac/coachHistoryQueries.js](<src/hooks/swac/coachHistoryQueries.js>) | 213 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/swac/fetchers.js](<src/hooks/swac/fetchers.js>) | 77 | 7 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/hooks/swac/gameWikiQueries.js](<src/hooks/swac/gameWikiQueries.js>) | 100 | 1 | Dynamic import relocation fixed / resolution verified | Yes | 2026-11-01 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/hooks/swac/gameWikiQueries.js](<src/hooks/swac/gameWikiQueries.js>) | 101 | 1 | Dynamic import relocation fixed / resolution verified | Yes | 2026-11-01 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/swac/normalizers.js](<src/hooks/swac/normalizers.js>) | 94 | 5 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/swac/officialQueries.js](<src/hooks/swac/officialQueries.js>) | 75 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/swac/playerHubQueries.js](<src/hooks/swac/playerHubQueries.js>) | 102 | 1 | Extracted / AST verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -1237,13 +1245,13 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/hooks/useTeamAnalyticsData.js](<src/hooks/useTeamAnalyticsData.js>) | 50 | 4 | Domain hooks separated / hub parity verified | Yes | 2026-11-06 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/useGamePreview.js](<src/hooks/useGamePreview.js>) | 63 | 2 | Structural refactor verified / browser pending | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/useTeamScheduleData.js](<src/hooks/useTeamScheduleData.js>) | 138 | 4 | Reviewed / cleaned | Yes | 2026-10-31 | Codex — Team Schedule data review | Unassigned | Reachable |
-| [src/hooks/useGameCenterHubData.js](<src/hooks/useGameCenterHubData.js>) | 29 | 6 | Structural refactor verified / browser pending | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/hooks/useGameCenterHubData.js](<src/hooks/useGameCenterHubData.js>) | 29 | 6 | Structural refactor verified / checks passed per user | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/useHomeGamesCollage.js](<src/hooks/useHomeGamesCollage.js>) | 77 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/hooks/useGamePreviewScout.js](<src/hooks/useGamePreviewScout.js>) | 69 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
 | [src/hooks/useCountingStats.js](<src/hooks/useCountingStats.js>) | 65 | 5 | Not reviewed | Yes | - | - | Unassigned | Reachable |
 | [src/hooks/useSchoolsHub.js](<src/hooks/useSchoolsHub.js>) | 63 | 3 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/hooks/useGamesHubData.js](<src/hooks/useGamesHubData.js>) | 57 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/hooks/useLayoutDensity.js](<src/hooks/useLayoutDensity.js>) | 49 | 112 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/hooks/useLayoutDensity.js](<src/hooks/useLayoutDensity.js>) | 49 | 110 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/hooks/useSeasonScheduleData.js](<src/hooks/useSeasonScheduleData.js>) | 45 | 1 | Inspected / unchanged | No | 2026-10-30 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/hooks/useThreeAndOuts.js](<src/hooks/useThreeAndOuts.js>) | 39 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
 | [src/hooks/useFootballCurrentContext.js](<src/hooks/useFootballCurrentContext.js>) | 36 | 16 | Not reviewed | No | - | - | Unassigned | Reachable |
@@ -1261,6 +1269,8 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 
 | File | Lines | Direct importers | Review status | Working changes | Last reviewed | Reviewed by | Active owner | App-entry usage |
 |---|---:|---:|---|---|---|---|---|---|
+| [src/utils/gameParCard.js](<src/utils/gameParCard.js>) | 14 | 2 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/utils/parProduction.js](<src/utils/parProduction.js>) | 40 | 2 | Not reviewed | Yes | - | - | Unassigned | Reachable |
 | [src/utils/gamePreview/matchupSheet.js](<src/utils/gamePreview/matchupSheet.js>) | 62 | 1 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/utils/events/eventOccurrences.js](<src/utils/events/eventOccurrences.js>) | 192 | 1 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/utils/scoutModel/metricRows.js](<src/utils/scoutModel/metricRows.js>) | 64 | 2 | Extracted / AST verified | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
@@ -1305,19 +1315,19 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/utils/gameBoxScore/passingModel.js](<src/utils/gameBoxScore/passingModel.js>) | 204 | 3 | Extracted / verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/utils/gameBoxScore/rushingModel.js](<src/utils/gameBoxScore/rushingModel.js>) | 184 | 2 | Extracted / verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Disconnected / archive review |
 | [src/utils/gameHelpers.js](<src/utils/gameHelpers.js>) | 134 | 15 | Reviewed shared helpers / five unused exports marked for archive review | No | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
-| [src/utils/gamePreview.js](<src/utils/gamePreview.js>) | 56 | 16 | Structural refactor verified / browser pending / kickoffDate export archive review | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/utils/gamePreview.js](<src/utils/gamePreview.js>) | 56 | 16 | Structural refactor verified / checks passed per user / kickoffDate export archive review | Yes | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/utils/headshots.js](<src/utils/headshots.js>) | 125 | 16 | Reviewed cohesive module / retained | No | 2026-11-07 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/utils/gameClassification.js](<src/utils/gameClassification.js>) | 124 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/utils/venuesModel.js](<src/utils/venuesModel.js>) | 109 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/utils/venuesModel.js](<src/utils/venuesModel.js>) | 111 | 2 | Structural refactor verified / browser pending | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/utils/rushingGrades.js](<src/utils/rushingGrades.js>) | 92 | 1 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/utils/gameBoxScore/models.test.js](<src/utils/gameBoxScore/models.test.js>) | 86 | 0 | Extracted / verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Test tooling / retain |
 | [src/utils/gamesHubModel.test.js](<src/utils/gamesHubModel.test.js>) | 83 | 0 | Not reviewed | No | - | - | Unassigned | Test tooling / retain |
-| [src/utils/gameSummary/teamIdentity.js](<src/utils/gameSummary/teamIdentity.js>) | 76 | 16 | Extracted / parity verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/utils/gameSummary/teamIdentity.js](<src/utils/gameSummary/teamIdentity.js>) | 78 | 16 | Extracted / parity verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/utils/gameBoxScore/statHelpers.js](<src/utils/gameBoxScore/statHelpers.js>) | 72 | 8 | Extracted / verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/utils/teamScheduleModel.js](<src/utils/teamScheduleModel.js>) | 81 | 6 | Reviewed / cleaned | Yes | 2026-10-31 | Codex — Team Schedule data review | Unassigned | Reachable |
 | [src/utils/defenseGloryModel.js](<src/utils/defenseGloryModel.js>) | 67 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/utils/gamePassingZones.test.js](<src/utils/gamePassingZones.test.js>) | 67 | 0 | Added / verified | Yes | 2026-10-30 | Codex (cleanup chat) | Unassigned | Test tooling / retain |
-| [src/utils/gameSummary/driveRows.js](<src/utils/gameSummary/driveRows.js>) | 63 | 1 | Extracted / parity verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
+| [src/utils/gameSummary/driveRows.js](<src/utils/gameSummary/driveRows.js>) | 67 | 2 | Extracted / parity verified | Yes | 2026-10-31 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/utils/gamePassingZones.js](<src/utils/gamePassingZones.js>) | 57 | 2 | Extracted / verified | Yes | 2026-10-30 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/utils/opponentName.js](<src/utils/opponentName.js>) | 58 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/utils/productionBars.js](<src/utils/productionBars.js>) | 57 | 6 | Not reviewed | No | - | - | Unassigned | Reachable |
@@ -1341,7 +1351,7 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/components/atoms/cards/DiscoveryCard.js](<src/components/atoms/cards/DiscoveryCard.js>) | 145 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/atoms/cards/RosterPlayerCard.js](<src/components/atoms/cards/RosterPlayerCard.js>) | 133 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/atoms/data-display/LeaderboardRow.js](<src/components/atoms/data-display/LeaderboardRow.js>) | 120 | 1 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/components/layouts/PageShell.js](<src/components/layouts/PageShell.js>) | 107 | 57 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/components/layouts/PageShell.js](<src/components/layouts/PageShell.js>) | 107 | 57 | Reviewed cohesive module / retained | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/atoms/cards/HistoricalPlayerCard.js](<src/components/atoms/cards/HistoricalPlayerCard.js>) | 102 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/atoms/charts/RadarChart.js](<src/components/atoms/charts/RadarChart.js>) | 101 | 1 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/atoms/data-display/LeaderRow.js](<src/components/atoms/data-display/LeaderRow.js>) | 94 | 1 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
@@ -1352,10 +1362,10 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/data/usStates.js](<src/data/usStates.js>) | 71 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/layouts/dashboard/DashboardCardFrame.js](<src/components/layouts/dashboard/DashboardCardFrame.js>) | 70 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/atoms/cards/CoachCard.js](<src/components/atoms/cards/CoachCard.js>) | 66 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
-| [src/theme/palette.css](<src/theme/palette.css>) | 63 | 1 | Not reviewed | Yes | - | - | Unassigned | Reachable |
+| [src/theme/palette.css](<src/theme/palette.css>) | 93 | 1 | Reviewed theme tokens / retained | Yes | 2026-11-08 | Codex (cleanup chat) | Unassigned | Reachable |
 | [src/components/layouts/RouteErrorBoundary.js](<src/components/layouts/RouteErrorBoundary.js>) | 61 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/atoms/cards/HubCard.js](<src/components/atoms/cards/HubCard.js>) | 57 | 1 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
-| [src/theme/colorScheme.js](<src/theme/colorScheme.js>) | 55 | 14 | Not reviewed | No | - | - | Unassigned | Reachable |
+| [src/theme/colorScheme.js](<src/theme/colorScheme.js>) | 58 | 18 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/atoms/wiki/WikiTypography.js](<src/components/atoms/wiki/WikiTypography.js>) | 51 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
 | [src/components/layouts/dashboard/PageBanner.js](<src/components/layouts/dashboard/PageBanner.js>) | 50 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/components/atoms/interactive/SearchInput.js](<src/components/atoms/interactive/SearchInput.js>) | 46 | 1 | Not reviewed | No | - | - | Unassigned | Reachable |
@@ -1389,6 +1399,8 @@ Review dates record the last inspection/refactor in this chat, at the depth stat
 | [src/App.test.js](<src/App.test.js>) | 8 | 0 | Not reviewed | No | - | - | Unassigned | Test tooling / retain |
 | [src/components/layouts/dashboard/index.js](<src/components/layouts/dashboard/index.js>) | 5 | 5 | Not reviewed | No | - | - | Unassigned | Reachable |
 | [src/setupTests.js](<src/setupTests.js>) | 5 | 0 | Not reviewed | No | - | - | Unassigned | Disconnected / archive review |
+
+
 
 
 

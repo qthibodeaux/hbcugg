@@ -3,6 +3,7 @@ import { Poster, PosterTitle, PosterBanner, PosterSection, FitBody, CARD_BG, HAI
 import { buildAdvancedRows, buildCountingRows, buildHeader, matchupInks, num, rate1, teamAccent, teamLogo, teamShort } from "./exportData";
 import { barPct, barRange, barSegment } from "../../../utils/statBars";
 import { GameFlowStrip } from "./GameFlowStrip";
+import { PosterTerm } from "./posterTermContext";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // IMAGE 1 — OFFENSIVE BREAKDOWN
@@ -81,7 +82,7 @@ const StatRow = ({ row, awayId, homeId, first, size = ROW.tall }) => {
   return (
     <Flex direction="column" justify="center" flex={size === ROW.wide ? "1" : undefined} py={size.py} borderTop={first ? "none" : "0.0625rem solid"} borderColor="rgba(var(--gg-fg), calc(0.05 + var(--gg-line-boost, 0)))">
       <Flex justify="center" align="baseline" gap="0.5rem" mb="0.375rem">
-        <Text fontSize={size.label} fontWeight="950" textTransform="uppercase" letterSpacing="0.04em" lineHeight={1.1}>{row.label}</Text>
+        <PosterTerm rowKey={row.key}><Text fontSize={size.label} fontWeight="950" textTransform="uppercase" letterSpacing="0.04em" lineHeight={1.1}>{row.label}</Text></PosterTerm>
         <Text fontSize={size.avg} fontWeight="800" color="rgba(var(--gg-fg), calc(0.38 + var(--gg-faint-boost, 0)))" letterSpacing="0.04em">
           {row.league ? `Lg Avg ${row.fmt === num ? rate1(row.league.avg) : row.fmt(row.league.avg)}` : "Lg Avg —"}
         </Text>
@@ -108,7 +109,7 @@ const TeamKey = ({ awayId, homeId }) => (
 );
 
 // On 16:9 (`wide`) the board fills its column's height and the rows share it evenly.
-const Board = ({ title, rows, accent, awayId, homeId, wide = false }) => (
+export const Board = ({ title, rows, accent, awayId, homeId, wide = false }) => (
   <Box bg={CARD_BG} boxShadow="var(--gg-poster-shadow)" borderRadius="1rem" border="0.0625rem solid" borderColor={HAIRLINE} px="1.125rem" py="0.875rem" minW={0}
     display={wide ? "flex" : undefined} flexDirection="column">
     <PosterSection title={title} accent={accent} mb="0" right={<TeamKey awayId={awayId} homeId={homeId} />}>

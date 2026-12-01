@@ -4,8 +4,12 @@ import {
     CONCEPT_SYNONYMS,
     INTENT_BLUEPRINTS,
     CLASSICS_CATALOG,
+    METRIC_GLOSSARY,
+    FOOTBALL_VERNACULAR_INDEX,
     DEFAULT_ACTIVE_CLOCK
 } from "./fauxAiDictionary";
+import { resolveFauxGameRequest } from "./fauxAiGameRequest";
+import { getClassicConversation, resolvePublishedClassicResult } from "./fauxAiConversation";
 
 /**
  * Pure deterministic Faux AI Parser, Fuzzy Matcher, Temporal Resolver & Tiered Response Engine.
@@ -54,7 +58,215 @@ export function phoneticSkeleton(word) {
     return first + rest;
 }
 
-export function matchPeopleFuzzy(meaningfulTokens, players = [], coaches = []) {
+// Generational suffixes stripped during name normalization (per PLAYER_NAME_PARSING.md Section 1 & 4)
+const NAME_SUFFIXES = new Set(["jr", "sr", "ii", "iii", "iv", "v"]);
+
+// Corroborated first-name nickname / diminutive equivalence families (per PLAYER_NAME_PARSING.md Section 4 & 6)
+// Only used when corroborated by a matching surname.
+const FIRST_NAME_EQUIVALENCE_GROUPS = [
+    ["cam", "cameron", "camron", "camden"],
+    ["chris", "christian", "christopher", "kristopher", "kris"],
+    ["mike", "mikey", "michael", "micheal"],
+    ["will", "willy", "willie", "bill", "billy", "william"],
+    ["rob", "robbie", "bobby", "bob", "robert"],
+    ["alex", "alexander"],
+    ["dan", "danny", "daniel"],
+    ["matt", "matty", "matthew", "mathew"],
+    ["josh", "joshua"],
+    ["ben", "benny", "benji", "benjamin"],
+    ["nick", "nicky", "nicholas", "nicolas"],
+    ["tony", "ant", "anthony"],
+    ["joe", "joey", "joseph"],
+    ["sam", "sammy", "samuel"],
+    ["dave", "davy", "david"],
+    ["jim", "jimmy", "jimmie", "jamie", "james"],
+    ["jon", "johnny", "jonathan", "johnathan", "john"],
+    ["pat", "paddy", "patrick"],
+    ["zach", "zack", "zac", "zachary", "zackery"],
+    ["greg", "gregory"],
+    ["ken", "kenny", "kenneth"],
+    ["ron", "ronnie", "ronald"],
+    ["don", "donnie", "donald"],
+    ["ed", "eddie", "edward", "edwin"],
+    ["ted", "teddy", "theodore"],
+    ["tim", "timmy", "timothy"],
+    ["tom", "tommy", "thomas"],
+    ["steve", "stevie", "stephen", "steven"],
+    ["dre", "andre", "deandre", "dandre"],
+    ["tre", "tray", "trey", "trevion", "trevon", "tremaine", "treshaud"],
+    ["dj", "d.j."],
+    ["cj", "c.j."],
+    ["rj", "r.j."],
+    ["bj", "b.j."],
+    ["aj", "a.j."],
+    ["jj", "j.j."],
+    ["tj", "t.j."],
+    ["kj", "k.j."],
+    ["mj", "m.j."],
+    ["pj", "p.j."],
+    ["jt", "j.t."],
+    ["jc", "j.c."],
+    ["jd", "j.d."],
+    ["jp", "j.p."],
+    ["jr", "j.r."]
+];
+
+function stripSurnameSuffix(rawLast) {
+    const tokens = String(rawLast || "")
+        .toLowerCase()
+        .replace(/[^a-z\s]/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+    while (tokens.length > 1 && NAME_SUFFIXES.has(tokens[tokens.length - 1])) {
+        tokens.pop();
+    }
+    return tokens.join("").replace(/[^a-z]/g, "");
+}
+
+/**
+ * Extracts clean first-name forms from a roster `first_name` field (per PLAYER_NAME_PARSING.md Section 6:
+ * "decorations (a quoted nickname, a middle initial) are stripped inside identity keys").
+ * For example:
+ *   - 'Richard “Wink”' -> ['richard', 'wink']
+ *   - 'Brennen "BJ"'   -> ['brennen', 'bj']
+ *   - 'Jordan (Lester)'-> ['jordan', 'lester']
+ *   - 'J. Augustus'    -> ['augustus', 'j']
+ *   - 'Cameron'        -> ['cameron']
+ */
+function extractCandidateFirstNames(rawFirst) {
+    const rawStr = String(rawFirst || "").toLowerCase();
+    const forms = new Set();
+
+    // 1. Extract any quoted or parenthesized nickname
+    const nickMatches = rawStr.matchAll(/["“”'‘’()]([^"“”'‘’()]{2,})["“”'‘’()]/g);
+    for (const m of nickMatches) {
+        const cleanNick = m[1].replace(/[^a-z]/g, "");
+        if (cleanNick.length >= 2) forms.add(cleanNick);
+    }
+
+    // 2. Strip quoted/parenthesized decorations and split on spaces
+    const stripped = rawStr
+        .replace(/["“”][^"“”]*["“”]/g, " ")
+        .replace(/\([^)]*\)/g, " ")
+        .replace(/['’]/g, "")
+        .replace(/[^a-z\s]/g, " ")
+        .trim();
+
+    const words = stripped.split(/\s+/).filter(Boolean);
+    if (words.length > 0) {
+        // Primary first word (unless 1-letter initial followed by full middle name like "J. Augustus")
+        if (words[0].length === 1 && words.length > 1 && words[1].length >= 3) {
+            forms.add(words[1]);
+            forms.add(words[0]);
+        } else {
+            forms.add(words[0]);
+            if (words.length > 1) {
+                forms.add(words.join(""));
+            }
+        }
+    }
+
+    const fallback = rawStr.replace(/[^a-z]/g, "");
+    if (forms.size === 0 && fallback) forms.add(fallback);
+    return Array.from(forms);
+}
+
+function areFirstNamesEquivalent(tokFirst, candFirst) {
+    if (!tokFirst || !candFirst) return false;
+    if (tokFirst === candFirst) return true;
+    // -ie <-> -y ending hygiene (PLAYER_NAME_PARSING.md:152 e.g. "jimmie" <-> "jimmy")
+    const normA = tokFirst.replace(/ie$/, "y");
+    const normB = candFirst.replace(/ie$/, "y");
+    if (normA === normB && normA.length >= 4) return true;
+
+    for (const group of FIRST_NAME_EQUIVALENCE_GROUPS) {
+        if (group.includes(tokFirst) && group.includes(candFirst)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * Evaluates how well a query first-name token (`tokFirst`) matches a roster first name (`candFirst`)
+ * when the surname is already matched (`dLast <= 1`).
+ * Follows PLAYER_NAME_PARSING.md Section 4 (`_first_name_matches` & `_pick_player`):
+ *   - Rung 1: Exact first name ("cameron" === "cameron")
+ *   - Rung 2: 3+ letter prefix / abbreviated first name ("cam" -> "cameron", "ger" -> "geremy", "johnt" -> "johntae")
+ *   - Rung 3: Corroborated nickname equivalence ("bobby" -> "robert", "tony" -> "anthony", "jimmie" -> "jimmy")
+ *   - Rung 4: 1-2 letter initial ("j" -> "jaylon", "cj" -> "c.j.") — requires uniqueness check across surname candidates
+ *   - Rung 5: Damerau-Levenshtein / phonetic typo ("jauylon" -> "jaylon")
+ */
+function evaluateFirstNameMatch(tokFirst, candFirst) {
+    if (!tokFirst || !candFirst) return null;
+
+    // Rung 1: Exact match
+    if (tokFirst === candFirst) {
+        return { rung: 1, matchKind: "EXACT_NAME", penalty: 0.0, label: "Exact first name" };
+    }
+
+    // Rung 2: Abbreviated / Prefix First Name (3+ letters, e.g., "Cam" -> "Cameron", "Chris" -> "Christian")
+    if (
+        tokFirst.length >= 3 &&
+        (candFirst.startsWith(tokFirst) || (candFirst.length >= 3 && tokFirst.startsWith(candFirst)))
+    ) {
+        const lengthGap = Math.min(0.35, Math.abs(candFirst.length - tokFirst.length) * 0.04);
+        return {
+            rung: 2,
+            matchKind: "ABBREV_FIRST_NAME",
+            penalty: 0.15 + lengthGap,
+            label: `Abbreviated first-name prefix "${tokFirst}" → "${candFirst}"`
+        };
+    }
+
+    // Rung 3: Corroborated Nickname / Diminutive Equivalence (e.g., "Tony" -> "Anthony", "Bobby" -> "Robert")
+    if (areFirstNamesEquivalent(tokFirst, candFirst)) {
+        return {
+            rung: 3,
+            matchKind: "NICKNAME_EQUIVALENT",
+            penalty: 0.35,
+            label: `Corroborated nickname equivalence "${tokFirst}" → "${candFirst}"`
+        };
+    }
+
+    // Rung 4: Single or Double Initial (e.g., "J. Tolbert" -> tokFirst="j", or "C.J." -> tokFirst="cj")
+    if (tokFirst.length === 1 && candFirst[0] === tokFirst) {
+        return {
+            rung: 4,
+            matchKind: "INITIAL_SURNAME",
+            penalty: 0.65,
+            requiresUniqueInitial: true,
+            label: `First initial "${tokFirst.toUpperCase()}." → "${candFirst}"`
+        };
+    }
+
+    // Rung 5: Damerau-Levenshtein + Phonetic Skeleton typo (e.g., "jauylon" -> "jaylon")
+    if (tokFirst.length >= 3 && candFirst.length >= 3) {
+        const dFirst = levenshteinDistance(tokFirst, candFirst);
+        const skelMatch = phoneticSkeleton(tokFirst) === phoneticSkeleton(candFirst);
+        const maxFirst = candFirst.length >= 5 ? 2 : 1;
+        // Guard: prevent a 3-letter word like "cam" from fuzzy-matching a totally different name
+        if (dFirst <= maxFirst || (skelMatch && dFirst <= 2 && Math.abs(tokFirst.length - candFirst.length) <= 2)) {
+            return {
+                rung: 5,
+                matchKind: "FUZZY_NAME_PAIR",
+                penalty: dFirst - (skelMatch ? 0.25 : 0),
+                dFirst,
+                label: `Damerau-Levenshtein / Phonetic first name (dist ${dFirst}): "${tokFirst}" → "${candFirst}"`
+            };
+        }
+    }
+
+    return null;
+}
+
+export function matchPeopleFuzzy(
+    meaningfulTokens,
+    players = [],
+    coaches = [],
+    matchedSchools = []
+) {
     const matchedPlayers = [];
     const matchedCoaches = [];
     const peopleCorrections = [];
@@ -63,107 +275,176 @@ export function matchPeopleFuzzy(meaningfulTokens, players = [], coaches = []) {
         return { matchedPlayers, matchedCoaches, peopleCorrections };
     }
 
+    // Filter out generational suffixes ("jr", "sr", "ii", "iii", "iv") so "Anthony Reagan Jr" pairs "anthony" + "reagan"
+    const nameTokens = meaningfulTokens.filter((t) => !NAME_SUFFIXES.has(t));
+    if (nameTokens.length === 0) {
+        return { matchedPlayers, matchedCoaches, peopleCorrections };
+    }
+
+    const pinnedTeamIds = new Set(
+        (matchedSchools || []).flatMap((s) => [
+            String(s.exportId || "").replace(/25$/, ""),
+            String(s.v5TeamId || "").replace(/25$/, ""),
+            s.exportId
+        ]).filter(Boolean)
+    );
+
+    const isKnownSchoolOrConceptToken = (tok) =>
+        GENERIC_SCHOOL_MODIFIERS.has(tok) ||
+        SCHOOL_WEB.some((s) => s.aliases.includes(tok)) ||
+        CONCEPT_SYNONYMS.some((g) => g.terms.includes(tok));
+
     const scoreCandidateList = (candidates, type) => {
         const hits = [];
 
-        // 1. Check adjacent token pairs first (First + Last name, e.g. "jauylon toblert" -> "Jaylon Tolbert")
-        for (let idx = 0; idx < meaningfulTokens.length - 1; idx++) {
-            const tokA = meaningfulTokens[idx];
-            const tokB = meaningfulTokens[idx + 1];
-            if (tokA.length < 2 || tokB.length < 3) continue;
+        // 1. Check adjacent token pairs first (First + Last name, e.g., "Cam Peters" -> "Cameron Peters", "jauylon toblert" -> "Jaylon Tolbert")
+        for (let idx = 0; idx < nameTokens.length - 1; idx++) {
+            const tokA = nameTokens[idx];
+            const tokB = nameTokens[idx + 1];
+            // Allow 1-letter initial for tokA (e.g., "j tolbert"), require >= 3 letters for surname tokB
+            if (tokA.length < 1 || tokB.length < 3) continue;
+            if (isKnownSchoolOrConceptToken(tokA) || isKnownSchoolOrConceptToken(tokB)) continue;
 
-            let bestCand = null;
-            let bestScore = 99;
-            let bestReason = "";
+            const pairMatches = [];
 
             for (const item of candidates) {
-                const first = String(item.first_name || "").toLowerCase().replace(/[^a-z]/g, "");
-                const last = String(item.last_name || "").toLowerCase().replace(/[^a-z]/g, "");
-                if (!first || !last) continue;
+                const firstForms = extractCandidateFirstNames(item.first_name);
+                const last = stripSurnameSuffix(item.last_name || item.full_name?.split(" ").slice(-1)[0]);
+                if (firstForms.length === 0 || !last) continue;
 
-                const dFirst = levenshteinDistance(tokA, first);
                 const dLast = levenshteinDistance(tokB, last);
-                const totalDist = dFirst + dLast;
-
-                const skelFirstMatch = phoneticSkeleton(tokA) === phoneticSkeleton(first);
                 const skelLastMatch = phoneticSkeleton(tokB) === phoneticSkeleton(last);
-
-                const maxFirst = first.length >= 5 ? 2 : 1;
                 const maxLast = last.length >= 5 ? 2 : 1;
 
-                const passesEdit = dFirst <= maxFirst && dLast <= maxLast && totalDist <= 3;
-                const passesPhonetic = (skelLastMatch && dFirst <= 2 && dLast <= 2) || (skelFirstMatch && skelLastMatch && totalDist <= 4);
+                if (dLast > maxLast && !(skelLastMatch && dLast <= 2)) continue;
 
-                if (passesEdit || passesPhonetic) {
-                    const effectiveScore = totalDist - (skelLastMatch ? 0.5 : 0) - (skelFirstMatch ? 0.25 : 0);
-                    if (effectiveScore < bestScore) {
-                        bestScore = effectiveScore;
-                        bestCand = item;
-                        bestReason =
-                            totalDist === 0
-                                ? `Exact full name match`
-                                : `Damerau-Levenshtein + Phonetic match (dist ${dFirst}+${dLast}): "${tokA} ${tokB}" → "${item.full_name}"`;
+                let firstEval = null;
+                for (const fForm of firstForms) {
+                    const ev = evaluateFirstNameMatch(tokA, fForm);
+                    if (ev && (!firstEval || ev.penalty < firstEval.penalty)) {
+                        firstEval = ev;
                     }
                 }
+                if (!firstEval) continue;
+
+                // If first name was a fuzzy edit (Rung 5), require total edit distance <= 3 (or 4 with phonetic skeleton match)
+                if (firstEval.rung === 5) {
+                    const totalDist = (firstEval.dFirst || 0) + dLast;
+                    if (totalDist > 3 && !(skelLastMatch && totalDist <= 4)) continue;
+                }
+
+                // If first name is a bare 1-letter initial (Rung 4), require exact surname (dLast === 0)
+                if (firstEval.requiresUniqueInitial && dLast > 0) continue;
+
+                const cleanItemTeam = String(item.team_id || "").replace(/25$/, "");
+                const isPinnedTeam = pinnedTeamIds.size > 0 && pinnedTeamIds.has(cleanItemTeam);
+
+                const effectiveScore =
+                    firstEval.penalty +
+                    dLast * 1.1 -
+                    (skelLastMatch ? 0.3 : 0) -
+                    (isPinnedTeam ? 0.8 : 0);
+
+                pairMatches.push({
+                    item,
+                    firstEval,
+                    dLast,
+                    isPinnedTeam,
+                    effectiveScore
+                });
             }
 
-            if (bestCand) {
+            if (pairMatches.length > 0) {
+                pairMatches.sort((a, b) => a.effectiveScore - b.effectiveScore);
+                const best = pairMatches[0];
+
+                // PLAYER_NAME_PARSING.md Rung 4 guard: A bare 1-letter initial ("C. Peters") is only allowed
+                // when unique across the surname candidates or pinned by team!
+                if (best.firstEval.requiresUniqueInitial) {
+                    const sameInitialCount = pairMatches.filter(
+                        (m) => m.firstEval.requiresUniqueInitial && (!pinnedTeamIds.size || m.isPinnedTeam)
+                    ).length;
+                    if (sameInitialCount > 1) {
+                        continue;
+                    }
+                }
+
                 const inputPair = `${tokA} ${tokB}`;
-                const isExact = inputPair === String(bestCand.full_name || "").toLowerCase();
+                const fullLower = String(best.item.full_name || "").toLowerCase();
+                const isExact = inputPair === fullLower || (best.firstEval.rung === 1 && best.dLast === 0);
+                const reason = isExact
+                    ? "Exact full name match"
+                    : `${best.firstEval.label}${best.dLast > 0 ? ` + surname dist ${best.dLast}` : ""}: "${inputPair}" → "${best.item.full_name}"`;
+
                 hits.push({
-                    ...bestCand,
+                    ...best.item,
                     entityType: type,
-                    matchType: isExact ? "EXACT_NAME" : "FUZZY_NAME_PAIR",
+                    matchType: isExact ? "EXACT_NAME" : best.firstEval.matchKind,
                     matchedTerm: inputPair,
-                    reason: bestReason,
-                    score: bestScore
+                    reason,
+                    score: best.effectiveScore
                 });
+
                 if (!isExact) {
                     peopleCorrections.push({
                         inputToken: inputPair,
-                        correctedTo: `${bestCand.full_name} (${bestCand.position || bestCand.title || type}, ${bestCand.team_id})`,
-                        reason: bestReason
+                        correctedTo: `${best.item.full_name} (${best.item.position || best.item.title || type}, ${best.item.team_id})`,
+                        reason
                     });
                 }
             }
         }
 
-        // 2. If no 2-word full name matched, check single distinctive last names (length >= 5, e.g. "toblert" or "tolbert")
+        // 2. Single-Word Surname Fallback (PLAYER_NAME_PARSING.md Section 4 & 6: "Unresolved means None, never a guessed id")
+        //    CRITICAL GUARD:
+        //    - Never fire bare-surname fallback if the surname token is preceded by a potential first-name token
+        //      (e.g., if user typed "Cam Peters", never ignore "Cam" and guess "Christian Peters" or "Kris Peters"!).
+        //    - Only auto-resolve a bare surname when it uniquely identifies 1 candidate (or is pinned to 1 candidate by school).
         if (hits.length === 0) {
-            for (const tok of meaningfulTokens) {
+            for (let idx = 0; idx < nameTokens.length; idx++) {
+                const tok = nameTokens[idx];
                 if (tok.length < 5) continue;
-                // Skip if token is already a known school alias or common football word
-                if (SCHOOL_WEB.some((s) => s.aliases.includes(tok))) continue;
-                if (CONCEPT_SYNONYMS.some((g) => g.terms.includes(tok))) continue;
+                if (isKnownSchoolOrConceptToken(tok)) continue;
+
+                // If preceded by a non-school, non-concept word (e.g. a first name that didn't match), DO NOT guess by surname alone!
+                const prevTok = idx > 0 ? nameTokens[idx - 1] : null;
+                if (prevTok && !isKnownSchoolOrConceptToken(prevTok)) {
+                    continue;
+                }
 
                 const matchesForLast = [];
                 for (const item of candidates) {
-                    const last = String(item.last_name || "").toLowerCase().replace(/[^a-z]/g, "");
+                    const last = stripSurnameSuffix(item.last_name || "");
                     if (last.length < 5) continue;
                     const dist = levenshteinDistance(tok, last);
                     const skelMatch = phoneticSkeleton(tok) === phoneticSkeleton(last);
                     if (dist === 0 || (dist === 1 && (tok[0] === last[0] || skelMatch))) {
-                        matchesForLast.push({ item, dist });
+                        const cleanItemTeam = String(item.team_id || "").replace(/25$/, "");
+                        const isPinnedTeam = pinnedTeamIds.size > 0 && pinnedTeamIds.has(cleanItemTeam);
+                        matchesForLast.push({ item, dist, isPinnedTeam });
                     }
                 }
 
-                // Only auto-resolve single last name if it uniquely identifies 1–2 players/coaches
-                if (matchesForLast.length >= 1 && matchesForLast.length <= 2) {
-                    matchesForLast.sort((a, b) => a.dist - b.dist || (b.item.experience_score || 0) - (a.item.experience_score || 0));
-                    const best = matchesForLast[0];
+                // Filter to team-pinned candidates if a school was specified in the query
+                const pinnedSubset = matchesForLast.filter((m) => m.isPinnedTeam);
+                const pool = pinnedSubset.length > 0 ? pinnedSubset : matchesForLast;
+
+                // Only resolve bare surname when it uniquely identifies 1 person in the active pool!
+                if (pool.length === 1) {
+                    const best = pool[0];
                     const isExact = best.dist === 0;
                     hits.push({
                         ...best.item,
                         entityType: type,
                         matchType: isExact ? "EXACT_SURNAME" : "FUZZY_SURNAME",
                         matchedTerm: tok,
-                        score: best.dist
+                        score: best.dist + 1.5
                     });
                     if (!isExact) {
                         peopleCorrections.push({
                             inputToken: tok,
                             correctedTo: `${best.item.full_name} (${best.item.position || best.item.title || type}, ${best.item.team_id})`,
-                            reason: `Surname transposition/typo match (dist ${best.dist}): "${tok}" → "${best.item.full_name}"`
+                            reason: `Unique surname typo match (dist ${best.dist}): "${tok}" → "${best.item.full_name}"`
                         });
                     }
                 }
@@ -177,7 +458,18 @@ export function matchPeopleFuzzy(meaningfulTokens, players = [], coaches = []) {
         matchedPlayers.push(...scoreCandidateList(players, "PLAYER"));
     }
     if (Array.isArray(coaches) && coaches.length > 0) {
-        matchedCoaches.push(...scoreCandidateList(coaches, "COACH"));
+        const coachHits = scoreCandidateList(coaches, "COACH");
+        // If a player matched via 2-word name (e.g. "Cam Peters" -> Cameron Peters), suppress weaker/surname coach hits
+        if (matchedPlayers.length > 0) {
+            const bestPlayerScore = matchedPlayers[0].score ?? 0;
+            matchedCoaches.push(
+                ...coachHits.filter(
+                    (c) => c.matchType !== "EXACT_SURNAME" && c.matchType !== "FUZZY_SURNAME" && (c.score ?? 99) <= bestPlayerScore
+                )
+            );
+        } else {
+            matchedCoaches.push(...coachHits);
+        }
     }
 
     return { matchedPlayers, matchedCoaches, peopleCorrections };
@@ -185,15 +477,35 @@ export function matchPeopleFuzzy(meaningfulTokens, players = [], coaches = []) {
 
 export function normalizeAndTokenize(rawInput) {
     const raw = (rawInput || "").trim();
-    const cleaned = raw
+
+    // 1. Pre-normalize feed/box-score shapes (per PLAYER_NAME_PARSING.md Section 1):
+    //    - Collapse initial-dot-initial ("C.J." / "C. J." -> "cj")
+    //    - Split initial-dot-surname ("J.Tolbert" -> "j tolbert", "#15 J.Morgan" -> "j morgan")
+    //    - Convert "Last, First" comma format ("Peters, Cam" / "Glass,Aqeel") into "First Last" when only 2 words with comma
+    let preCleaned = raw
+        .replace(/#(\d{1,2})\b/g, " ")
+        .replace(/\b([A-Za-z])\.\s*([A-Za-z])\.(?=\s|$)/g, "$1$2")
+        .replace(/\b([A-Za-z])\.\s*([A-Za-z]{2,})\b/g, "init_$1 $2");
+
+    const commaNameMatch = preCleaned.match(/^\s*([A-Za-z'-]+(?:\s+(?:Jr|Sr|II|III|IV|V)\.?)?)\s*,\s*([A-Za-z'.\s-]+?)\s*$/i);
+    if (commaNameMatch) {
+        preCleaned = `${commaNameMatch[2]} ${commaNameMatch[1]}`;
+    }
+
+    const cleanedWithInit = preCleaned
         .toLowerCase()
         .replace(/['’]s\b/g, "")
-        .replace(/[^a-z0-9%#&\-\s]/g, " ")
+        .replace(/['’]/g, "")
+        .replace(/[^a-z0-9%#&_\-\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
 
-    const allTokens = cleaned ? cleaned.split(" ") : [];
-    const meaningfulTokens = allTokens.filter((t) => !STOP_WORDS.has(t));
+    const rawTokensWithInit = cleanedWithInit ? cleanedWithInit.split(" ") : [];
+    const allTokens = rawTokensWithInit.map((t) => t.replace(/^init_/, ""));
+    const meaningfulTokens = rawTokensWithInit
+        .filter((t) => t.startsWith("init_") || !STOP_WORDS.has(t))
+        .map((t) => t.replace(/^init_/, ""));
+    const cleaned = allTokens.join(" ");
 
     const yearMatch = cleaned.match(/\b(201[0-9]|202[1-6])\b/);
     const explicitSeason = yearMatch ? Number(yearMatch[1]) : null;
@@ -392,6 +704,148 @@ export function matchClassics(cleanedText) {
             }
         }
     }
+    return null;
+}
+
+export function matchMetricGlossary(cleanedText, meaningfulTokens) {
+    const metricCorrections = [];
+
+    // 1. Exact phrase match on glossary aliases — collect all matches and pick the longest alias match
+    //    so "early down success rate" beats "success rate", and "red zone touchdown rate" beats "red zone"
+    const exactCandidates = [];
+    for (const metric of METRIC_GLOSSARY) {
+        for (const alias of metric.aliases) {
+            const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const regex = new RegExp(`\\b${escaped}s?\\b`, "i");
+            if (regex.test(cleanedText)) {
+                exactCandidates.push({
+                    metric,
+                    alias,
+                    length: alias.length
+                });
+            }
+        }
+    }
+
+    if (exactCandidates.length > 0) {
+        exactCandidates.sort((a, b) => b.length - a.length);
+        const winner = exactCandidates[0];
+        return {
+            matchedMetric: { ...winner.metric, matchedAlias: winner.alias, matchType: "EXACT_GLOSSARY" },
+            metricCorrections
+        };
+    }
+
+    // 2. Sliding 1-, 2-, and 3-token window fuzzy / phonetic match
+    //    Catches typos even inside longer sentences (e.g. "can you explain sucess rate", "waht is bend dont break")
+    const candidateWindows = new Set();
+    const joinedMeaningful = meaningfulTokens.join(" ");
+    if (joinedMeaningful.length >= 3) {
+        candidateWindows.add(joinedMeaningful);
+    }
+    for (let i = 0; i < meaningfulTokens.length; i += 1) {
+        const w1 = meaningfulTokens[i];
+        if (w1.length >= 3) candidateWindows.add(w1);
+        if (i + 1 < meaningfulTokens.length) {
+            candidateWindows.add(`${w1} ${meaningfulTokens[i + 1]}`);
+        }
+        if (i + 2 < meaningfulTokens.length) {
+            candidateWindows.add(`${w1} ${meaningfulTokens[i + 1]} ${meaningfulTokens[i + 2]}`);
+        }
+    }
+
+    let bestFuzzy = null;
+    for (const windowStr of candidateWindows) {
+        for (const metric of METRIC_GLOSSARY) {
+            for (const alias of metric.aliases) {
+                if (alias.length < 3) continue;
+                if (Math.abs(windowStr.length - alias.length) > 3) continue;
+                const dist = levenshteinDistance(windowStr, alias);
+                const maxAllowed = alias.length >= 8 ? 2 : 1;
+                const skelMatch =
+                    windowStr.length >= 6 &&
+                    alias.length >= 6 &&
+                    phoneticSkeleton(windowStr) === phoneticSkeleton(alias);
+
+                if ((dist <= maxAllowed || (skelMatch && dist <= 2)) && windowStr.length >= 3) {
+                    const score = alias.length * 10 - dist * 5;
+                    if (!bestFuzzy || score > bestFuzzy.score) {
+                        bestFuzzy = {
+                            metric,
+                            alias,
+                            windowStr,
+                            dist,
+                            score
+                        };
+                    }
+                }
+            }
+        }
+    }
+
+    if (bestFuzzy) {
+        if (bestFuzzy.dist > 0) {
+            metricCorrections.push({
+                inputToken: bestFuzzy.windowStr,
+                correctedTo: `${bestFuzzy.metric.name}`,
+                reason: `Glossary concept fuzzy match (dist ${bestFuzzy.dist}): "${bestFuzzy.windowStr}" → "${bestFuzzy.alias}"`
+            });
+        }
+        return {
+            matchedMetric: {
+                ...bestFuzzy.metric,
+                matchedAlias: bestFuzzy.alias,
+                matchType: bestFuzzy.dist === 0 ? "EXACT_GLOSSARY" : "FUZZY_GLOSSARY"
+            },
+            metricCorrections
+        };
+    }
+
+    return { matchedMetric: null, metricCorrections };
+}
+
+export function matchFootballVernacular(cleanedText, matchedConcepts = []) {
+    const activeTags = new Set(matchedConcepts.map((c) => c.tag));
+
+    // 1. Exact phrase match on FOOTBALL_VERNACULAR_INDEX phrases (longest phrase wins)
+    const exactHits = [];
+    for (const entry of FOOTBALL_VERNACULAR_INDEX) {
+        for (const phrase of entry.phrases) {
+            const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const regex = new RegExp(`\\b${escaped}\\b`, "i");
+            if (regex.test(cleanedText)) {
+                exactHits.push({
+                    entry,
+                    phrase,
+                    length: phrase.length
+                });
+            }
+        }
+    }
+
+    if (exactHits.length > 0) {
+        exactHits.sort((a, b) => b.length - a.length);
+        const best = exactHits[0];
+        return {
+            ...best.entry,
+            matchedPhrase: best.phrase,
+            matchType: "EXACT_VERNACULAR"
+        };
+    }
+
+    // 2. Concept combination trigger (e.g., "Week 10 passing leaders" or "leaders in rushing" where stat:passing + modifier:leaders both fired)
+    if (activeTags.has("modifier:leaders")) {
+        for (const entry of FOOTBALL_VERNACULAR_INDEX) {
+            if (entry.conceptTrigger && activeTags.has(entry.conceptTrigger.statTag)) {
+                return {
+                    ...entry,
+                    matchedPhrase: `${entry.conceptTrigger.statTag} + modifier:leaders`,
+                    matchType: "CONCEPT_VERNACULAR"
+                };
+            }
+        }
+    }
+
     return null;
 }
 
@@ -611,15 +1065,54 @@ function formatGameResultLine(school, game) {
     };
 }
 
+function formatLeaderboardRowSubline(row, categoryId, isWeekly) {
+    const oppSchool = row.opponent_team_id ? findSchoolByAnyId(row.opponent_team_id) : null;
+    const oppAbbrev = oppSchool?.abbrev || row.opponent_short_name || row.opponent_name || "";
+    const vsAt = row.home_away === "away" ? "at" : "vs";
+    const matchupTag = oppAbbrev ? `${row.result || ""} ${row.score || ""} ${vsAt} ${oppAbbrev}`.trim() : "";
+
+    if (categoryId === "passing" && row.completions !== undefined) {
+        const compLine = `${row.completions}/${row.attempts} • ${row.touchdowns ?? 0} TD${row.interceptions ? ` • ${row.interceptions} INT` : ""}`;
+        return isWeekly && matchupTag ? `${compLine} (${matchupTag})` : `${compLine}${row.games ? ` • ${row.games} GM` : ""}`;
+    }
+    if (categoryId === "rushing" && row.carries !== undefined) {
+        const rushLine = `${row.carries} CAR • ${row.touchdowns ?? 0} TD${row.long ? ` • ${row.long} LNG` : ""}`;
+        return isWeekly && matchupTag ? `${rushLine} (${matchupTag})` : `${rushLine}${row.games ? ` • ${row.games} GM` : ""}`;
+    }
+    if (categoryId === "receiving" && row.receptions !== undefined) {
+        const recLine = `${row.receptions} REC • ${row.touchdowns ?? 0} TD${row.long ? ` • ${row.long} LNG` : ""}`;
+        return isWeekly && matchupTag ? `${recLine} (${matchupTag})` : `${recLine}${row.games ? ` • ${row.games} GM` : ""}`;
+    }
+    if (categoryId === "tackles" && row.solo !== undefined) {
+        const tklLine = `${row.solo} SOLO • ${row.assisted ?? 0} AST${row.tfl ? ` • ${row.tfl} TFL` : ""}`;
+        return isWeekly && matchupTag ? `${tklLine} (${matchupTag})` : `${tklLine}${row.games ? ` • ${row.games} GM` : ""}`;
+    }
+    if (categoryId === "sacks" && row.tfl !== undefined) {
+        const sckLine = `${row.tfl} TFL${row.qb_hurries ? ` • ${row.qb_hurries} QBH` : ""}${row.sack_yards ? ` • ${row.sack_yards} YDS` : ""}`;
+        return isWeekly && matchupTag ? `${sckLine} (${matchupTag})` : `${sckLine}${row.games ? ` • ${row.games} GM` : ""}`;
+    }
+    if (categoryId === "interceptions") {
+        const intLine = `${row.return_yards ?? 0} RET YDS${row.pass_breakups ? ` • ${row.pass_breakups} PBU` : ""}`;
+        return isWeekly && matchupTag ? `${intLine} (${matchupTag})` : `${intLine}${row.games ? ` • ${row.games} GM` : ""}`;
+    }
+    if (matchupTag) return matchupTag;
+    if (row.games) return `${row.games} GAMES PLAYED`;
+    if (row.conference) return row.conference;
+    return "";
+}
+
 export function buildQuickFactAnswer({
     cleanedText,
     matchedSchools,
     matchedConcepts,
     matchedClassic,
+    matchedMetric = null,
+    matchedVernacular = null,
     matchedPlayers = [],
     matchedCoaches = [],
     temporalContext,
     schedulesBySeason,
+    statsPayloads = null,
     forceDashboard = false
 }) {
     if (forceDashboard) return null;
@@ -629,6 +1122,166 @@ export function buildQuickFactAnswer({
     const secondSchool = matchedSchools[1] || null;
     const primaryPlayer = matchedPlayers[0] || null;
     const primaryCoach = matchedCoaches[0] || null;
+
+    // 00. Football Analytics / Glory Metric Glossary Definition (e.g., "waht is success rate", "what is epa", "what is par")
+    const isDefinitionInquiry =
+        /\b(what|waht|wat|wht|define|definition|explain|meaning|mean|how is|how does)\b/i.test(cleanedText) ||
+        (matchedMetric && !matchedVernacular && matchedSchools.length === 0 && !activeTags.has("modifier:leaders") && !activeTags.has("mode:dashboard"));
+
+    if (matchedMetric && isDefinitionInquiry && !matchedVernacular && matchedSchools.length === 0) {
+        return {
+            variant: "GLOSSARY",
+            category: matchedMetric.category || "GLORY GLOSSARY",
+            persona: matchedMetric.persona || null,
+            kicker: `${matchedMetric.category || "ANALYTICS GLOSSARY"} · ${matchedMetric.name.toUpperCase()}`,
+            headline: matchedMetric.shortTitle,
+            formula: matchedMetric.formula,
+            prose: matchedMetric.definition,
+            scenario: matchedMetric.scenario || null,
+            detail: matchedMetric.benchmark,
+            ghostText: matchedMetric.ghostText,
+            primaryColor: "#E53E3E",
+            verifiedSource: "HBCU GridIron Glory Analytics & Why Engine",
+            relatedTerms: matchedMetric.relatedTerms || [],
+            actionPills: [
+                {
+                    label: matchedMetric.route === "/players" ? "Open Players Hub" : matchedMetric.route === "/rosters" ? "Open Roster Hub" : "Open Stats Hub",
+                    type: "ROUTE",
+                    route: matchedMetric.route || "/stats"
+                },
+                {
+                    label: "Deep Dive Lab",
+                    type: "ROUTE",
+                    route: "/stats/deep-dive"
+                },
+                {
+                    label: "StatLab Bento",
+                    type: "EXPAND_DASHBOARD",
+                    targetIntentId: matchedMetric.targetIntentId || "STATLAB_PASSING_RUSHING"
+                }
+            ]
+        };
+    }
+
+    // 00b. Football Vernacular Leaderboard Lookup (e.g., "Week 10 passing leaders" -> Top 5 Passing Yards in Week 10)
+    if (matchedVernacular && !primaryPlayer && !primaryCoach) {
+        const isWeekly =
+            temporalContext.temporalMode === "EXPLICIT_WEEK" ||
+            temporalContext.temporalMode === "THIS_WEEK" ||
+            temporalContext.temporalMode === "LAST_WEEK" ||
+            temporalContext.temporalMode === "TODAY";
+        const targetWeek = temporalContext.targetWeek;
+        const targetSeason = temporalContext.targetSeason || 2025;
+
+        const leadersPayload = isWeekly
+            ? statsPayloads?.leadersByWeek?.[targetWeek]
+            : statsPayloads?.leadersSeason;
+        const leaderboardPayload = isWeekly
+            ? statsPayloads?.leaderboardsByWeek?.[targetWeek]
+            : statsPayloads?.leaderboardsSeason;
+
+        let rawRows = [];
+        let unitLabel = isWeekly ? matchedVernacular.unitWeekly : matchedVernacular.unitSeason;
+        let sourceFile = isWeekly
+            ? `93-FE Docs/stats/leaderboards/${targetSeason}/week_${targetWeek}.json`
+            : `93-FE Docs/stats/leaderboards/${targetSeason}/season.json`;
+
+        // Prefer rich `leaders` payload when available (includes completions/attempts/TDs, carries, receptions, solo/ast)
+        if (matchedVernacular.leadersCategoryId && leadersPayload?.categories) {
+            const cat = leadersPayload.categories.find((c) => c.id === matchedVernacular.leadersCategoryId);
+            if (cat && Array.isArray(cat.rows) && cat.rows.length > 0) {
+                rawRows = cat.rows;
+                unitLabel = cat.unit || unitLabel;
+                sourceFile = isWeekly
+                    ? `93-FE Docs/stats/leaders/${targetSeason}/week_${targetWeek}.json`
+                    : `93-FE Docs/stats/leaders/${targetSeason}/season.json`;
+            }
+        }
+
+        // Fallback to `leaderboards` payload (covers Receptions, Total Offense, All-Purpose, TFL, PBU, Team boards)
+        if (rawRows.length === 0 && leaderboardPayload) {
+            const boardPool =
+                matchedVernacular.entityScope === "TEAM"
+                    ? leaderboardPayload.teams || []
+                    : leaderboardPayload.players || [];
+            const targetBoardId = isWeekly ? matchedVernacular.weeklyBoardId : matchedVernacular.seasonBoardId;
+            const board = boardPool.find((b) => b.id === targetBoardId);
+            if (board && Array.isArray(board.rows) && board.rows.length > 0) {
+                rawRows = board.rows;
+                unitLabel = board.unit || unitLabel;
+            }
+        }
+
+        // Optional school filter if user asked e.g. "PVAMU Week 10 passing leaders"
+        if (primarySchool && rawRows.length > 0) {
+            const cleanExport = String(primarySchool.exportId || "").replace(/25$/, "");
+            const schoolFiltered = rawRows.filter(
+                (r) => String(r.team_id || "").replace(/25$/, "") === cleanExport
+            );
+            if (schoolFiltered.length > 0) {
+                rawRows = schoolFiltered;
+            }
+        }
+
+        if (rawRows.length > 0) {
+            const topRows = rawRows.slice(0, 5).map((row, idx) => {
+                const rowSchool = findSchoolByAnyId(row.team_id);
+                const isTeamRow = matchedVernacular.entityScope === "TEAM";
+                return {
+                    rank: row.rank ?? idx + 1,
+                    name: isTeamRow ? rowSchool?.name || row.display_name || row.team_id : row.display_name,
+                    personId: row.person_id || null,
+                    position: row.position || (isTeamRow ? rowSchool?.conference || "" : ""),
+                    teamAbbrev: rowSchool?.abbrev || String(row.team_id || "").toUpperCase(),
+                    teamLogo: rowSchool?.logo || null,
+                    teamColor: rowSchool?.colors?.primary || "#27272A",
+                    imageUrl: row.image_url || null,
+                    value: row.value,
+                    unit: unitLabel,
+                    subline: formatLeaderboardRowSubline(row, matchedVernacular.leadersCategoryId, isWeekly)
+                };
+            });
+
+            const leader0 = topRows[0];
+            const scopeTitle = isWeekly ? `${targetSeason} WEEK ${targetWeek}` : `${targetSeason} SEASON`;
+
+            return {
+                variant: "LEADERBOARD",
+                category: `${scopeTitle} VERNACULAR LEADERBOARD`,
+                kicker: `${scopeTitle} · ${matchedVernacular.shortLabel}`,
+                headline: `#1 ${leader0.name.toUpperCase()} · ${leader0.value} ${unitLabel}`,
+                vernacularNote: `"${matchedVernacular.matchedPhrase}" → ${matchedVernacular.shortLabel} (${unitLabel})`,
+                vernacularRule: matchedVernacular.vernacularRule,
+                detail: `${scopeTitle} TOP ${topRows.length} • SWAC & MEAC`,
+                ghostText: matchedVernacular.ghostText || "LEAD",
+                primaryColor: leader0.teamColor || "#E53E3E",
+                leaderboardRows: topRows,
+                relatedTerms: matchedVernacular.relatedQueries || [],
+                verifiedSource: sourceFile,
+                actionPills: [
+                    ...(leader0.personId
+                        ? [
+                            {
+                                label: `#1 ${leader0.name.split(" ").slice(-1)[0]} Profile`,
+                                type: "ROUTE",
+                                route: `/player/${leader0.personId}`
+                            }
+                        ]
+                        : []),
+                    {
+                        label: isWeekly ? `Week ${targetWeek} Central` : "Stats Hub",
+                        type: "ROUTE",
+                        route: isWeekly ? "/game-center/week" : "/stats"
+                    },
+                    {
+                        label: "Leaderboards Bento",
+                        type: "EXPAND_DASHBOARD",
+                        targetIntentId: matchedVernacular.entityScope === "TEAM" ? "STATLAB_PASSING_RUSHING" : "PLAYERS_GLORY_SPOTLIGHT"
+                    }
+                ]
+            };
+        }
+    }
 
     // 0. Player Lookup Quick Fact (e.g., "jauylon toblert" -> JAYLON TOLBERT · QB #11 · ALCORN)
     if (primaryPlayer) {
@@ -755,7 +1408,7 @@ export function buildQuickFactAnswer({
                 score: matchedClassic.loserScore,
                 won: false
             },
-            verifiedSource: `team_schedules_${matchedClassic.season || 2025}.json`,
+            verifiedSource: matchedClassic.verifiedSource ?? `team_schedules_${matchedClassic.season || 2025}.json`,
             actionPills: [
                 {
                     label: "Game Page",
@@ -1088,9 +1741,12 @@ export function resolveIntentAndWeave(
     const {
         activeClock = DEFAULT_ACTIVE_CLOCK,
         schedulesBySeason = null,
+        statsPayloads = null,
         forceDashboard = false,
         preferredIntentId = null,
         matchedClassic = null,
+        matchedMetric = null,
+        matchedVernacular = null,
         matchedPlayers = [],
         matchedCoaches = []
     } = options;
@@ -1111,10 +1767,13 @@ export function resolveIntentAndWeave(
         matchedSchools,
         matchedConcepts,
         matchedClassic,
+        matchedMetric,
+        matchedVernacular,
         matchedPlayers,
         matchedCoaches,
         temporalContext,
         schedulesBySeason,
+        statsPayloads,
         forceDashboard
     });
 
@@ -1128,17 +1787,17 @@ export function resolveIntentAndWeave(
             score += 20;
         }
 
-        if (bp.id === "GAMECENTER_TEAM_SCHEDULES" && (activeTags.has("filter:home") || activeTags.has("filter:away") || activeTags.has("filter:next_prev") || temporalContext.temporalMode !== "SEASON_DEFAULT" || matchedClassic)) {
+        if (bp.id === "GAMECENTER_TEAM_SCHEDULES" && (activeTags.has("filter:home") || activeTags.has("filter:away") || activeTags.has("filter:next_prev") || temporalContext.temporalMode !== "SEASON_DEFAULT" || matchedClassic) && !matchedVernacular) {
             score += 45;
         }
-        if (bp.id === "PLAYERS_GLORY_SPOTLIGHT" && (matchedPlayers.length > 0 || (activeTags.has("modifier:leaders") && (activeTags.has("stat:passing") || activeTags.has("stat:rushing") || activeTags.has("stat:receiving") || activeTags.has("stat:defense"))))) {
+        if (bp.id === "PLAYERS_GLORY_SPOTLIGHT" && (matchedPlayers.length > 0 || matchedVernacular?.entityScope === "PLAYER" || (activeTags.has("modifier:leaders") && (activeTags.has("stat:passing") || activeTags.has("stat:rushing") || activeTags.has("stat:receiving") || activeTags.has("stat:defense"))))) {
             score += 55;
         }
         if (bp.id === "COACHES_ECOSYSTEM_HUB" && matchedCoaches.length > 0) {
             score += 55;
         }
-        if (bp.id === "STATLAB_PASSING_RUSHING" && isComparison) {
-            score += 35;
+        if (bp.id === "STATLAB_PASSING_RUSHING" && (isComparison || matchedVernacular?.entityScope === "TEAM")) {
+            score += 45;
         }
         if (bp.id === "SCHOOLS_WIKI_TRADITIONS" && (activeTags.has("fact:band") || activeTags.has("fact:stadium") || activeTags.has("fact:identity"))) {
             score += 45;
@@ -1160,9 +1819,14 @@ export function resolveIntentAndWeave(
         };
     }).sort((a, b) => b.score - a.score);
 
+    const metricBlueprint =
+        !hasTeam && !matchedVernacular && matchedMetric?.targetIntentId
+            ? INTENT_BLUEPRINTS.find((b) => b.id === matchedMetric.targetIntentId)
+            : null;
+
     const forcedBlueprint = preferredIntentId
         ? INTENT_BLUEPRINTS.find((b) => b.id === preferredIntentId)
-        : null;
+        : metricBlueprint;
 
     const primaryIntent = forcedBlueprint
         || (scoredBlueprints[0]?.score > 0
@@ -1183,8 +1847,10 @@ export function resolveIntentAndWeave(
         (primaryCoach ? `/coaches/${primaryCoach.person_id}` : null) ||
         matchedClassic?.route ||
         matchedClassic?.route2025 ||
+        (matchedVernacular ? "/stats" : null) ||
+        (!hasTeam && matchedMetric?.route ? matchedMetric.route : null) ||
         primaryIntent.route;
-    if (primarySchool && !matchedClassic && !primaryPlayer && !primaryCoach) {
+    if (primarySchool && !matchedClassic && !primaryPlayer && !primaryCoach && !matchedVernacular) {
         if (primaryIntent.id === "SCHOOLS_TEAM_DIRECTORY") {
             resolvedRoute = `/teams/${primarySchool.id}`;
         } else if (primaryIntent.id === "GAMECENTER_TEAM_SCHEDULES") {
@@ -1200,13 +1866,18 @@ export function resolveIntentAndWeave(
 
     const responseMode = quickAnswer && !forceDashboard ? "QUICK_ANSWER" : "FULL_DASHBOARD";
 
-    const followUpPrompts = buildFollowUpWeb(
-        primarySchool,
-        matchedSchools[1],
-        primaryIntent,
-        activeTags,
-        temporalContext
-    );
+    const followUpPrompts =
+        (quickAnswer?.variant === "GLOSSARY" || quickAnswer?.variant === "LEADERBOARD") &&
+        Array.isArray(quickAnswer.relatedTerms) &&
+        quickAnswer.relatedTerms.length > 0
+            ? quickAnswer.relatedTerms
+            : buildFollowUpWeb(
+                primarySchool,
+                matchedSchools[1],
+                primaryIntent,
+                activeTags,
+                temporalContext
+            );
 
     const conversationalSummary = quickAnswer
         ? quickAnswer.headline
@@ -1224,6 +1895,7 @@ export function resolveIntentAndWeave(
         quickAnswer,
         temporalContext,
         matchedClassic,
+        matchedVernacular,
         primaryIntent: {
             ...primaryIntent,
             resolvedRoute
@@ -1255,10 +1927,10 @@ function buildFollowUpWeb(primarySchool, secondSchool, primaryIntent, activeTags
         }
         suggestions.push(`Compare ${teamName} vs ${secondSchool ? secondSchool.name : rivalName} passing in StatLab`);
     } else {
+        suggestions.push("Week 10 passing leaders");
         suggestions.push("Who won the Bayou Classic?");
         suggestions.push("Did Southern win last week?");
         suggestions.push("What is Alcorn's band name?");
-        suggestions.push("Pull up Prairie View A&M dashboard with coach and last 5 games");
     }
 
     return suggestions.slice(0, 4);
@@ -1295,11 +1967,47 @@ export function parseFauxAiQuery(rawInput, options = {}) {
         tokenInfo.cleanedText,
         tokenInfo.meaningfulTokens
     );
-    const matchedClassic = matchClassics(tokenInfo.cleanedText);
+    const classic = (options.selectedClassicId && CLASSICS_CATALOG.find((item) => item.id === options.selectedClassicId))
+        || matchClassics(tokenInfo.cleanedText);
+    const matchedClassic = resolvePublishedClassicResult(classic, options.games);
+    const conversationReply = getClassicConversation(tokenInfo, matchedClassic, options.classicSeasonOverride);
+    const gameRequest = !matchedClassic && options.games
+        ? resolveFauxGameRequest(tokenInfo, matchedSchools, options)
+        : null;
+    const finish = (result) => ({
+        id: options.id || `parse_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        timestamp: options.timestamp || new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+        elapsedMs: Math.max(1, Math.round((performance.now() - startTime) * 100) / 100),
+        tokenInfo,
+        matchedSchools,
+        matchedConcepts,
+        matchedClassic,
+        gameRequest,
+        conversationReply,
+        ...result
+    });
+    if (gameRequest || conversationReply) return finish({
+        corrections: [],
+        resolution: {
+            responseMode: gameRequest ? "GAME_REQUEST" : "CONVERSATION",
+            quickAnswer: null,
+            followUpPrompts: [],
+            primaryIntent: { dataContracts: [] }
+        }
+    });
+    const matchedVernacular = matchFootballVernacular(
+        tokenInfo.cleanedText,
+        matchedConcepts
+    );
+    const { matchedMetric, metricCorrections } = matchMetricGlossary(
+        tokenInfo.cleanedText,
+        tokenInfo.meaningfulTokens
+    );
     const { matchedPlayers, matchedCoaches, peopleCorrections } = matchPeopleFuzzy(
         tokenInfo.meaningfulTokens,
         options.players || [],
-        options.coaches || []
+        options.coaches || [],
+        matchedSchools
     );
 
     // If a player or coach was matched and their school wasn't explicitly typed, attach their school automatically!
@@ -1340,24 +2048,19 @@ export function parseFauxAiQuery(rawInput, options = {}) {
         {
             ...options,
             matchedClassic,
+            matchedMetric,
+            matchedVernacular,
             matchedPlayers,
             matchedCoaches
         }
     );
 
-    const elapsedMs = Math.max(1, Math.round((performance.now() - startTime) * 100) / 100);
-
-    return {
-        id: options.id || `parse_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        timestamp: options.timestamp || new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
-        elapsedMs,
-        tokenInfo,
-        matchedSchools,
-        matchedConcepts,
-        matchedClassic,
+    return finish({
+        matchedMetric,
+        matchedVernacular,
         matchedPlayers,
         matchedCoaches,
-        corrections: [...fuzzyCorrections, ...conceptCorrections, ...peopleCorrections],
+        corrections: [...fuzzyCorrections, ...conceptCorrections, ...metricCorrections, ...peopleCorrections],
         resolution
-    };
+    });
 }

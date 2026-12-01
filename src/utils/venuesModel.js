@@ -25,6 +25,8 @@ const PHOTO_BY_VENUE_ID = {
 
 const normalizeName = (name) => String(name ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
+export const compareVenueCapacity = (a, b) => (b.capacity ?? 0) - (a.capacity ?? 0);
+
 export const buildVenuesModel = (raw) => {
   const list = Array.isArray(raw) ? raw : [];
 
@@ -86,8 +88,8 @@ export const buildVenuesModel = (raw) => {
     return venues.find((v) => String(v.known_event ?? "").toLowerCase().includes(needle)) ?? null;
   };
 
-  const campus = venues.filter((v) => !v.isNeutral).sort((a, b) => (b.capacity ?? 0) - (a.capacity ?? 0));
-  const neutral = venues.filter((v) => v.isNeutral).sort((a, b) => (b.capacity ?? 0) - (a.capacity ?? 0));
+  const campus = venues.filter((v) => !v.isNeutral).sort(compareVenueCapacity);
+  const neutral = venues.filter((v) => v.isNeutral).sort(compareVenueCapacity);
 
   const totalCapacity = campus.reduce((sum, v) => sum + (v.capacity ?? 0), 0);
   const largest = campus[0] ?? null;

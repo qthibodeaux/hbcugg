@@ -53,6 +53,44 @@ Avoid:
 - generic SaaS dashboard styling
 - weak hierarchy
 
+## 1c. Surfaces: Flat and Solid (host direction, 2026-11-11)
+
+New work is **flat and solid**. The earlier glassy look (translucent `whiteAlpha` panels over gradients, backdrop blur, glows) is retired. The Faux AI lab as it stood on 2026-11-11 is the clearest example of what to move away from.
+
+Rules for new components:
+- **A surface is a solid fill from the palette**, never a transparent tint over something else. Use the tokens (`bg.primary`, `bg.secondary`, `bg.card`) or the poster palette (`pal.bg`, `pal.panel`). Both follow Light and Night through CSS variables, so a surface that works in one works in the other.
+- **Separate surfaces by contrast steps and 1px hairlines** (`borderColor="line"` or `"line.strong"`), not by blur or shadow. No `backdrop-filter`, no glow `box-shadow`, no `rgba(255,255,255,x)` as a surface color (it disappears in Light).
+- **Accent is a solid bar or a solid fill** (a 0.1875rem left bar, a brand fill on the active control), spent once per component. Team color is a solid fill or a solid bar, not a fading gradient.
+- **Gradients are for hero banners only** (see section 2b), and even there the control strip stays opaque.
+- **Text color uses the text tokens** (`text.primary`, `text.secondary`, `text.muted`). Do not hardcode white or `rgba(255,255,255,x)` for text, for the same Light reason.
+- **Sizes are rem**, not px (see the mandate in section 2d).
+
+"Avoid flat empty cards" in section 1b still stands for the thing it names: a card with no hierarchy and nothing to look at. Flat is the surface language; a flat card still needs a clear headline number, a clear label and a reason to exist.
+
+The Bento board (`src/components/organisms/fauxAiBento/`) was converted on 2026-11-11: team color is a solid bar or fill (`readableInk` in `BentoChrome.js` picks black or white text for a solid fill), and semantic colors (green for converted, amber for penalty, red for turnover) are solid fills with white text. Other existing pages still carry the older glassy treatment and have not been migrated. Migrate them when they are next touched, not in a sweep.
+
+## 1d. The Data Is the Template (host direction, 2026-11-21)
+
+There is no template for content. Each piece of information decides how it is shown. This applies to everything editorial: deep dives, recap posters, narrative cards, home tiles, Faux AI stage screens, glossary definitions.
+
+**Start from the information, not from a layout.** For each item, ask:
+1. What question does it answer?
+2. What is the data, really? One number, a before and after, a ranked list, a play, a rule, a spread across 18 teams, a moment in a game.
+3. What would make it clearer to a fan? Then show it that way, whether that is a table, a big number, a chart, a field, a timeline or just well set words.
+
+**Add a visual only when it clarifies.** A graph, a field or a diagram belongs on a piece when it makes the idea easier to see. It is not a slot to fill. Some items are only words, some only a number, some need a picture, and two items of the same kind can still look different.
+
+**Do not plan in tiers.** "This kind gets a picture, that kind gets a formula, the rest get the plain card" is the template trap with extra steps. Decide piece by piece.
+
+**What stays shared** is the house language, not the layout: flat surfaces (1c), the type voices, purple for brand, green and red for better and worse, team color for identity, names never cut off, rem sizing.
+
+**Examples that worked:**
+- Monday Recap: a passer as bars against a 300 line, drives as play rows with a field strip, the race as before and after bars. Each card was shaped by its own information.
+- Home Stats tiles: havoc as a 100 snap waffle, Middle 8 as a clock ring, record against profile as rank ladders.
+- Glossary definitions: every definition is a dictionary entry (the Glory dictionary card is the look). Success rate adds its rule and real plays drawn on a field with the line to gain and an arrow for the gain, because that is how the idea is best seen. Another term may need no formula and no picture, or a different picture entirely.
+
+**Before building a set of pieces,** write a short brief per piece (question, real fields and counts, how it will be shown, edge cases) and get a yes. Iterations should go to the idea, not to rebuilding a template.
+
 ---
 
 ## 2. The Grid System

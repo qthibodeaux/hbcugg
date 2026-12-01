@@ -18,7 +18,7 @@ export const CollagePlate = ({ games, label, fallback }) => {
       </Box>
       {/* No spare cell to carry the label, but the games are borrowed: say so. */}
       {label && fallback && !hasSpare ? (
-        <Micro position="absolute" right="0" bottom="-1.2cqmin" size={2.2} color="rgba(255,255,255,0.35)">{label.season} · Week {label.week}</Micro>
+        <Micro position="absolute" right="0" bottom="-1.2cqmin" size={2.2} color="rgba(var(--gg-fg), 0.35)">{label.season} · Week {label.week}</Micro>
       ) : null}
     </Box>
   );
@@ -33,15 +33,15 @@ export const GameOfWeekPlate = ({ game }) => {
     <Flex direction="column" justify="space-between" h="100%" gap="2cqmin" position="relative">
       <Box position="absolute" inset="-5cqmin" pointerEvents="none" bg={`linear-gradient(100deg, ${tint(game.away, "40")} 0%, transparent 42%, transparent 58%, ${tint(game.home, "40")} 100%)`} />
       <Flex position="relative" justify="space-between" align="baseline" gap="2cqmin">
-        <Micro color="white" size={3.4}>Game of the Week</Micro>
+        <Micro color="text.primary" size={3.4}>Game of the Week</Micro>
         <Micro size={2.8}>{game.stageLabel} · {game.dateLabel}</Micro>
       </Flex>
       <Flex position="relative" align="center" justify="space-between" gap="3cqmin">
         <WeekSide side={game.away} won={awayWon} align="flex-start" />
         <Flex align="center" gap="2cqmin" flexShrink={0}>
-          <BigNumber size={22} color={awayWon ? "white" : "whiteAlpha.600"}>{game.awayScore}</BigNumber>
-          <Text fontSize="9cqmin" color="whiteAlpha.400" fontWeight="black">–</Text>
-          <BigNumber size={22} color={homeWon ? "white" : "whiteAlpha.600"}>{game.homeScore}</BigNumber>
+          <BigNumber size={22} color={awayWon ? "text.primary" : "text.muted"}>{game.awayScore}</BigNumber>
+          <Text fontSize="9cqmin" color="text.muted" fontWeight="black">–</Text>
+          <BigNumber size={22} color={homeWon ? "text.primary" : "text.muted"}>{game.homeScore}</BigNumber>
         </Flex>
         <WeekSide side={game.home} won={homeWon} align="flex-end" />
       </Flex>
@@ -59,14 +59,14 @@ export const SpotlightPlate = ({ game }) => {
   return (
     <Flex direction="column" justify="space-between" h="100%" gap="2cqmin">
       <Flex justify="space-between" align="baseline" gap="2cqmin">
-        <Micro color="white" size={3.4}>Spotlight</Micro>
+        <Micro color="text.primary" size={3.4}>Spotlight</Micro>
         <Micro size={2.8}>{game.stageLabel}{game.dateLabel ? ` · ${game.dateLabel}` : ""}</Micro>
       </Flex>
       <Flex direction="column" gap="3.2cqmin">
         {qCount ? (
           <Flex justify="flex-end" gap="2.4cqmin" pr="14cqmin">
             {Array.from({ length: qCount }, (_, i) => (
-              <Micro key={i} size={2.4} w="5cqmin" textAlign="center" color="rgba(255,255,255,0.3)">{i < 4 ? `Q${i + 1}` : "OT"}</Micro>
+              <Micro key={i} size={2.4} w="5cqmin" textAlign="center" color="rgba(var(--gg-fg), 0.3)">{i < 4 ? `Q${i + 1}` : "OT"}</Micro>
             ))}
           </Flex>
         ) : null}
@@ -84,7 +84,7 @@ export const LookAheadPlate = ({ game }) => {
   return (
   <Flex direction="column" justify="space-between" h="100%" gap="2cqmin">
     <Flex justify="space-between" align="baseline" gap="2cqmin">
-      <Micro color="white" size={3.4}>Look Ahead</Micro>
+      <Micro color="text.primary" size={3.4}>Look Ahead</Micro>
       <Micro size={2.8}>{game.stageLabel}</Micro>
     </Flex>
     <Flex align="center" gap="5cqmin">

@@ -77,6 +77,37 @@ export const RecordBook = ({ items }) => (
   </Flex>
 );
 
+// The champions, once every race is decided: a 2 x 2 of tiles (see `championsFor` in recapModel.js).
+export const ChampionsPanel = ({ tiles }) => (
+  <Flex direction="column" bg={PANEL} px="20px" py="16px" minW={0}>
+    <Kick size={13} color={fg(0.65)}>Champions</Kick>
+    <Grid flex={1} templateColumns="repeat(2, minmax(0,1fr))" gap="10px" mt="10px">
+      {tiles.map((t) => (
+        <Flex key={t.label} direction="column" justify="center" gap="8px" px="14px" py="12px" bg={fg(0.05)} borderLeft={`4px solid ${t.matchup ? GOLD : HILITE}`} minW={0}>
+          <Kick size={12} color={fg(0.6)}>{t.label}</Kick>
+          {t.matchup ? (
+            <Flex align="center" gap="10px">
+              <Image src={teamLogo(t.matchup[0])} alt="" w="34px" h="34px" objectFit="contain" />
+              <Text fontSize="20px" fontWeight="950" color={INK} textTransform="uppercase">{short(t.matchup[0])}</Text>
+              <Text fontSize="14px" fontWeight="900" color={DIM}>VS</Text>
+              <Image src={teamLogo(t.matchup[1])} alt="" w="34px" h="34px" objectFit="contain" />
+              <Text fontSize="20px" fontWeight="950" color={INK} textTransform="uppercase">{short(t.matchup[1])}</Text>
+            </Flex>
+          ) : (
+            <Flex align="center" gap="12px" minW={0}>
+              <Image src={teamLogo(t.team_id)} alt="" w="40px" h="40px" objectFit="contain" flexShrink={0} />
+              <Box minW={0}>
+                <Text fontSize="24px" fontWeight="950" fontStyle="italic" color={INK} textTransform="uppercase" lineHeight={1}>{short(t.team_id)}</Text>
+                <Text fontSize="14px" fontWeight="800" color={fg(0.7)} mt="4px" fontVariantNumeric="tabular-nums">{t.record} · {t.conference_record} conf</Text>
+              </Box>
+            </Flex>
+          )}
+        </Flex>
+      ))}
+    </Grid>
+  </Flex>
+);
+
 export const RacePanel = ({ it, games = [] }) => (
   <Box bg={PANEL} px="20px" py="16px" minW={0}>
     <Kick size={13} color={fg(0.65)}>{it.data?.group_label ?? it.title} race</Kick>

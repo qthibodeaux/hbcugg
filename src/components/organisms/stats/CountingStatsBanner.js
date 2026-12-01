@@ -1,13 +1,9 @@
-import { Box, Text } from "@chakra-ui/react";
 import {
-  BannerGhostWord,
-  BannerTitleArea,
-  BannerControlStrip,
   BannerDropdown,
   BannerSegmentedPills,
   BANNER_STRIP_BG,
 } from "../BannerControls";
-import { useLayoutDensity } from "../../../hooks/useLayoutDensity";
+import { StatsScopeBanner, StatsScopeHeading } from "./StatsScopeBanner";
 
 // Counting-stats banner — same construction as StatsBanner / TeamAnalyticsBanner
 // (AgentDesignBible §2b): violet Stats-section gradient, ghost word, title on
@@ -26,26 +22,6 @@ const CONFERENCES = [
   { value: "SWAC", label: "SWAC" },
   { value: "MEAC", label: "MEAC" },
 ];
-
-const Title = ({ title, ghost }) => (
-  <>
-    <BannerGhostWord text={ghost} />
-    <Box position="relative" zIndex={1}>
-      <Text
-        fontWeight="black"
-        fontStyle="italic"
-        color="white"
-        textTransform="uppercase"
-        lineHeight={0.85}
-        letterSpacing="-0.04em"
-        fontSize="clamp(2.6rem, 7vw, 7.5rem)"
-        whiteSpace="nowrap"
-      >
-        {title}
-      </Text>
-    </Box>
-  </>
-);
 
 const Controls = ({ season, setSeason, seasons, conference, setConference, side, setSide, sides, views, weekPicker }) => (
   <>
@@ -73,37 +49,10 @@ const Controls = ({ season, setSeason, seasons, conference, setConference, side,
   </>
 );
 
-const DesktopBanner = ({ title, ghost, ...controls }) => (
-  <Box
-    position="relative"
-    overflow="hidden"
-    borderRadius="2xl"
-    border="1px solid"
-    borderColor="whiteAlpha.100"
-    h="full"
-    w="full"
-    bg={GRADIENT}
-    display="flex"
-    flexDirection="column"
-  >
-    <BannerTitleArea><Title title={title} ghost={ghost} /></BannerTitleArea>
-    <BannerControlStrip><Controls {...controls} /></BannerControlStrip>
-  </Box>
+const CountingStatsBanner = ({ title, ghost, ...controls }) => (
+  <StatsScopeBanner gradient={GRADIENT} heading={<StatsScopeHeading title={title} ghost={ghost} />}>
+    <Controls {...controls} />
+  </StatsScopeBanner>
 );
-
-const MobileBanner = ({ title, ghost, ...controls }) => (
-  <Box position="relative" overflow="hidden" h="full" w="full" display="flex" flexDirection="column">
-    <Box position="relative" overflow="hidden" flex="1" minH={0} bg={GRADIENT} display="flex" flexDirection="column">
-      <BannerTitleArea><Title title={title} ghost={ghost} /></BannerTitleArea>
-    </Box>
-    <BannerControlStrip bg="transparent" borderTop="none"><Controls {...controls} /></BannerControlStrip>
-  </Box>
-);
-
-const CountingStatsBanner = (props) => {
-  const { isMobile } = useLayoutDensity();
-  const Banner = isMobile ? MobileBanner : DesktopBanner;
-  return <Banner {...props} />;
-};
 
 export default CountingStatsBanner;

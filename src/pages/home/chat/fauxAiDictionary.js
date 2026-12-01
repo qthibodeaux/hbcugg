@@ -10,11 +10,12 @@ import teamsData from "../../../data/teams.json";
 
 // 1. STOP WORDS (ignored during intent scoring, preserved in raw tokens & cleanedText)
 export const STOP_WORDS = new Set([
-    "i", "want", "to", "see", "the", "show", "me", "what", "are", "is", "who",
-    "how", "many", "can", "you", "give", "find", "lookup", "pull", "up", "tell",
-    "about", "for", "in", "on", "at", "of", "and", "or", "with", "a", "an",
-    "please", "hey", "yo", "let", "lets", "get", "check", "out", "their", "his",
-    "they", "them", "have", "has", "did", "does", "do", "was", "were", "be"
+    "i", "want", "to", "see", "the", "show", "me", "what", "waht", "wat", "wht", "whats",
+    "are", "is", "who", "whos", "how", "many", "can", "you", "give", "find", "lookup",
+    "pull", "up", "tell", "about", "for", "in", "on", "at", "of", "and", "or", "with",
+    "a", "an", "please", "hey", "yo", "let", "lets", "get", "check", "out", "their", "his",
+    "they", "them", "have", "has", "did", "does", "do", "was", "were", "be", "mean", "means",
+    "define", "definition", "explain", "meaning"
 ]);
 
 // 2. ACTIVE CLOCK / WEEK SIMULATOR PRESETS (For testing "today", "this week", "last week", "next week", Bye Weeks)
@@ -286,6 +287,885 @@ export const CLASSICS_CATALOG = [
         winnerScore: 40,
         loserScore: 38,
         summaryNote: "South Carolina State outlasted Prairie View A&M in a 4OT thriller (38–38 end of regulation / 4OT classic) at Mercedes-Benz Stadium in Atlanta to claim the 2025 HBCU National Title."
+    }
+];
+
+// 3b. THE HBCU GRIDIRON GLORY ANALYTICS & SCENARIO ENCYCLOPEDIA
+// Original, platform-specific definitions covering our Why & Glory Engine, Situational Scenarios,
+// Offensive & Defensive Spatial Grids, Roster Hub Intelligence, Coaching Analytics, and HBCU Culture.
+export const METRIC_GLOSSARY = [
+    // ─── I. PROPRIETARY GLORY & WHY ENGINE ──────────────────────────────────────
+    {
+        id: "glory-score",
+        category: "GLORY ENGINE",
+        name: "Glory Rating (0–100)",
+        shortTitle: "GLORY RATING (0–100)",
+        ghostText: "GLORY",
+        persona: "The 5-Pillar Standard",
+        aliases: [
+            "glory", "glory score", "glory rating", "qb glory", "why glory", "why engine",
+            "glory grades", "glory band", "5 pillars", "five pillars"
+        ],
+        formula: "IMPACT (30%) • DISRUPTION (22%) • EXECUTION (20%) • CONTEXT (20%) • CONSISTENCY (8%)",
+        definition: "GridIron Glory's signature 0–100 composite grade. Unlike raw box-score totals that reward stat-padding in blowouts, Glory weighs five distinct pillars—adjusting every snap for opponent defensive strength, leverage downs, and sample-size shrinkage (k=6).",
+        scenario: "A QB who throws for 195 yards with three 3rd-and-long conversions against Jackson State's top-ranked front grades higher in Glory than a 340-yard stat-pad in garbage time.",
+        benchmark: "ELITE BAND: 75+ • STRONG: 62–74 • SWAC/MEAC MEAN: 54.5 • WEAK: <45",
+        route: "/glory",
+        targetIntentId: "PLAYERS_GLORY_SPOTLIGHT",
+        relatedTerms: ["what is par", "what is why engine", "what is execution pillar"]
+    },
+    {
+        id: "why-engine",
+        category: "GLORY ENGINE",
+        name: "The 'Why' Causal Engine & Cause Buckets",
+        shortTitle: "THE 'WHY' ENGINE",
+        ghostText: "WHY",
+        persona: "The Causal Autopsy",
+        aliases: [
+            "why engine", "cause buckets", "why factors", "causal engine", "top driver",
+            "top detractor", "hype persona", "game autopsy"
+        ],
+        formula: "9 CAUSE BUCKETS: SITUATIONAL • SUSTAINABILITY • DEFENSIVE WALL • SELF-INFLICTED • CONSISTENCY • EXPLOSIVENESS • COACHING • FIELD POSITION • EXTERNAL",
+        definition: "Our post-game and season diagnostic engine that answers WHY a team won or lost. It ranks 18 underlying factors by net point delta and assigns a signature Persona (e.g., 'The Chain-Movers', 'The Ball Hawks', 'The Architect') to the decisive edge.",
+        scenario: "When a team outgains an opponent by 120 yards but loses, the Why Engine isolates 'Self-Inflicted Damage' (Turnover Margin + Red Zone Meltdown) as the #1 detractor.",
+        benchmark: "STRONG DRIVER: ≥ +1.2 IMPACT SCORE • FATAL DRAG: ≤ -1.5 IMPACT SCORE",
+        route: "/glory",
+        targetIntentId: "PLAYERS_GLORY_SPOTLIGHT",
+        relatedTerms: ["what is glory score", "what is self inflicted damage", "what is predictability index"]
+    },
+    {
+        id: "par",
+        category: "GLORY ENGINE",
+        name: "Points Above Replacement (PAR)",
+        shortTitle: "POINTS ABOVE REPLACEMENT",
+        ghostText: "PAR",
+        persona: "The True Value Ledger",
+        aliases: [
+            "par", "par rank", "points above replacement", "par score", "par rating",
+            "avg par", "par per game", "par/g", "replacement level"
+        ],
+        formula: "PAR = PLAYER NET SCORING VALUE − SWAC/MEAC REPLACEMENT STARTER BASELINE",
+        definition: "Quantifies how many net scoreboard points an individual player adds over a full season compared to a replacement-level HBCU starter at the exact same position group.",
+        scenario: "Allows direct cross-position value comparison—measuring whether a lockdown boundary cornerback adds more points to winning than a 900-yard rushing back.",
+        benchmark: "1ST-TEAM ALL-CONF: +14.0 PAR • IMPACT STARTER: +6.0 PAR • REPLACEMENT: 0.0 PAR",
+        route: "/players",
+        targetIntentId: "PLAYERS_GLORY_SPOTLIGHT",
+        relatedTerms: ["what is glory score", "what is epa", "what is success rate"]
+    },
+
+    // ─── II. CHAIN-MOVING & SCORING VALUE METRICS ───────────────────────────────
+    {
+        id: "success-rate",
+        category: "CHAIN SUSTAINABILITY",
+        name: "Success Rate (SR%)",
+        shortTitle: "SUCCESS RATE (SR%)",
+        ghostText: "SR%",
+        persona: "The Chain-Movers",
+        aliases: [
+            "success rate", "sucess rate", "succes rate", "sr", "sr%", "play success",
+            "play success rate", "scrimmage success", "staying on schedule", "on schedule"
+        ],
+        formula: "1ST DOWN: ≥50% OF YTG • 2ND DOWN: ≥70% OF YTG • 3RD/4TH DOWN: 100% OF YTG",
+        definition: "The heartbeat of offensive sustainability. Measures the percentage of snaps that keep the offense 'on schedule' ahead of the chains, filtering out misleading 1-play fluke bombs.",
+        scenario: "1st & 10 → 5+ yds is a Success. 2nd & 8 → 6+ yds is a Success. 3rd & 4 → 3 yds is a Failure because it forces a punt or 4th down.",
+        benchmark: "HBCU ELITE: 45.0%+ • SWAC/MEAC AVG: 39.4% • STALLED OFFENSE: <34.0%",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is early down success", "what is epa", "what is third down efficiency"]
+    },
+    {
+        id: "epa",
+        category: "SCORING VALUE",
+        name: "Expected Points Added (EPA)",
+        shortTitle: "EXPECTED POINTS ADDED",
+        ghostText: "EPA",
+        persona: "The Scoreboard Economist",
+        aliases: [
+            "epa", "expected points", "expected points added", "epa per play", "epa/play",
+            "net epa", "epa per dropback", "pass epa", "rush epa"
+        ],
+        formula: "EPA = EP(AFTER PLAY) − EP(BEFORE PLAY) BASED ON DOWN, DISTANCE & YARD LINE",
+        definition: "Translates raw yardage into real scoreboard points. Every yard is not created equal: EPA prices each snap by how much it changes the offense's mathematical probability of scoring on that drive.",
+        scenario: "A 5-yard run on 3rd & 4 at the opponent's 25-yard line adds +1.85 EPA (extends a scoring drive); a 5-yard run on 3rd & 15 at your own 20 loses -0.45 EPA (concedes a punt).",
+        benchmark: "CHAMPIONSHIP OFFENSE: +0.15 EPA/PLAY • LOCKDOWN DEFENSE: -0.10 EPA/PLAY",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is success rate", "what is leverage weighted success", "what is par"]
+    },
+    {
+        id: "early-down-success",
+        category: "CHAIN SUSTAINABILITY",
+        name: "Early-Down Efficiency (1st & 2nd Down)",
+        shortTitle: "EARLY-DOWN EFFICIENCY",
+        ghostText: "1ST&2ND",
+        persona: "The Chain-Movers",
+        aliases: [
+            "early down", "early downs", "early down success", "early down efficiency",
+            "first down efficiency", "1st and 2nd down", "staying ahead of chains"
+        ],
+        formula: "SUCCESS RATE ON 1ST & 2ND DOWN SNAPS ONLY",
+        definition: "Measures how effectively an offense avoids 3rd-and-long traps by winning 1st and 2nd down. In SWAC/MEAC play, 74% of drives that convert at least two 1st downs without facing 3rd & 7+ result in points or flipped field position.",
+        scenario: "An offense averaging 2nd & 4 can keep its entire run/RPO playbook open; an offense averaging 3rd & 9 becomes one-dimensional pass bait.",
+        benchmark: "ELITE RHYTHM: 47%+ EARLY-DOWN SR • DANGER ZONE: <36%",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is success rate", "what is third down distance", "what is predictability index"]
+    },
+    {
+        id: "yards-per-play",
+        category: "CHAIN SUSTAINABILITY",
+        name: "Yards Per Play (YPP)",
+        shortTitle: "YARDS PER PLAY (YPP)",
+        ghostText: "YPP",
+        persona: "The Blur",
+        aliases: [
+            "ypp", "yards per play", "yds per play", "yds/play", "offensive pop",
+            "yards per snap"
+        ],
+        formula: "TOTAL SCRIMMAGE YARDS (PASS + RUSH, NET OF SACKS) ÷ TOTAL SCRIMMAGE PLAYS",
+        definition: "Tempo-neutral measure of raw offensive firepower per snap, stripping away pace-of-play distortions between fast hurry-up teams and slow huddle teams.",
+        scenario: "A slow-tempo team scoring 28 points on 52 plays (6.4 YPP) is far more lethal per snap than an up-tempo offense needing 88 plays to gain the same yardage (4.1 YPP).",
+        benchmark: "ELITE POP: 6.0+ YPP • SWAC/MEAC AVG: 5.1 YPP • FLAT-FOOTED: <4.4 YPP",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is explosive play rate", "what is success rate", "what is ypa"]
+    },
+
+    // ─── III. SITUATIONAL & LEVERAGE SCENARIOS ──────────────────────────────────
+    {
+        id: "third-down-efficiency",
+        category: "MONEY DOWN SCENARIO",
+        name: "3rd Down Efficiency & Avg Distance-to-Go",
+        shortTitle: "3RD DOWN & DISTANCE",
+        ghostText: "3RD",
+        persona: "The Chain-Movers",
+        aliases: [
+            "3rd down", "third down", "third down efficiency", "3rd down conversion",
+            "money down", "third down distance", "3rd down distance", "avg distance to go"
+        ],
+        formula: "3RD DOWN CONVERSIONS ÷ ATTEMPTS (PAIRED WITH AVG YARDS-TO-GO ON 3RD DOWN)",
+        definition: "Evaluates drive-extending execution on the 'Money Down' alongside the average distance faced. Our model always pairs 3rd Down % with Average Yards-to-Go because 3rd & 2 and 3rd & 11 are completely different football scenarios.",
+        scenario: "Converting 46% on 3rd down when your average distance is 3rd & 5.2 is sustainable; converting 45% via low-probability 3rd & 12 scrambles will regress.",
+        benchmark: "ELITE CONVERSION: 44%+ • IDEAL AVG DISTANCE: ≤ 6.2 YDS TO GO",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is early down success", "what is short yardage", "what is fourth down aggression"]
+    },
+    {
+        id: "fourth-down-aggression",
+        category: "COACHING & LEVERAGE",
+        name: "4th Down Go Rate & Aggression Over Expected",
+        shortTitle: "4TH DOWN AGGRESSION",
+        ghostText: "4TH",
+        persona: "The Architect",
+        aliases: [
+            "4th down", "fourth down", "4th down go rate", "aggression over expected",
+            "going for it", "fourth down goes", "4th down conversion", "coaching aggression"
+        ],
+        formula: "GO RATE IN PLUS TERRITORY (OPP 49 TO RED ZONE) WITH ≤4 YARDS TO GO",
+        definition: "Tracks how often a coaching staff keeps the offense on the field in mathematically advantageous 4th-and-short situations rather than surrendering possession for minimal net punt yardage.",
+        scenario: "Going for 4th & 2 at the opponent's 38-yard line carries +6.4% win probability over punting into the end zone for a 18-yard net gain.",
+        benchmark: "AGGRESSIVE ARCHITECT: +12% OVER EXPECTED • CONSERVATIVE: PUNTING ON 4TH & ≤2 MIDFIELD",
+        route: "/coaches",
+        targetIntentId: "COACHES_ECOSYSTEM_HUB",
+        relatedTerms: ["what is predictability index", "what is halftime adjustment", "what is short yardage"]
+    },
+    {
+        id: "red-zone-efficiency",
+        category: "SCORING FINISHING",
+        name: "Red Zone Efficiency & TD Finishing Rate",
+        shortTitle: "RED ZONE FINISHING",
+        ghostText: "RZ%",
+        persona: "The Finishers",
+        aliases: [
+            "red zone", "redzone", "red zone efficiency", "red zone td", "red zone scoring",
+            "inside the 20", "finishing drives", "points per trip", "goal line"
+        ],
+        formula: "SCORING TRIPS (AND TD TRIPS) ÷ TOTAL DRIVES CROSSING THE OPPONENT 20-YARD LINE",
+        definition: "Measures an offense's ability to cash in deep penetrations inside the opponent's 20-yard line—specifically separating 7-point touchdowns from 3-point field goal settlements or empty turnovers.",
+        scenario: "Settling for three field goals instead of touchdowns inside the 15-yard line leaves 12 points on the grass—the #1 cause of upsets when a favorite outgains an underdog.",
+        benchmark: "ELITE FINISHING: 85%+ SCORING / 64%+ TD RATE • MELTDOWN: <68% SCORING",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is bend dont break", "what is short yardage", "what is why engine"]
+    },
+    {
+        id: "short-yardage-success",
+        category: "TRENCH SCENARIO",
+        name: "Short-Yardage & Power Success Rate",
+        shortTitle: "SHORT-YARDAGE POWER",
+        ghostText: "PWR",
+        persona: "The Wall",
+        aliases: [
+            "short yardage", "short yardage success", "power success", "power success rate",
+            "3rd and short", "4th and short", "goal line", "trench push", "and short"
+        ],
+        formula: "CONVERSION % ON 3RD/4TH DOWN WITH 1–2 YARDS TO GO + GOAL-LINE SNAPS (≤2 YD LINE)",
+        definition: "Pure physical trench test. When everyone in the stadium knows a run is coming with 1 or 2 yards to gain, can the offensive line generate vertical displacement, or does the defensive front build a wall?",
+        scenario: "Converting 3rd & 1 on the ground keeps clock-bleeding 4th-quarter drives alive; getting stuffed forces desperate punts.",
+        benchmark: "BULLDOZER TRENCHES: 74%+ CONVERSION • STUFFED FRONT: <58%",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is stuffed run rate", "what is opportunity rate", "what is red zone"]
+    },
+    {
+        id: "bend-dont-break",
+        category: "DEFENSIVE SCENARIO",
+        name: "Bend-Don't-Break Index (Defensive Red Zone Clamp)",
+        shortTitle: "BEND-DON'T-BREAK",
+        ghostText: "CLAMP",
+        persona: "The Defensive Wall",
+        aliases: [
+            "bend dont break", "bend don't break", "defensive red zone", "points per drive allowed",
+            "goal line stand", "red zone defense", "defensive wall"
+        ],
+        formula: "YARDS ALLOWED PER DRIVE VS. POINTS ALLOWED PER SCORING OPPORTUNITY INSIDE THE 25",
+        definition: "Measures how fiercely a defense tightens once the field shrinks inside its own 25-yard line—forcing field goals, missed kicks, or 4th-down stops after surrendering between-the-20s yardage.",
+        scenario: "A defense that gives up 380 yards but holds the opponent to 1-for-5 on Red Zone touchdowns wins the game in the compressed-field zone.",
+        benchmark: "ELITE CLAMP: <3.4 PTS PER TRIP INSIDE 20 • BROKEN WALL: >5.1 PTS/TRIP",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is red zone", "what is havoc rate", "what is turnover margin"]
+    },
+
+    // ─── IV. PASSING, RUSHING & SPATIAL GRIDS ───────────────────────────────────
+    {
+        id: "pass-3x3-grid",
+        category: "SPATIAL PASSING",
+        name: "3×3 Pass Direction & Depth Heat Map",
+        shortTitle: "3×3 PASS HEAT MAP",
+        ghostText: "3×3",
+        persona: "The Aerial Cartographer",
+        aliases: [
+            "3x3", "pass grid", "pass heat map", "passing heat map", "target depth",
+            "short medium deep", "left middle right", "pass zones", "throwing map"
+        ],
+        formula: "3 DEPTHS (SHORT <10 • MEDIUM 10–19 • DEEP 20+ YDS) × 3 LANES (LEFT • MIDDLE • RIGHT)",
+        definition: "Our 9-zone spatial passing matrix in Stat Lab and Deep Dive. Breaks down a quarterback's and receiver room's completion %, yards per attempt, and EPA across every sector of the field.",
+        scenario: "Exposes whether a QB only throws outside-the-numbers hitches (Short Left/Right) or attacks the intermediate MOF (Medium Middle 10–19 yds).",
+        benchmark: "DEEP SHOT (20+ YDS) CONF AVG: 36% COMP • INTERMEDIATE MOF ELITE: 62%+ COMP",
+        route: "/stats/deep-dive",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is ypa", "what is pressure rate", "what is qb glory"]
+    },
+    {
+        id: "rush-direction-zones",
+        category: "SPATIAL RUSHING",
+        name: "1×3 Rush Direction Lanes & Stuffed/Opportunity Rates",
+        shortTitle: "RUSH LANES & STUFF RATE",
+        ghostText: "LANES",
+        persona: "The Ground Architect",
+        aliases: [
+            "rush lanes", "rushing lanes", "left middle right rushing", "stuffed",
+            "stuffed rate", "stuffed carries", "opportunity rate", "opportunity carries",
+            "yards per carry", "ypc"
+        ],
+        formula: "STUFFED: ≤0 YDS GAINED • OPPORTUNITY CARRY: ≥4 YARDS GAINED • EXPLOSIVE: ≥10 / ≥20 YDS",
+        definition: "Splits every rushing attempt across Left, Middle, and Right creases while isolating offensive line blocking (Stuffed Rate ≤0 yds and Opportunity Rate ≥4 yds) from running back breakaway creation.",
+        scenario: "An RB averaging 3.6 YPC behind an O-line with a 28% Stuffed Rate may still be elite if he turns his clean creases into 15+ yard chunk runs.",
+        benchmark: "CLEAN CREASES: <16% STUFFED / 48%+ OPPORTUNITY RATE (≥4 YDS)",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is short yardage", "what is explosive play rate", "what is havoc rate"]
+    },
+    {
+        id: "explosive-play-rate",
+        category: "BIG PLAY THREAT",
+        name: "Explosive Play Rate (Chunk Plays)",
+        shortTitle: "EXPLOSIVE PLAY RATE",
+        ghostText: "BOOM",
+        persona: "The Lightning Bolt",
+        aliases: [
+            "explosive", "explosive play", "explosive plays", "explosive rate",
+            "chunk plays", "big plays", "explosive drives", "20 yard plays"
+        ],
+        formula: "RUSHING SNAPS ≥10 YARDS (AND ≥20 YDS) + PASSING SNAPS ≥15 YARDS (AND ≥25 YDS) ÷ TOTAL PLAYS",
+        definition: "Share of offensive snaps that generate instant chunk yardage. Sustaining 14-play drives in college football is difficult due to holding flags and missed assignments—explosive plays bypass the grind.",
+        scenario: "In our 2025 SWAC/MEAC dataset, drives containing at least one explosive play score points 63% of the time vs. just 14% for drives with zero chunk plays.",
+        benchmark: "LIGHTNING OFFENSE: 13.5%+ EXPLOSIVE RATE • LACKING POP: <8.5%",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is yards per play", "what is pass 3x3 grid", "what is negative play rate"]
+    },
+
+    // ─── V. DEFENSIVE DISRUPTION, TURNOVERS & SELF-INFLICTED DAMAGE ─────────────
+    {
+        id: "havoc-rate",
+        category: "DEFENSIVE DISRUPTION",
+        name: "Defensive Havoc Rate & Negative Play Rate",
+        shortTitle: "DEFENSIVE HAVOC RATE",
+        ghostText: "HAVOC",
+        persona: "The Disruptors",
+        aliases: [
+            "havoc", "havoc rate", "defensive havoc", "disruption rate", "tfl",
+            "tackles for loss", "negative play rate", "negative plays", "negative drives"
+        ],
+        formula: "HAVOC = (TFL + SACKS + FORCED FUMBLES + INT + PASS BREAKUPS) ÷ DEFENSIVE SNAPS",
+        definition: "Measures how frequently a defense destroys an offensive play behind the line of scrimmage or attacks the football in the air. A single TFL or sack drops an offense's drive scoring probability by more than half.",
+        scenario: "Putting an offense in 2nd & 14 via a 1st-down TFL forces predictable dropbacks where pass rushers can pin their ears back.",
+        benchmark: "SWAC/MEAC ELITE FRONT: 14.5%+ HAVOC RATE • PASSIVE DEFENSE: <9.0%",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is pressure rate", "what is turnover margin", "what is bend dont break"]
+    },
+    {
+        id: "pressure-rate",
+        category: "PASS RUSH",
+        name: "Pass Rush Pressure Rate & Sack Rate",
+        shortTitle: "PASS RUSH PRESSURE",
+        ghostText: "PRESS",
+        persona: "The Disruptors",
+        aliases: [
+            "pressure", "pressure rate", "pass rush", "pass rush pressure", "hurries",
+            "sack rate", "qb pressure", "sacks", "clean pocket"
+        ],
+        formula: "PRESSURE % = (SACKS + QB HURRIES + FORCED SCRAMBLES) ÷ PASS DROPBACKS",
+        definition: "Captures how often the defensive front collapses the pocket on pass dropbacks. Across SWAC/MEAC quarterbacks in 2025, completion percentage drops by 21.4% and interception rate triples when pressured.",
+        scenario: "Even when a pass rusher doesn't record a box-score sack, forcing an early back-foot throw on 3rd & 7 creates an incompletion or pick.",
+        benchmark: "ELITE PASS RUSH: 32%+ PRESSURE • CLEAN POCKET O-LINE: <19% ALLOWED",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is havoc rate", "what is pass 3x3 grid", "what is qb glory"]
+    },
+    {
+        id: "turnover-margin",
+        category: "POSSESSION SWING",
+        name: "Turnover Margin & Turnover Point Swing",
+        shortTitle: "TURNOVER SWING",
+        ghostText: "TAKE",
+        persona: "The Ball Hawks",
+        aliases: [
+            "turnover", "turnovers", "turnover margin", "turnover swing", "takeaways",
+            "giveaways", "ball hawks", "interceptions", "fumbles", "self inflicted"
+        ],
+        formula: "TAKEAWAYS (INT + FUMBLES RECOVERED) − GIVEAWAYS (WEIGHTED BY FIELD POSITION EPA)",
+        definition: "Tracks net possession theft and the resulting scoreboard swing. Every turnover steals a possession from one sideline and gifts starting field position to the other—averaging a 4.2-point EPA swing per event.",
+        scenario: "A pick-six or a fumble lost inside your own 25-yard line is an instant 7-to-10 point swing that can erase three quarters of yardage dominance.",
+        benchmark: "BALL HAWK TIER: +1.0/GM (+11 SEASON) • SELF-INFLICTED NIGHTMARE: -1.0/GM",
+        route: "/game-center",
+        targetIntentId: "GAMECENTER_STANDINGS_RACE",
+        relatedTerms: ["what is why engine", "what is hidden yardage", "what is penalty impact"]
+    },
+
+    // ─── VI. OFFICIATING, FIELD POSITION & COACHING TENDENCIES ──────────────────
+    {
+        id: "penalty-impact",
+        category: "DISCIPLINE & FLAGS",
+        name: "Penalty Impact & Drive Disruption by Flags",
+        shortTitle: "PENALTY DRIVE DISRUPTION",
+        ghostText: "FLAGS",
+        persona: "The Disciplinarians / The Ghosts",
+        aliases: [
+            "penalty", "penalties", "flags", "penalty impact", "drive disruption flags",
+            "officiating", "referee crew", "penalty leverage", "undisciplined"
+        ],
+        formula: "STALLED OFFENSIVE DRIVES (HOLDING / FALSE START) + EXTENDED OPPONENT DRIVES (DPI / ROUGHING)",
+        definition: "Separates harmless 5-yard flags from drive-killing or drive-extending leverage penalties. Tracked both by team discipline and by officiating crew tendencies in our Officials Hub.",
+        scenario: "A 10-yard offensive holding penalty on 1st & 10 drops drive conversion odds from 68% to 22%; a defensive pass interference on 3rd & 12 gifts an automatic 1st down.",
+        benchmark: "DISCIPLINED: <45 PENALTY YDS/GM • HIGH-FLAG CREW: 16+ FLAGS PER GAME",
+        route: "/officials",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is hidden yardage", "what is why engine", "what is consistency"]
+    },
+    {
+        id: "hidden-yardage",
+        category: "SPECIAL TEAMS & FIELD",
+        name: "Hidden Yardage & Starting Field Position",
+        shortTitle: "HIDDEN YARDAGE",
+        ghostText: "FIELD",
+        persona: "The Field Flippers",
+        aliases: [
+            "hidden yardage", "field position", "starting field position", "avg start field position",
+            "long field drives", "short field", "special teams", "net punt"
+        ],
+        formula: "(TEAM AVG STARTING YARD LINE − OPP AVG STARTING YARD LINE) × TOTAL DRIVES",
+        definition: "The invisible yardage won or lost between offensive series via punt exchanges, kick returns, touchbacks, and 4th-down stops. Starting at your own 38 instead of your own 22 over 12 drives equals +192 'free' yards.",
+        scenario: "A team winning the starting field position battle by +8 yards per drive only needs 62 yards to score a touchdown while the opponent must march 78 yards.",
+        benchmark: "DOMINANT FIELD EDGE: OWN 34+ AVG START • PINNED DEEP: OWN 23 OR WORSE",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is turnover margin", "what is penalty impact", "what is fourth down aggression"]
+    },
+    {
+        id: "predictability-index",
+        category: "COACHING TENDENCIES",
+        name: "Predictability Index & Halftime Adjustment Score",
+        shortTitle: "COACHING TENDENCIES",
+        ghostText: "CHESS",
+        persona: "The Architect",
+        aliases: [
+            "predictability", "predictability index", "halftime adjustment", "second half adjustment",
+            "run pass tendency", "play calling", "coaching style", "performance variance", "consistency"
+        ],
+        formula: "RUN/PASS ENTROPY BY DOWN & DISTANCE + 2ND-HALF EPA DELTA VS. 1ST-HALF BASELINE",
+        definition: "Evaluates play-calling disguise and locker-room adjustments. Predictability Index measures whether an offense telegraphs run on 1st & 10 or pass on 2nd & long; Halftime Adjustment measures 3rd-quarter EPA surge.",
+        scenario: "If an offense runs the ball 84% of the time on 1st & 10, opposing linebackers trigger downhill immediately—creating a high Predictability penalty.",
+        benchmark: "UNPREDICTABLE MIX: 48–55% BALANCED ENTROPY • ELITE 2H ADJUSTMENT: +0.18 EPA DELTA",
+        route: "/coaches",
+        targetIntentId: "COACHES_ECOSYSTEM_HUB",
+        relatedTerms: ["what is fourth down aggression", "what is why engine", "what is early down success"]
+    },
+
+    // ─── VII. ROSTER INTELLIGENCE & HBCU CULTURE ────────────────────────────────
+    {
+        id: "roster-portal-intelligence",
+        category: "ROSTER INTELLIGENCE",
+        name: "Transfer Portal Rate, Tier Breakdown & Veterans %",
+        shortTitle: "ROSTER & PORTAL INTEL",
+        ghostText: "PORTAL",
+        persona: "The Roster Builders",
+        aliases: [
+            "transfer rate", "transfer portal", "portal rate", "transfer tier", "p4 transfer",
+            "g5 transfer", "fcs transfer", "juco", "veterans", "veteran pct", "upperclassmen",
+            "experience score", "continuity"
+        ],
+        formula: "TRANSFER % (P4 • G5 • FCS • D2 • JUCO) + UPPERCLASS/VETERAN SHARE (JR • SR • GR)",
+        definition: "Roster Hub's blueprint for how each of the 18 SWAC/MEAC programs is constructed—tracking whether a roster is built through high-school developmental continuity or immediate transfer portal infusions.",
+        scenario: "Compares a veteran transfer-heavy contender (45%+ portal share with P4/G5 bounce-backs) against a homegrown upperclass developmental pipeline.",
+        benchmark: "SWAC/MEAC AVG PORTAL SHARE: ~34% • VETERAN-HEAVY ROSTER: 55%+ JR/SR/GR",
+        route: "/rosters",
+        targetIntentId: "SCHOOLS_ROSTER_BREAKDOWN",
+        relatedTerms: ["what is physical z-score", "what is recruiting pipeline", "what is par"]
+    },
+    {
+        id: "roster-physical-geography",
+        category: "ROSTER INTELLIGENCE",
+        name: "Physical Z-Score Outliers & Recruiting Pipeline Miles",
+        shortTitle: "SIZE Z-SCORES & PIPELINES",
+        ghostText: "Z-SCORE",
+        persona: "The Freaks & Pipelines",
+        aliases: [
+            "z-score", "z score", "size vs conference", "bmi", "body type", "physical outliers",
+            "recruiting distance", "in state pct", "recruiting hotspots", "pipeline"
+        ],
+        formula: "Z = (POSITION GROUP AVG WEIGHT/HEIGHT − CONF MEAN) ÷ CONF STD DEV • HAVERSINE MILES FROM CAMPUS",
+        definition: "Measures how a team's position groups stack up physically against the 18-team HBCU average (Z-Scores for Height, Weight, and BMI) alongside the geographic radius of their recruiting footprint.",
+        scenario: "Identifies whether a team fields a +1.4 Z-Score massive offensive line recruited nationally (750+ avg miles) or speed-built local talent (<180 miles).",
+        benchmark: "TRENCH GIANT UNIT: +1.0 Z-SCORE • LOCAL PIPELINE: >60% IN-STATE / <250 MILES",
+        route: "/rosters/breakdown",
+        targetIntentId: "SCHOOLS_ROSTER_BREAKDOWN",
+        relatedTerms: ["what is transfer rate", "what is short yardage", "what is par"]
+    },
+    {
+        id: "fifth-quarter-classics",
+        category: "HBCU HERITAGE",
+        name: "The Fifth Quarter & HBCU Classic Neutral-Site Culture",
+        shortTitle: "FIFTH QUARTER & CLASSICS",
+        ghostText: "5TH QTR",
+        persona: "The Pageantry & Tradition",
+        aliases: [
+            "fifth quarter", "5th quarter", "zero quarter", "battle of the bands",
+            "hbcu classic", "what is a classic", "celebration bowl", "swac meac"
+        ],
+        formula: "ZERO QUARTER FANFARE → HALFTIME FIELD SHOW → FIFTH QUARTER STAND BATTLE",
+        definition: "In HBCU football, the game never ends when the 4th-quarter clock hits 0:00. The 'Fifth Quarter' is the post-game showdown where both marching bands face off in the stands trade-for-trade, while Classics turn neutral-site NFL/bowl stadiums into cultural homecomings.",
+        scenario: "From the 68,000+ at the Bayou Classic in the Superdome and the Magic City Classic in Birmingham to the Celebration Bowl in Atlanta for the HBCU National Title.",
+        benchmark: "18 PROGRAMS (12 SWAC + 6 MEAC) • 100+ YEARS OF CLASSIC TRADITION",
+        route: "/schools/wiki",
+        targetIntentId: "SCHOOLS_WIKI_TRADITIONS",
+        relatedTerms: ["Who won the Bayou Classic?", "What is Alcorn's band name?", "Who won the Celebration Bowl?"]
+    },
+
+    // ─── VIII. GRANULAR PILLARS, PASS/RUN EFFICIENCY & GAME-STATE SCENARIOS ────
+    {
+        id: "glory-five-pillars",
+        category: "GLORY ARCHITECTURE",
+        name: "The 5 Glory Pillars & Confidence Shrinkage (k=6)",
+        shortTitle: "5 GLORY PILLARS & SHRINKAGE",
+        ghostText: "PILLAR",
+        persona: "The Glory Standard",
+        aliases: [
+            "glory pillars", "five pillars", "5 pillars", "execution pillar", "impact pillar",
+            "disruption pillar", "context pillar", "consistency pillar", "shrinkage", "confidence shrinkage"
+        ],
+        formula: "EXECUTION (20–30%) + IMPACT (25–30%) + DISRUPTION (20–22%) + CONTEXT (10–20%) + CONSISTENCY (8–15%)",
+        definition: "Every Glory Score is built on five non-overlapping pillars: Execution (down-to-down efficiency), Impact (scoring & chunk value), Disruption (havoc/sack avoidance or creation), Context (opponent & leverage adjustment), and Consistency (low game-to-game variance), stabilized by empirical Bayes shrinkage (k=6 games).",
+        scenario: "A backup QB who goes 4-for-4 for 80 yards in one appearance has his raw 98.0 grade pulled toward the SWAC/MEAC conference mean (54.52) via k=6 shrinkage until he logs starter volume.",
+        benchmark: "SHRINKAGE PRIOR: 54.52 CONF MEAN (k=6 GAMES) • FULL WEIGHT AT 8+ STARTS",
+        route: "/players",
+        targetIntentId: "PLAYERS_GLORY_SPOTLIGHT",
+        relatedTerms: ["what is qb glory", "what is par", "what is why engine"]
+    },
+    {
+        id: "ypa-air-yards-passing",
+        category: "PASSING EFFICIENCY",
+        name: "Yards Per Attempt (YPA), Completion % & Deep Shot Rate",
+        shortTitle: "YPA & VERTICAL PASSING",
+        ghostText: "YPA",
+        persona: "The Air Raid / Vertical Threat",
+        aliases: [
+            "ypa", "yards per attempt", "completion percentage", "completion pct", "comp pct",
+            "deep ball", "deep pass", "vertical passing", "pass efficiency", "passing efficiency",
+            "yards per completion", "ypc"
+        ],
+        formula: "YPA = TOTAL PASSING YARDS ÷ PASS ATTEMPTS (COMBINING COMP % × YARDS PER COMPLETION)",
+        definition: "The foundational measure of passing efficiency. Completion percentage alone can be inflated by 2-yard bubble screens; Yards Per Attempt (YPA) rewards quarterbacks who push the ball downfield into the Intermediate (10–19) and Deep (20+) tiers while protecting accuracy.",
+        scenario: "A QB completing 72% on swing passes at 5.4 YPA stalls out on 12-play drives, whereas a QB at 63% and 8.6 YPA flips the field in three throws.",
+        benchmark: "SWAC/MEAC ELITE PASSER: 8.2+ YPA & 62%+ COMP • DINK-AND-DUNK: <6.0 YPA",
+        route: "/stats/deep-dive",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is pass 3x3 grid", "what is pressure rate", "what is qb glory"]
+    },
+    {
+        id: "pass-defense-shutdown",
+        category: "COVERAGE DEFENSE",
+        name: "Pass Defense Efficiency & Lockdown Coverage",
+        shortTitle: "PASS DEFENSE EFFICIENCY",
+        ghostText: "LOCK",
+        persona: "The Shutdown",
+        aliases: [
+            "pass defense", "pass defense efficiency", "the shutdown", "coverage", "secondary",
+            "db lockdown", "pass breakups", "pbu", "interception rate", "opp comp pct"
+        ],
+        formula: "OPP PASS EPA/DROPBACK + PASS BREAKUP RATE (PBU + INT ÷ TARGETS) + DEEP 20+ DENIAL",
+        definition: "Evaluates how effectively a secondary erases throwing windows, forces tight-window incompletions, and caps vertical 20+ yard shots. Powers 'The Shutdown' persona in our Why & Glory Engine.",
+        scenario: "When a defense holds an opponent under 52% completion and zero deep completions over 20 yards, the opposing offense becomes one-dimensional.",
+        benchmark: "THE SHUTDOWN TIER: <52% OPP COMP & <5.8 OPP YPA • VULNERABLE SECONDARY: >7.8 YPA",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is pressure rate", "what is havoc rate", "what is turnover margin"]
+    },
+    {
+        id: "run-defense-wall",
+        category: "FRONT SEVEN DEFENSE",
+        name: "Run Defense Efficiency & Line-of-Scrimmage Wall",
+        shortTitle: "RUN DEFENSE WALL",
+        ghostText: "WALL",
+        persona: "The Wall",
+        aliases: [
+            "run defense", "run defense efficiency", "the wall", "stopping the run",
+            "rush defense", "yards per carry allowed", "ypc allowed", "front seven"
+        ],
+        formula: "OPP RUSH SUCCESS RATE + DEFENSIVE STUFF RATE (≤0 YDS) + SHORT-YARDAGE STOP %",
+        definition: "Measures how a defensive front seven controls the line of scrimmage—resetting the line backwards on early downs and slamming the door on 3rd & short. Powers 'The Wall' persona in our Why & Glory Engine.",
+        scenario: "Holding an opponent to 2.8 yards per carry and a 26% defensive stuff rate forces their quarterback into 3rd & 8+ passing situations all afternoon.",
+        benchmark: "THE WALL TIER: <3.3 YPC ALLOWED & 24%+ STUFFS • LEAKY FRONT: >4.8 YPC ALLOWED",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is stuff rate", "what is short yardage", "what is havoc rate"]
+    },
+    {
+        id: "scoring-drives-mix",
+        category: "DRIVE OUTCOMES",
+        name: "Scoring Drives %, Drive Result Mix & 3-and-Out Rate",
+        shortTitle: "DRIVE RESULT MIX",
+        ghostText: "DRIVES",
+        persona: "The Finishers",
+        aliases: [
+            "scoring drives", "drive efficiency", "three and out", "3 and out", "3-and-out",
+            "stalled drives", "drive mix", "points per drive", "ppd"
+        ],
+        formula: "SCORING DRIVES % = (TD DRIVES + FG DRIVES) ÷ TOTAL OFFENSIVE DRIVES (EXCL. END-OF-HALF KNEELS)",
+        definition: "Breaks down every offensive possession into its terminal outcome: Touchdown, Field Goal Attempt, Punt (including 3-and-Outs), Turnover, or Turnover on Downs.",
+        scenario: "Avoids misleading total-yardage stats: an offense that goes 3-and-out on 40% of its possessions leaves its defense exhausted on the field for 36+ minutes of game clock.",
+        benchmark: "ELITE OFFENSE: 42%+ SCORING DRIVES & <20% 3-AND-OUT • STALLED: >35% 3-AND-OUT",
+        route: "/stats",
+        targetIntentId: "STATLAB_PASSING_RUSHING",
+        relatedTerms: ["what is red zone efficiency", "what is success rate", "what is explosive play rate"]
+    },
+    {
+        id: "leverage-garbage-time",
+        category: "GAME-STATE CONTEXT",
+        name: "Leverage Weighting, Clutch Snaps & Garbage-Time Filter",
+        shortTitle: "LEVERAGE & GARBAGE TIME",
+        ghostText: "CLUTCH",
+        persona: "The Closer",
+        aliases: [
+            "garbage time", "leverage", "high leverage", "clutch", "win probability",
+            "wp", "fourth quarter", "4th quarter", "close game", "one score game"
+        ],
+        formula: "COMPETITIVE WIN PROBABILITY FILTER (SCORE MARGIN ≤16 IN 3Q, ≤11 IN 4Q)",
+        definition: "Separates competitive football from stat-padding when a game is already decided. Snaps in 1-score 4th-quarter situations receive maximum leverage weight in Glory and PAR; 4th-quarter snaps up or down by 28+ points Against backups are down-weighted as Garbage Time.",
+        scenario: "Throwing for 140 yards against prevent defense down 38–7 in the final 6 minutes does not boost a quarterback's Glory Score or PAR.",
+        benchmark: "HIGH LEVERAGE: 1-SCORE MARGIN IN 2H/OT • GARBAGE TIME: >24 PT MARGIN IN 4Q",
+        route: "/game-center",
+        targetIntentId: "PLAYERS_GLORY_SPOTLIGHT",
+        relatedTerms: ["what is par", "what is qb glory", "what is third down efficiency"]
+    },
+    {
+        id: "tiebreaker-standings-logic",
+        category: "STANDINGS & TITLE RACE",
+        name: "SWAC/MEAC Tiebreaker Trace, Magic Number & Games Back",
+        shortTitle: "TIEBREAKER & TITLE MATH",
+        ghostText: "TITLE",
+        persona: "The Contenders",
+        aliases: [
+            "tiebreaker", "tiebreakers", "games back", "magic number", "clinch",
+            "elimination", "head to head", "division race", "standings math"
+        ],
+        formula: "1. HEAD-TO-HEAD → 2. DIVISION RECORD → 3. COMMON OPPONENTS → 4. CONF POINT DIFFERENTIAL",
+        definition: "Game Center Standings doesn't just sort by win percentage—it runs the official SWAC East/West and MEAC multi-team tiebreaker cascade and outputs a human-readable Tiebreaker Trace explaining why Team A holds the #1 seed over Team B.",
+        scenario: "When two teams finish 6–2 in conference play, our Tiebreaker Trace immediately flags the head-to-head winner (e.g., Jackson State's tiebreaker edge or SC State's 5–0 MEAC sweep).",
+        benchmark: "SWAC: EAST CHAMPION VS WEST CHAMPION → MEAC vs SWAC IN CELEBRATION BOWL",
+        route: "/game-center/standings",
+        targetIntentId: "GAMECENTER_STANDINGS_RACE",
+        relatedTerms: ["What is South Carolina State's record?", "Who won the Celebration Bowl?", "what is fifth quarter"]
+    }
+];
+
+// 3C. FOOTBALL VERNACULAR INDEX — Translates everyday fan shorthand into canonical leaderboard & counting stats
+//     e.g., "Week 10 passing leaders" -> Passing Yards (passing_yards) for Week 10
+//     e.g., "leading rushers"         -> Rushing Yards (rushing_yards)
+//     e.g., "most picks"              -> Interceptions (interceptions)
+export const FOOTBALL_VERNACULAR_INDEX = [
+    // ─── PLAYER LEADERBOARDS (OFFENSE) ──────────────────────────────────────────
+    {
+        id: "vernacular_passing_yards",
+        entityScope: "PLAYER",
+        shortLabel: "PASSING YARDS",
+        vernacularRule: "In football vernacular, 'passing leaders' or 'top passers' without a specific rate qualifier always defaults to gross Passing Yards (YDS).",
+        leadersCategoryId: "passing",
+        weeklyBoardId: "passing_yards",
+        seasonBoardId: "passing_yards",
+        unitWeekly: "YDS",
+        unitSeason: "YDS",
+        ghostText: "PASS",
+        phrases: [
+            "passing leaders", "pass leaders", "passing yard leaders", "passing yards leaders",
+            "leading passers", "top passers", "most passing yards", "who leads in passing",
+            "passing leader", "top qb", "top qbs", "qb leaders", "air leaders", "most pass yards"
+        ],
+        conceptTrigger: { statTag: "stat:passing", requiresLeaderTag: true },
+        relatedQueries: ["Week 10 rushing leaders", "Week 10 receiving leaders", "2025 passing leaders"]
+    },
+    {
+        id: "vernacular_rushing_yards",
+        entityScope: "PLAYER",
+        shortLabel: "RUSHING YARDS",
+        vernacularRule: "In football vernacular, 'rushing leaders' or 'leading rushers' defaults to Rushing Yards (YDS) on the ground.",
+        leadersCategoryId: "rushing",
+        weeklyBoardId: "rushing_yards",
+        seasonBoardId: "rushing_yards",
+        unitWeekly: "YDS",
+        unitSeason: "YDS",
+        ghostText: "RUSH",
+        phrases: [
+            "rushing leaders", "rush leaders", "rushing yard leaders", "rushing yards leaders",
+            "leading rushers", "top rushers", "most rushing yards", "who leads in rushing",
+            "rushing leader", "ground leaders", "top running backs", "rb leaders", "most rush yards"
+        ],
+        conceptTrigger: { statTag: "stat:rushing", requiresLeaderTag: true },
+        relatedQueries: ["Week 10 passing leaders", "Week 10 receiving leaders", "2025 rushing leaders"]
+    },
+    {
+        id: "vernacular_receiving_yards",
+        entityScope: "PLAYER",
+        shortLabel: "RECEIVING YARDS",
+        vernacularRule: "In football vernacular, 'receiving leaders' or 'top receivers' defaults to Receiving Yards (YDS), whereas 'most catches' maps to Receptions (REC).",
+        leadersCategoryId: "receiving",
+        weeklyBoardId: "receiving_yards",
+        seasonBoardId: "receiving_yards",
+        unitWeekly: "YDS",
+        unitSeason: "YDS",
+        ghostText: "REC",
+        phrases: [
+            "receiving leaders", "receiving yard leaders", "receiving yards leaders",
+            "leading receivers", "top receivers", "top wideouts", "wr leaders",
+            "most receiving yards", "who leads in receiving", "receiving leader"
+        ],
+        conceptTrigger: { statTag: "stat:receiving", requiresLeaderTag: true },
+        relatedQueries: ["Week 10 reception leaders", "Week 10 passing leaders", "2025 receiving leaders"]
+    },
+    {
+        id: "vernacular_receptions",
+        entityScope: "PLAYER",
+        shortLabel: "RECEPTIONS (CATCHES)",
+        vernacularRule: "In football vernacular, 'most catches' or 'reception leaders' maps to total Receptions (REC) rather than receiving yardage.",
+        leadersCategoryId: null,
+        weeklyBoardId: "receptions",
+        seasonBoardId: "receptions",
+        unitWeekly: "REC",
+        unitSeason: "REC/G",
+        ghostText: "CATCH",
+        phrases: [
+            "reception leaders", "receptions leaders", "most receptions", "most catches",
+            "catch leaders", "leading in catches", "who has the most catches"
+        ],
+        conceptTrigger: null,
+        relatedQueries: ["Week 10 receiving leaders", "Week 10 passing leaders", "2025 receiving leaders"]
+    },
+    {
+        id: "vernacular_total_offense",
+        entityScope: "PLAYER",
+        shortLabel: "TOTAL OFFENSE YARDS",
+        vernacularRule: "In football vernacular, 'total offense leaders' combines a player's Passing Yards + Rushing Yards.",
+        leadersCategoryId: null,
+        weeklyBoardId: "total_offense",
+        seasonBoardId: "total_offense",
+        unitWeekly: "YDS",
+        unitSeason: "YDS/G",
+        ghostText: "TOT",
+        phrases: [
+            "total offense leaders", "total yards leaders", "most total yards",
+            "dual threat leaders", "all offense leaders"
+        ],
+        conceptTrigger: null,
+        relatedQueries: ["Week 10 passing leaders", "Week 10 all-purpose leaders", "2025 passing leaders"]
+    },
+    {
+        id: "vernacular_all_purpose",
+        entityScope: "PLAYER",
+        shortLabel: "ALL-PURPOSE YARDS",
+        vernacularRule: "In football vernacular, 'all-purpose leaders' combines Rushing + Receiving + Kick/Punt Return Yards.",
+        leadersCategoryId: null,
+        weeklyBoardId: "all_purpose",
+        seasonBoardId: "all_purpose",
+        unitWeekly: "YDS",
+        unitSeason: "YDS/G",
+        ghostText: "ALL",
+        phrases: [
+            "all purpose leaders", "all-purpose leaders", "all purpose yards",
+            "all-purpose yards leaders", "most all purpose yards"
+        ],
+        conceptTrigger: null,
+        relatedQueries: ["Week 10 rushing leaders", "Week 10 receiving leaders", "Week 10 touchdown leaders"]
+    },
+    {
+        id: "vernacular_touchdowns",
+        entityScope: "PLAYER",
+        shortLabel: "TOUCHDOWNS SCORED",
+        vernacularRule: "In football vernacular, 'touchdown leaders' or 'most TDs' maps to non-passing Touchdowns Scored (Rushing + Receiving + Return TDs).",
+        leadersCategoryId: null,
+        weeklyBoardId: "touchdowns",
+        seasonBoardId: "touchdowns",
+        unitWeekly: "TD",
+        unitSeason: "TD/G",
+        ghostText: "TD",
+        phrases: [
+            "touchdown leaders", "td leaders", "most touchdowns", "most tds",
+            "scoring leaders", "who scored the most touchdowns"
+        ],
+        conceptTrigger: null,
+        relatedQueries: ["Week 10 rushing leaders", "Week 10 receiving leaders", "Week 10 passing leaders"]
+    },
+
+    // ─── PLAYER LEADERBOARDS (DEFENSE) ──────────────────────────────────────────
+    {
+        id: "vernacular_tackles",
+        entityScope: "PLAYER",
+        shortLabel: "TOTAL TACKLES",
+        vernacularRule: "In football vernacular, 'tackle leaders' or 'leading tacklers' defaults to Total Tackles (Solo + Assisted).",
+        leadersCategoryId: "tackles",
+        weeklyBoardId: "tackles",
+        seasonBoardId: "tackles",
+        unitWeekly: "TKL",
+        unitSeason: "TKL",
+        ghostText: "TKL",
+        phrases: [
+            "tackle leaders", "tackles leaders", "leading tacklers", "top tacklers",
+            "most tackles", "who leads in tackles", "tackling leaders"
+        ],
+        conceptTrigger: null,
+        relatedQueries: ["Week 10 sack leaders", "Week 10 tfl leaders", "Week 10 interception leaders"]
+    },
+    {
+        id: "vernacular_tfl",
+        entityScope: "PLAYER",
+        shortLabel: "TACKLES FOR LOSS (TFL)",
+        vernacularRule: "In football vernacular, 'TFL leaders' tracks Tackles For Loss behind the line of scrimmage.",
+        leadersCategoryId: null,
+        weeklyBoardId: "tackles_for_loss",
+        seasonBoardId: "tackles_for_loss",
+        unitWeekly: "TFL",
+        unitSeason: "TFL/G",
+        ghostText: "TFL",
+        phrases: [
+            "tfl leaders", "tackles for loss leaders", "most tfls",
+            "most tackles for loss", "leading in tfl"
+        ],
+        conceptTrigger: null,
+        relatedQueries: ["Week 10 sack leaders", "Week 10 tackle leaders", "what is havoc rate"]
+    },
+    {
+        id: "vernacular_sacks",
+        entityScope: "PLAYER",
+        shortLabel: "DEFENSIVE SACKS",
+        vernacularRule: "In football vernacular, 'sack leaders' or 'pass rush leaders' defaults to quarterback Sacks (SCK).",
+        leadersCategoryId: "sacks",
+        weeklyBoardId: "sacks",
+        seasonBoardId: "sacks",
+        unitWeekly: "SCK",
+        unitSeason: "SCK",
+        ghostText: "SACK",
+        phrases: [
+            "sack leaders", "sacks leaders", "most sacks", "leading sackers",
+            "pass rush leaders", "who leads in sacks", "top pass rushers"
+        ],
+        conceptTrigger: null,
+        relatedQueries: ["Week 10 tfl leaders", "Week 10 tackle leaders", "Week 10 interception leaders"]
+    },
+    {
+        id: "vernacular_interceptions",
+        entityScope: "PLAYER",
+        shortLabel: "INTERCEPTIONS (PICKS)",
+        vernacularRule: "In football vernacular, 'interception leaders', 'pick leaders', or 'ball hawks' maps to defensive Interceptions (INT).",
+        leadersCategoryId: "interceptions",
+        weeklyBoardId: "interceptions",
+        seasonBoardId: "interceptions",
+        unitWeekly: "INT",
+        unitSeason: "INT",
+        ghostText: "INT",
+        phrases: [
+            "interception leaders", "interceptions leaders", "int leaders",
+            "pick leaders", "most interceptions", "most picks", "who leads in interceptions"
+        ],
+        conceptTrigger: null,
+        relatedQueries: ["Week 10 pass breakup leaders", "Week 10 sack leaders", "Week 10 tackle leaders"]
+    },
+    {
+        id: "vernacular_pbu",
+        entityScope: "PLAYER",
+        shortLabel: "PASS BREAKUPS (PBU)",
+        vernacularRule: "In football vernacular, 'PBU leaders' tracks deflected passes in coverage.",
+        leadersCategoryId: null,
+        weeklyBoardId: "pass_breakups",
+        seasonBoardId: "pass_breakups",
+        unitWeekly: "PBU",
+        unitSeason: "PBU/G",
+        ghostText: "PBU",
+        phrases: [
+            "pass breakup leaders", "pbu leaders", "most pass breakups", "most pbus"
+        ],
+        conceptTrigger: null,
+        relatedQueries: ["Week 10 interception leaders", "Week 10 sack leaders", "what is pass defense efficiency"]
+    },
+
+    // ─── TEAM LEADERBOARDS ──────────────────────────────────────────────────────
+    {
+        id: "vernacular_team_scoring_offense",
+        entityScope: "TEAM",
+        shortLabel: "TEAM SCORING OFFENSE",
+        vernacularRule: "In football vernacular, 'best scoring offense' or 'highest scoring team' maps to Points Per Game (PTS/G).",
+        leadersCategoryId: null,
+        weeklyBoardId: "points",
+        seasonBoardId: "points_per_game",
+        unitWeekly: "PTS",
+        unitSeason: "PTS/G",
+        ghostText: "PTS",
+        phrases: [
+            "best scoring offense", "highest scoring team", "most points per game",
+            "team scoring leaders", "top scoring team", "top scoring offense"
+        ],
+        conceptTrigger: null,
+        relatedQueries: ["best scoring defense", "2025 passing leaders", "2025 rushing leaders"]
+    },
+    {
+        id: "vernacular_team_scoring_defense",
+        entityScope: "TEAM",
+        shortLabel: "TEAM SCORING DEFENSE",
+        vernacularRule: "In football vernacular, 'best scoring defense' or 'stingiest defense' maps to lowest Points Allowed Per Game.",
+        leadersCategoryId: null,
+        weeklyBoardId: "points_allowed",
+        seasonBoardId: "points_allowed_per_game",
+        unitWeekly: "PTS ALLOWED",
+        unitSeason: "PTS/G ALLOWED",
+        ghostText: "DEF",
+        phrases: [
+            "best scoring defense", "fewest points allowed", "stingiest defense",
+            "best defense in the swac", "top scoring defense"
+        ],
+        conceptTrigger: null,
+        relatedQueries: ["best scoring offense", "2025 sack leaders", "2025 tackle leaders"]
     }
 ];
 
@@ -933,6 +1813,34 @@ export const INTENT_BLUEPRINTS = [
 
 export const QUICK_TEST_PROMPTS = [
     {
+        category: "⚡ Vernacular ('Week 10 passing leaders')",
+        prompt: "Week 10 passing leaders"
+    },
+    {
+        category: "⚡ Abbrev Name ('Cam Peters')",
+        prompt: "Cam Peters"
+    },
+    {
+        category: "⚡ Glossary: Success Rate ('waht is success rate')",
+        prompt: "waht is success rate"
+    },
+    {
+        category: "⚡ Glossary: Why Engine & Personas",
+        prompt: "explain the why engine"
+    },
+    {
+        category: "⚡ Glossary: Bend Don't Break",
+        prompt: "what does bend dont break mean"
+    },
+    {
+        category: "⚡ Glossary: 3x3 Pass Grid",
+        prompt: "what is the 3x3 pass grid"
+    },
+    {
+        category: "⚡ Abbrev Name ('Cam Peters')",
+        prompt: "Cam Peters"
+    },
+    {
         category: "⚡ Player Typo ('jauylon toblert')",
         prompt: "jauylon toblert"
     },
@@ -951,10 +1859,6 @@ export const QUICK_TEST_PROMPTS = [
     {
         category: "⚡ Relative: Play Today?",
         prompt: "Who does Southern play today?"
-    },
-    {
-        category: "⚡ Relative: Next Week",
-        prompt: "Who does Jackson State play next week?"
     },
     {
         category: "📊 Roster Hub + Typo (Full Bento)",

@@ -177,11 +177,23 @@ const ExpectedPoints = ({ game, awayId, homeId, size }) => {
   );
 };
 
+// A card a host surface can open (the Faux AI stage): the whole card is the click target, ringed on hover.
+// Without `onOpen` it is the card alone, so the export posters are unchanged.
+const Openable = ({ onOpen, label, children }) => (onOpen ? (
+  <Box position="relative" role="button" tabIndex={0} aria-label={`Open ${label}`} cursor="pointer" onClick={onOpen}
+    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(); } }}
+    display="flex" flexDirection="column" css={{ "&:hover > .gg-flow-ring": { opacity: 1 } }}>
+    {children}
+    <Box className="gg-flow-ring" position="absolute" inset={0} borderRadius="1rem" border="0.1875rem solid" borderColor="brand.500" opacity={0} transition="opacity 0.15s" pointerEvents="none" />
+  </Box>
+) : children);
+
 // `stacked`: the three cards one above the other (the 16:9 Offensive Breakdown's left column).
-export const GameFlowStrip = ({ game, awayId, homeId, stacked = false }) => (
+// `onPart(part)` (optional): each card opens on its own: "lineScore", "winProbability", "expectedPoints".
+export const GameFlowStrip = ({ game, awayId, homeId, stacked = false, onPart = null }) => (
   <Grid templateColumns={stacked ? "minmax(0,1fr)" : "repeat(3, minmax(0,1fr))"} gap="0.75rem" mb={stacked ? 0 : "1.125rem"} alignItems="stretch">
-    <LineScore game={game} awayId={awayId} homeId={homeId} size={stacked ? SIZES.wide : SIZES.tall} />
-    <WinProbability game={game} awayId={awayId} homeId={homeId} size={stacked ? SIZES.wide : SIZES.tall} />
-    <ExpectedPoints game={game} awayId={awayId} homeId={homeId} size={stacked ? SIZES.wide : SIZES.tall} />
+    <Openable onOpen={onPart && (() => onPart("lineScore"))} label="the scoring"><LineScore game={game} awayId={awayId} homeId={homeId} size={stacked ? SIZES.wide : SIZES.tall} /></Openable>
+    <Openable onOpen={onPart && (() => onPart("winProbability"))} label="win probability"><WinProbability game={game} awayId={awayId} homeId={homeId} size={stacked ? SIZES.wide : SIZES.tall} /></Openable>
+    <Openable onOpen={onPart && (() => onPart("expectedPoints"))} label="expected points"><ExpectedPoints game={game} awayId={awayId} homeId={homeId} size={stacked ? SIZES.wide : SIZES.tall} /></Openable>
   </Grid>
 );

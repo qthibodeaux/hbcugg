@@ -277,6 +277,7 @@ See `useEffectDoctorine.md` for full rationale.
 | `whiteAlpha.200` | rgba(255,255,255,0.12) | Hover states |
 
 ### Visual Style
+- **The data is the template.** No layout template for editorial content (deep dives, recaps, narrative cards, stage screens, definitions): each piece's information decides how it is shown. Read `AgentDesignBible.md` section 1d before designing any set of cards or posters.
 - Dark mode only — near-black backgrounds, red accents
 - Bold uppercase headlines with tight letter-spacing
 - Left border accent bars (4px, `brand.500`) for section labels

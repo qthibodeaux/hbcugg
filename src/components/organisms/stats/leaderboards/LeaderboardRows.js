@@ -32,10 +32,10 @@ export const Row = ({ pal, board, r, rank, kind, mode, player, team, winner, byC
   const unit = board.unit ?? (isPlayer ? null : TEAM_UNITS[board.id]);
   const line1 = mode === "week"
     ? gameLine(r)
-    : isPlayer ? (player && SEASON_LINES[board.id]?.(player)) || `${num(r.total)} total` : (team && TEAM_LINES[board.id]?.(team)) || `${r.games} G`;
+    : isPlayer ? (player && SEASON_LINES[board.id]?.(player)) || `${num(r.total)} total` : (team && TEAM_LINES[board.id]?.(team)) || null;
   const line2 = mode === "week"
     ? isPlayer && r.season_game_rank && r.season_games ? `${ordinal(r.season_game_rank)} of ${num(r.season_games)} games this season` : null
-    : isPlayer ? `${r.games} G, ${num(r.total)} total` : team && TEAM_LINES[board.id] ? `${r.games} G` : null;
+    : isPlayer ? `${r.games} G, ${num(r.total)} total` : null;
   return (
     <Grid templateColumns="26px 48px minmax(0,1fr) auto" columnGap="12px" alignItems="center" bg={win ? win.fill : medal ? `linear-gradient(${medal}, ${medal}), ${pal.panel}` : pal.panel} color={win ? win.ink : undefined} borderLeft={`4px solid ${win ? win.ink : primaryOf(r.team_id)}`} px="12px" py="10px" minH="78px">
       <Flex direction="column" align="center" gap="3px" alignSelf="start" pt="2px">
