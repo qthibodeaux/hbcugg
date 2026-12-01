@@ -1,0 +1,1434 @@
+{
+  "game_id": "2026-12-05_swacaamu_at_swacpvamu",
+  "season": 2026,
+  "generated_at": "2026-11-29T05:21:08-06:00",
+  "status": "scheduled",
+  "played_game_path_id": null,
+  "date": "2026-12-05",
+  "week": 14,
+  "week_label": "SWAC Championship",
+  "kickoff": {
+    "at": "2026-12-05T13:00:00-06:00",
+    "label": "1:00 PM CT",
+    "tbd": false
+  },
+  "venue": {
+    "stadium_name": "Panther Stadium at Blackshear Field",
+    "city": "Prairie View, TX",
+    "sponsor": null,
+    "neutral_site": false,
+    "neutral_site_name": null
+  },
+  "event": {
+    "kind": "championship",
+    "name": "SWAC Championship",
+    "type_id": "swac_championship",
+    "type_label": "SWAC Football Championship",
+    "owner_team_id": null
+  },
+  "flags": {
+    "is_rivalry": false,
+    "is_homecoming": false,
+    "is_conference_championship": true,
+    "is_celebration_bowl": false
+  },
+  "away": {
+    "team_id": "swacaamu",
+    "record_entering": "9-3",
+    "conference_record_entering": "6-2",
+    "conference": "SWAC",
+    "coaches": {
+      "head_coach": "Sam Shade",
+      "offensive_coordinator": "Dennis Alexander",
+      "defensive_coordinator": "Chris Shelling"
+    },
+    "quarterback": {
+      "person_id": "PERS_00000446",
+      "name": "Cornelious Brown IV",
+      "last_name": "Brown",
+      "image_url": "https://aamusports.com/images/2026/7/13/26CorneliousBrownIV.jpg",
+      "games_played": 9,
+      "line": {
+        "cmp": 156,
+        "att": 274,
+        "yds": 2031,
+        "td": 20,
+        "int": 7,
+        "sacks": 5
+      },
+      "air_yards": {
+        "attempts": 232,
+        "adot": 9.03,
+        "bins": [
+          {
+            "yards": -5,
+            "share": 0.0043
+          },
+          {
+            "yards": -4,
+            "share": 0.0388
+          },
+          {
+            "yards": -3,
+            "share": 0.0129
+          },
+          {
+            "yards": -2,
+            "share": 0.0259
+          },
+          {
+            "yards": -1,
+            "share": 0.0172
+          },
+          {
+            "yards": 0,
+            "share": 0.0862
+          },
+          {
+            "yards": 1,
+            "share": 0.0431
+          },
+          {
+            "yards": 2,
+            "share": 0.0431
+          },
+          {
+            "yards": 3,
+            "share": 0.0733
+          },
+          {
+            "yards": 4,
+            "share": 0.0647
+          },
+          {
+            "yards": 5,
+            "share": 0.0776
+          },
+          {
+            "yards": 6,
+            "share": 0.0603
+          },
+          {
+            "yards": 7,
+            "share": 0.0302
+          },
+          {
+            "yards": 8,
+            "share": 0.0345
+          },
+          {
+            "yards": 9,
+            "share": 0.0388
+          },
+          {
+            "yards": 10,
+            "share": 0.0216
+          },
+          {
+            "yards": 11,
+            "share": 0.0129
+          },
+          {
+            "yards": 12,
+            "share": 0.0216
+          },
+          {
+            "yards": 13,
+            "share": 0.0216
+          },
+          {
+            "yards": 14,
+            "share": 0.0259
+          },
+          {
+            "yards": 15,
+            "share": 0.0302
+          },
+          {
+            "yards": 16,
+            "share": 0.0216
+          },
+          {
+            "yards": 17,
+            "share": 0.0172
+          },
+          {
+            "yards": 18,
+            "share": 0.0043
+          },
+          {
+            "yards": 19,
+            "share": 0.0259
+          },
+          {
+            "yards": 20,
+            "share": 0.0129
+          },
+          {
+            "yards": 21,
+            "share": 0.0129
+          },
+          {
+            "yards": 22,
+            "share": 0.0086
+          },
+          {
+            "yards": 23,
+            "share": 0.0129
+          },
+          {
+            "yards": 24,
+            "share": 0.0086
+          },
+          {
+            "yards": 25,
+            "share": 0.0
+          },
+          {
+            "yards": 26,
+            "share": 0.0043
+          },
+          {
+            "yards": 27,
+            "share": 0.0043
+          },
+          {
+            "yards": 28,
+            "share": 0.0086
+          },
+          {
+            "yards": 29,
+            "share": 0.0172
+          },
+          {
+            "yards": 30,
+            "share": 0.056
+          }
+        ],
+        "league_bins": [
+          {
+            "yards": -5,
+            "share": 0.017
+          },
+          {
+            "yards": -4,
+            "share": 0.0135
+          },
+          {
+            "yards": -3,
+            "share": 0.0244
+          },
+          {
+            "yards": -2,
+            "share": 0.0302
+          },
+          {
+            "yards": -1,
+            "share": 0.0285
+          },
+          {
+            "yards": 0,
+            "share": 0.0919
+          },
+          {
+            "yards": 1,
+            "share": 0.0349
+          },
+          {
+            "yards": 2,
+            "share": 0.0376
+          },
+          {
+            "yards": 3,
+            "share": 0.0546
+          },
+          {
+            "yards": 4,
+            "share": 0.0631
+          },
+          {
+            "yards": 5,
+            "share": 0.0684
+          },
+          {
+            "yards": 6,
+            "share": 0.0534
+          },
+          {
+            "yards": 7,
+            "share": 0.0484
+          },
+          {
+            "yards": 8,
+            "share": 0.0317
+          },
+          {
+            "yards": 9,
+            "share": 0.0376
+          },
+          {
+            "yards": 10,
+            "share": 0.0329
+          },
+          {
+            "yards": 11,
+            "share": 0.0273
+          },
+          {
+            "yards": 12,
+            "share": 0.0223
+          },
+          {
+            "yards": 13,
+            "share": 0.0223
+          },
+          {
+            "yards": 14,
+            "share": 0.022
+          },
+          {
+            "yards": 15,
+            "share": 0.0264
+          },
+          {
+            "yards": 16,
+            "share": 0.0191
+          },
+          {
+            "yards": 17,
+            "share": 0.0138
+          },
+          {
+            "yards": 18,
+            "share": 0.0097
+          },
+          {
+            "yards": 19,
+            "share": 0.012
+          },
+          {
+            "yards": 20,
+            "share": 0.0138
+          },
+          {
+            "yards": 21,
+            "share": 0.0088
+          },
+          {
+            "yards": 22,
+            "share": 0.0068
+          },
+          {
+            "yards": 23,
+            "share": 0.0115
+          },
+          {
+            "yards": 24,
+            "share": 0.01
+          },
+          {
+            "yards": 25,
+            "share": 0.0076
+          },
+          {
+            "yards": 26,
+            "share": 0.0073
+          },
+          {
+            "yards": 27,
+            "share": 0.0062
+          },
+          {
+            "yards": 28,
+            "share": 0.0056
+          },
+          {
+            "yards": 29,
+            "share": 0.0073
+          },
+          {
+            "yards": 30,
+            "share": 0.0719
+          }
+        ],
+        "deep_30_share": 0.056,
+        "league_deep_30_share": 0.0719
+      },
+      "passing_success_rate": 0.4154,
+      "dropbacks": 272
+    }
+  },
+  "home": {
+    "team_id": "swacpvamu",
+    "record_entering": "7-5",
+    "conference_record_entering": "6-2",
+    "conference": "SWAC",
+    "coaches": {
+      "head_coach": "Tremaine Jackson",
+      "offensive_coordinator": "Clifford Fedd",
+      "defensive_coordinator": "Brandon Andersen"
+    },
+    "quarterback": {
+      "person_id": "PERS_00012215",
+      "name": "Tevin Carter",
+      "last_name": "Carter",
+      "image_url": "https://pvpanthers.com/images/2026/4/21/11_Tevin_Carter.jpg",
+      "games_played": 8,
+      "line": {
+        "cmp": 151,
+        "att": 207,
+        "yds": 1347,
+        "td": 12,
+        "int": 7,
+        "sacks": 13
+      },
+      "air_yards": {
+        "attempts": 177,
+        "adot": 5.77,
+        "bins": [
+          {
+            "yards": -5,
+            "share": 0.0339
+          },
+          {
+            "yards": -4,
+            "share": 0.0282
+          },
+          {
+            "yards": -3,
+            "share": 0.0169
+          },
+          {
+            "yards": -2,
+            "share": 0.0452
+          },
+          {
+            "yards": -1,
+            "share": 0.0226
+          },
+          {
+            "yards": 0,
+            "share": 0.1695
+          },
+          {
+            "yards": 1,
+            "share": 0.0791
+          },
+          {
+            "yards": 2,
+            "share": 0.0226
+          },
+          {
+            "yards": 3,
+            "share": 0.0621
+          },
+          {
+            "yards": 4,
+            "share": 0.1017
+          },
+          {
+            "yards": 5,
+            "share": 0.0508
+          },
+          {
+            "yards": 6,
+            "share": 0.0113
+          },
+          {
+            "yards": 7,
+            "share": 0.0452
+          },
+          {
+            "yards": 8,
+            "share": 0.0226
+          },
+          {
+            "yards": 9,
+            "share": 0.0282
+          },
+          {
+            "yards": 10,
+            "share": 0.0169
+          },
+          {
+            "yards": 11,
+            "share": 0.0452
+          },
+          {
+            "yards": 12,
+            "share": 0.0282
+          },
+          {
+            "yards": 13,
+            "share": 0.0226
+          },
+          {
+            "yards": 14,
+            "share": 0.0226
+          },
+          {
+            "yards": 15,
+            "share": 0.0056
+          },
+          {
+            "yards": 16,
+            "share": 0.0226
+          },
+          {
+            "yards": 17,
+            "share": 0.0
+          },
+          {
+            "yards": 18,
+            "share": 0.0056
+          },
+          {
+            "yards": 19,
+            "share": 0.0169
+          },
+          {
+            "yards": 20,
+            "share": 0.0056
+          },
+          {
+            "yards": 21,
+            "share": 0.0056
+          },
+          {
+            "yards": 22,
+            "share": 0.0056
+          },
+          {
+            "yards": 23,
+            "share": 0.0113
+          },
+          {
+            "yards": 24,
+            "share": 0.0113
+          },
+          {
+            "yards": 25,
+            "share": 0.0
+          },
+          {
+            "yards": 26,
+            "share": 0.0
+          },
+          {
+            "yards": 27,
+            "share": 0.0
+          },
+          {
+            "yards": 28,
+            "share": 0.0
+          },
+          {
+            "yards": 29,
+            "share": 0.0056
+          },
+          {
+            "yards": 30,
+            "share": 0.0282
+          }
+        ],
+        "league_bins": [
+          {
+            "yards": -5,
+            "share": 0.017
+          },
+          {
+            "yards": -4,
+            "share": 0.0135
+          },
+          {
+            "yards": -3,
+            "share": 0.0244
+          },
+          {
+            "yards": -2,
+            "share": 0.0302
+          },
+          {
+            "yards": -1,
+            "share": 0.0285
+          },
+          {
+            "yards": 0,
+            "share": 0.0919
+          },
+          {
+            "yards": 1,
+            "share": 0.0349
+          },
+          {
+            "yards": 2,
+            "share": 0.0376
+          },
+          {
+            "yards": 3,
+            "share": 0.0546
+          },
+          {
+            "yards": 4,
+            "share": 0.0631
+          },
+          {
+            "yards": 5,
+            "share": 0.0684
+          },
+          {
+            "yards": 6,
+            "share": 0.0534
+          },
+          {
+            "yards": 7,
+            "share": 0.0484
+          },
+          {
+            "yards": 8,
+            "share": 0.0317
+          },
+          {
+            "yards": 9,
+            "share": 0.0376
+          },
+          {
+            "yards": 10,
+            "share": 0.0329
+          },
+          {
+            "yards": 11,
+            "share": 0.0273
+          },
+          {
+            "yards": 12,
+            "share": 0.0223
+          },
+          {
+            "yards": 13,
+            "share": 0.0223
+          },
+          {
+            "yards": 14,
+            "share": 0.022
+          },
+          {
+            "yards": 15,
+            "share": 0.0264
+          },
+          {
+            "yards": 16,
+            "share": 0.0191
+          },
+          {
+            "yards": 17,
+            "share": 0.0138
+          },
+          {
+            "yards": 18,
+            "share": 0.0097
+          },
+          {
+            "yards": 19,
+            "share": 0.012
+          },
+          {
+            "yards": 20,
+            "share": 0.0138
+          },
+          {
+            "yards": 21,
+            "share": 0.0088
+          },
+          {
+            "yards": 22,
+            "share": 0.0068
+          },
+          {
+            "yards": 23,
+            "share": 0.0115
+          },
+          {
+            "yards": 24,
+            "share": 0.01
+          },
+          {
+            "yards": 25,
+            "share": 0.0076
+          },
+          {
+            "yards": 26,
+            "share": 0.0073
+          },
+          {
+            "yards": 27,
+            "share": 0.0062
+          },
+          {
+            "yards": 28,
+            "share": 0.0056
+          },
+          {
+            "yards": 29,
+            "share": 0.0073
+          },
+          {
+            "yards": 30,
+            "share": 0.0719
+          }
+        ],
+        "deep_30_share": 0.0282,
+        "league_deep_30_share": 0.0719
+      },
+      "passing_success_rate": 0.3944,
+      "dropbacks": 213
+    }
+  },
+  "stats": {
+    "season": 2026,
+    "basis": "current_season",
+    "through_week": 13,
+    "ranked_teams": 18,
+    "teams": {
+      "swacaamu": {
+        "games_played": 9,
+        "fields": {
+          "net_adj_epa": {
+            "value": 0.1088,
+            "rank": 2,
+            "tied": false
+          },
+          "o_adj_epa": {
+            "value": 0.1085,
+            "rank": 2,
+            "tied": false
+          },
+          "d_adj_epa": {
+            "value": -0.0003,
+            "rank": 12,
+            "tied": false
+          },
+          "net_epa": {
+            "value": 0.1584,
+            "rank": 3,
+            "tied": false
+          },
+          "o_epa": {
+            "value": 0.1322,
+            "rank": 3,
+            "tied": false
+          },
+          "d_epa": {
+            "value": -0.0262,
+            "rank": 3,
+            "tied": false
+          },
+          "o_success": {
+            "value": 0.4601,
+            "rank": 2,
+            "tied": false
+          },
+          "d_success": {
+            "value": 0.3419,
+            "rank": 2,
+            "tied": false
+          },
+          "o_early_succ": {
+            "value": 0.4686,
+            "rank": 2,
+            "tied": false
+          },
+          "d_early_succ": {
+            "value": 0.3295,
+            "rank": 2,
+            "tied": false
+          },
+          "o_late_succ": {
+            "value": 0.4234,
+            "rank": 8,
+            "tied": false
+          },
+          "d_late_succ": {
+            "value": 0.3793,
+            "rank": 9,
+            "tied": false
+          },
+          "o_pts_drive": {
+            "value": 2.8103,
+            "rank": 3,
+            "tied": false
+          },
+          "d_pts_drive": {
+            "value": 1.8319,
+            "rank": 5,
+            "tied": false
+          },
+          "o_yds_drive": {
+            "value": 34.69,
+            "rank": 5,
+            "tied": false
+          },
+          "d_yds_drive": {
+            "value": 24.38,
+            "rank": 2,
+            "tied": false
+          },
+          "o_3andout": {
+            "value": 0.1724,
+            "rank": 5,
+            "tied": false
+          },
+          "d_3andout": {
+            "value": 0.3097,
+            "rank": 3,
+            "tied": false
+          },
+          "o_expl_drive": {
+            "value": 0.3276,
+            "rank": 3,
+            "tied": false
+          },
+          "d_expl_drive": {
+            "value": 0.1593,
+            "rank": 2,
+            "tied": false
+          },
+          "o_start_fp": {
+            "value": 31.08,
+            "rank": 10,
+            "tied": false
+          },
+          "d_start_fp": {
+            "value": 32.4,
+            "rank": 10,
+            "tied": false
+          },
+          "o_third_dist": {
+            "value": 7.6,
+            "rank": 9,
+            "tied": true
+          },
+          "d_third_dist": {
+            "value": 7.61,
+            "rank": 11,
+            "tied": false
+          },
+          "net_success": {
+            "value": 0.1182,
+            "rank": 2,
+            "tied": false
+          },
+          "o_ppg": {
+            "value": 37.2,
+            "rank": 2,
+            "tied": false
+          },
+          "d_ppg": {
+            "value": 23.9,
+            "rank": 5,
+            "tied": false
+          },
+          "to_margin": {
+            "value": 7,
+            "rank": 1,
+            "tied": false
+          },
+          "o_turnovers": {
+            "value": 12,
+            "rank": 13,
+            "tied": false
+          },
+          "pen_ypg": {
+            "value": 69.11,
+            "rank": 9,
+            "tied": false
+          },
+          "o_ypg": {
+            "value": 450.6,
+            "rank": 2,
+            "tied": false
+          },
+          "o_pass_ypg": {
+            "value": 234.3,
+            "rank": 2,
+            "tied": false
+          },
+          "o_rush_ypg": {
+            "value": 216.2,
+            "rank": 4,
+            "tied": false
+          },
+          "o_havoc_rate": {
+            "value": 0.1579,
+            "rank": 9,
+            "tied": false
+          },
+          "d_havoc_rate": {
+            "value": 0.1863,
+            "rank": 5,
+            "tied": false
+          },
+          "o_expl_rate": {
+            "value": 0.1579,
+            "rank": 2,
+            "tied": false
+          },
+          "d_expl_rate": {
+            "value": 0.1077,
+            "rank": 3,
+            "tied": false
+          },
+          "o_rz_td": {
+            "value": 0.7544,
+            "rank": 2,
+            "tied": false
+          },
+          "d_rz_td": {
+            "value": 0.625,
+            "rank": 5,
+            "tied": false
+          }
+        }
+      },
+      "swacpvamu": {
+        "games_played": 8,
+        "fields": {
+          "net_adj_epa": {
+            "value": 0.0488,
+            "rank": 8,
+            "tied": false
+          },
+          "o_adj_epa": {
+            "value": -0.0161,
+            "rank": 11,
+            "tied": false
+          },
+          "d_adj_epa": {
+            "value": -0.0649,
+            "rank": 2,
+            "tied": false
+          },
+          "net_epa": {
+            "value": 0.0325,
+            "rank": 7,
+            "tied": false
+          },
+          "o_epa": {
+            "value": 0.0269,
+            "rank": 9,
+            "tied": false
+          },
+          "d_epa": {
+            "value": -0.0056,
+            "rank": 8,
+            "tied": false
+          },
+          "o_success": {
+            "value": 0.4247,
+            "rank": 5,
+            "tied": false
+          },
+          "d_success": {
+            "value": 0.3476,
+            "rank": 3,
+            "tied": false
+          },
+          "o_early_succ": {
+            "value": 0.4107,
+            "rank": 6,
+            "tied": false
+          },
+          "d_early_succ": {
+            "value": 0.3388,
+            "rank": 3,
+            "tied": false
+          },
+          "o_late_succ": {
+            "value": 0.4706,
+            "rank": 3,
+            "tied": false
+          },
+          "d_late_succ": {
+            "value": 0.373,
+            "rank": 6,
+            "tied": false
+          },
+          "o_pts_drive": {
+            "value": 2.5,
+            "rank": 7,
+            "tied": false
+          },
+          "d_pts_drive": {
+            "value": 1.5934,
+            "rank": 2,
+            "tied": false
+          },
+          "o_yds_drive": {
+            "value": 31.37,
+            "rank": 7,
+            "tied": false
+          },
+          "d_yds_drive": {
+            "value": 27.71,
+            "rank": 6,
+            "tied": false
+          },
+          "o_3andout": {
+            "value": 0.163,
+            "rank": 3,
+            "tied": false
+          },
+          "d_3andout": {
+            "value": 0.2527,
+            "rank": 7,
+            "tied": false
+          },
+          "o_expl_drive": {
+            "value": 0.25,
+            "rank": 9,
+            "tied": false
+          },
+          "d_expl_drive": {
+            "value": 0.2088,
+            "rank": 6,
+            "tied": false
+          },
+          "o_start_fp": {
+            "value": 34.61,
+            "rank": 2,
+            "tied": false
+          },
+          "d_start_fp": {
+            "value": 26.92,
+            "rank": 3,
+            "tied": false
+          },
+          "o_third_dist": {
+            "value": 7.4,
+            "rank": 5,
+            "tied": true
+          },
+          "d_third_dist": {
+            "value": 7.57,
+            "rank": 12,
+            "tied": false
+          },
+          "net_success": {
+            "value": 0.0771,
+            "rank": 3,
+            "tied": false
+          },
+          "o_ppg": {
+            "value": 30.5,
+            "rank": 8,
+            "tied": false
+          },
+          "d_ppg": {
+            "value": 19.0,
+            "rank": 2,
+            "tied": false
+          },
+          "to_margin": {
+            "value": -1,
+            "rank": 10,
+            "tied": true
+          },
+          "o_turnovers": {
+            "value": 10,
+            "rank": 7,
+            "tied": true
+          },
+          "pen_ypg": {
+            "value": 77.12,
+            "rank": 12,
+            "tied": false
+          },
+          "o_ypg": {
+            "value": 367.8,
+            "rank": 11,
+            "tied": false
+          },
+          "o_pass_ypg": {
+            "value": 182.5,
+            "rank": 9,
+            "tied": false
+          },
+          "o_rush_ypg": {
+            "value": 185.2,
+            "rank": 9,
+            "tied": false
+          },
+          "o_havoc_rate": {
+            "value": 0.135,
+            "rank": 5,
+            "tied": false
+          },
+          "d_havoc_rate": {
+            "value": 0.189,
+            "rank": 4,
+            "tied": false
+          },
+          "o_expl_rate": {
+            "value": 0.1311,
+            "rank": 9,
+            "tied": false
+          },
+          "d_expl_rate": {
+            "value": 0.1016,
+            "rank": 2,
+            "tied": false
+          },
+          "o_rz_td": {
+            "value": 0.7436,
+            "rank": 5,
+            "tied": false
+          },
+          "d_rz_td": {
+            "value": 0.7037,
+            "rank": 8,
+            "tied": true
+          }
+        }
+      }
+    }
+  },
+  "top_players": {
+    "swacaamu": [
+      {
+        "person_id": "PERS_00000446",
+        "name": "C.Brown",
+        "last_name": "Brown",
+        "image_url": "https://aamusports.com/images/2026/7/13/26CorneliousBrownIV.jpg",
+        "position": "QB",
+        "games_played": 9,
+        "production_score": 174.95,
+        "production_per_game": 19.44
+      },
+      {
+        "person_id": "PERS_00013328",
+        "name": "D.Barber",
+        "last_name": "Barber",
+        "image_url": "https://aamusports.com/images/2026/7/13/26DAngeloBarber.jpg",
+        "position": "LB",
+        "games_played": 9,
+        "production_score": 76.31,
+        "production_per_game": 8.48
+      },
+      {
+        "person_id": "PERS_00000456",
+        "name": "J.Hudson- Davis",
+        "last_name": "Hudson-Davis",
+        "image_url": "https://aamusports.com/images/2026/7/13/26JeremiahHudsonDavis.jpg",
+        "position": "DB",
+        "games_played": 9,
+        "production_score": 71.61,
+        "production_per_game": 7.96
+      },
+      {
+        "person_id": "PERS_00013332",
+        "name": "J.Bean",
+        "last_name": "Bean",
+        "image_url": "https://aamusports.com/images/2026/7/13/26JaylanBean.jpg",
+        "position": "WR",
+        "games_played": 9,
+        "production_score": 65.82,
+        "production_per_game": 7.31
+      },
+      {
+        "person_id": "PERS_00013336",
+        "name": "B.Perrilliat",
+        "last_name": "Perrilliat",
+        "image_url": "https://aamusports.com/images/2026/7/13/26BryonPerrilliat.jpg",
+        "position": "RB",
+        "games_played": 9,
+        "production_score": 48.27,
+        "production_per_game": 5.36
+      },
+      {
+        "person_id": "PERS_00000465",
+        "name": "A.Tibbs",
+        "last_name": "Tibbs",
+        "image_url": "https://aamusports.com/images/2026/7/13/26AndreTibbs.jpg",
+        "position": "DL",
+        "games_played": 9,
+        "production_score": 46.76,
+        "production_per_game": 5.2
+      },
+      {
+        "person_id": "PERS_00000469",
+        "name": "D.Williams",
+        "last_name": "Williams",
+        "image_url": "https://aamusports.com/images/2026/7/13/26DiwonneWilliams.jpg",
+        "position": "LB",
+        "games_played": 9,
+        "production_score": 44.88,
+        "production_per_game": 4.99
+      },
+      {
+        "person_id": "PERS_00010842",
+        "name": "K.Nero",
+        "last_name": "Nero",
+        "image_url": "https://aamusports.com/images/2026/7/13/26KoltonNero.jpg",
+        "position": "RB",
+        "games_played": 9,
+        "production_score": 44.1,
+        "production_per_game": 4.9
+      }
+    ],
+    "swacpvamu": [
+      {
+        "person_id": "PERS_00012215",
+        "name": "T.Carter",
+        "last_name": "Carter",
+        "image_url": "https://pvpanthers.com/images/2026/4/21/11_Tevin_Carter.jpg",
+        "position": "QB",
+        "games_played": 8,
+        "production_score": 144.97,
+        "production_per_game": 18.12
+      },
+      {
+        "person_id": "PERS_00012207",
+        "name": "M.Gucake",
+        "last_name": "Gucake",
+        "image_url": "https://pvpanthers.com/images/2026/4/25/FB-6_Malik_Gucake.jpg",
+        "position": "DL",
+        "games_played": 8,
+        "production_score": 59.95,
+        "production_per_game": 7.49
+      },
+      {
+        "person_id": "PERS_00012261",
+        "name": "M.Williams",
+        "last_name": "Williams",
+        "image_url": "https://pvpanthers.com/images/2026/4/21/68_Malachi_Williams.jpg",
+        "position": "DB",
+        "games_played": 8,
+        "production_score": 51.86,
+        "production_per_game": 6.48
+      },
+      {
+        "person_id": "PERS_00013729",
+        "name": "D.McDaniel",
+        "last_name": "McDaniel",
+        "image_url": "https://pvpanthers.com/images/2026/4/21/91_Damien_McDaniel.jpg",
+        "position": "WR",
+        "games_played": 8,
+        "production_score": 39.06,
+        "production_per_game": 4.88
+      },
+      {
+        "person_id": "PERS_00011223",
+        "name": "C.Bingmon",
+        "last_name": "Bingmon",
+        "image_url": "https://pvpanthers.com/images/2026/4/21/7_Chase_Bingmon.jpg",
+        "position": "RB",
+        "games_played": 8,
+        "production_score": 34.98,
+        "production_per_game": 4.37
+      },
+      {
+        "person_id": "PERS_00013730",
+        "name": "T.Morehead",
+        "last_name": "Morehead",
+        "image_url": "https://pvpanthers.com/images/2026/4/21/61_Tyler_Morehead.jpg",
+        "position": "LB",
+        "games_played": 7,
+        "production_score": 31.09,
+        "production_per_game": 4.44
+      },
+      {
+        "person_id": "PERS_00013739",
+        "name": "J.Jean- Louis",
+        "last_name": "Jean-Louis",
+        "image_url": "https://pvpanthers.com/images/2026/4/21/65_JJ_Jean_Louis.jpg",
+        "position": "LB",
+        "games_played": 7,
+        "production_score": 29.31,
+        "production_per_game": 4.19
+      },
+      {
+        "person_id": "PERS_00013732",
+        "name": "R.Carter",
+        "last_name": "Carter",
+        "image_url": "https://pvpanthers.com/images/2026/4/21/70_Rondell_Carter.jpg",
+        "position": "DB",
+        "games_played": 8,
+        "production_score": 27.53,
+        "production_per_game": 3.44
+      }
+    ]
+  },
+  "meetings": {
+    "coverage_from_season": 2019,
+    "series": {
+      "games": 2,
+      "wins": {
+        "swacaamu": 0,
+        "swacpvamu": 2
+      },
+      "current_streak": {
+        "team_id": "swacpvamu",
+        "games": 2
+      }
+    },
+    "items": [
+      {
+        "game_id": "AAMUPVAMU07112026",
+        "game_path_id": "aamupvamu26",
+        "date": "2026-11-07",
+        "season": 2026,
+        "away_team_id": "swacaamu",
+        "home_team_id": "swacpvamu",
+        "away_score": 10,
+        "home_score": 31,
+        "venue": {
+          "stadium_name": "Panther Stadium at Blackshear Field",
+          "city": "Prairie View, TX"
+        },
+        "event_name": null
+      },
+      {
+        "game_id": "PVAMUAAMU08112025",
+        "game_path_id": "pvamuaamu25",
+        "date": "2025-11-08",
+        "season": 2025,
+        "away_team_id": "swacpvamu",
+        "home_team_id": "swacaamu",
+        "away_score": 48,
+        "home_score": 5,
+        "venue": {
+          "stadium_name": "Louis Crews Stadium",
+          "city": "Normal, AL"
+        },
+        "event_name": "Salute to Service"
+      }
+    ]
+  },
+  "event_history": {
+    "title": "SWAC Football Championship",
+    "scope": "shared",
+    "owner_team_id": null,
+    "items": [
+      {
+        "date": "2025-12-06",
+        "season": 2025,
+        "name": "SWAC Championship",
+        "game_id": null,
+        "game_path_id": null,
+        "away": {
+          "team_id": null,
+          "name": "Southwestern Athletic Conference Championship"
+        },
+        "home": {
+          "team_id": "swacfamu",
+          "name": "Florida A&M University"
+        },
+        "away_score": null,
+        "home_score": null,
+        "result_status": "no_result_on_file",
+        "venue": null
+      },
+      {
+        "date": "2025-12-06",
+        "season": 2025,
+        "name": "2025 Pepsi SWAC Football Championship presented by GM",
+        "game_id": "PVAMUJSU06122025",
+        "game_path_id": "pvamujsu25",
+        "away": {
+          "team_id": "swacpvamu",
+          "name": "Prairie View A&M"
+        },
+        "home": {
+          "team_id": "swacjsu",
+          "name": "Jackson State University"
+        },
+        "away_score": 23,
+        "home_score": 21,
+        "result_status": "final",
+        "venue": null
+      },
+      {
+        "date": "2024-12-07",
+        "season": 2024,
+        "name": "SWAC Championship",
+        "game_id": null,
+        "game_path_id": null,
+        "away": {
+          "team_id": null,
+          "name": "Southwestern Athletic Conference"
+        },
+        "home": {
+          "team_id": "swacalc",
+          "name": "Alcorn State University"
+        },
+        "away_score": null,
+        "home_score": null,
+        "result_status": "no_result_on_file",
+        "venue": null
+      },
+      {
+        "date": "2024-12-07",
+        "season": 2024,
+        "name": "SWAC Championship Game",
+        "game_id": "2024-12-07_swacsu_at_swacjsu",
+        "game_path_id": null,
+        "away": {
+          "team_id": "swacsu",
+          "name": "Southern"
+        },
+        "home": {
+          "team_id": "swacjsu",
+          "name": "Jackson State University"
+        },
+        "away_score": 13,
+        "home_score": 41,
+        "result_status": "final",
+        "venue": null
+      },
+      {
+        "date": "2023-12-02",
+        "season": 2023,
+        "name": "Pepsi SWAC Championship Game presented by GM",
+        "game_id": "2023-12-02_swacpvamu_at_swacfamu",
+        "game_path_id": null,
+        "away": {
+          "team_id": "swacpvamu",
+          "name": "Prairie View A&M University"
+        },
+        "home": {
+          "team_id": "swacfamu",
+          "name": "Florida A&M University"
+        },
+        "away_score": 14,
+        "home_score": 35,
+        "result_status": "final",
+        "venue": {
+          "stadium_name": "Bragg Memorial Stadium",
+          "city": "Tallahassee, FL"
+        }
+      },
+      {
+        "date": "2022-12-03",
+        "season": 2022,
+        "name": "Cricket SWAC Championship",
+        "game_id": "SUJSU03122022",
+        "game_path_id": "sujsu22",
+        "away": {
+          "team_id": "swacsu",
+          "name": "Southern"
+        },
+        "home": {
+          "team_id": "swacjsu",
+          "name": "Jackson State University"
+        },
+        "away_score": 24,
+        "home_score": 43,
+        "result_status": "final",
+        "venue": {
+          "stadium_name": "Mississippi Veterans Memorial Stadium",
+          "city": "Jackson, MS"
+        }
+      }
+    ]
+  }
+}

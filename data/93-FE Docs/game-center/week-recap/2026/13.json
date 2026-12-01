@@ -1,0 +1,268 @@
+{
+ "season": 2026,
+ "week": 13,
+ "week_label": "Week 13",
+ "date_label": "Nov 28",
+ "generated_at": "2026-11-29T06:54:45-06:00",
+ "hero": {
+  "title": "Performance of the Day",
+  "headline": "Christian Johnson (SU) had 16-of-25 passing for 239 yards and 2 touchdowns, plus 110 rushing yards and a score in a 31-29 win against Grambling. The week's top production score.",
+  "stat": {
+   "display": "110",
+   "label": "rushing yards"
+  },
+  "team_ids": [
+   "swacsu"
+  ],
+  "theme": "performance"
+ },
+ "games": [
+  {
+   "game_path_id": "gsusu26",
+   "away": {
+    "team_id": "swacgsu",
+    "score": 29
+   },
+   "home": {
+    "team_id": "swacsu",
+    "score": 31
+   },
+   "winner_team_id": "swacsu",
+   "margin": 2,
+   "one_score": true,
+   "net_success_edge": 0.0042,
+   "out_played": false,
+   "events": [
+    {
+     "kind": "bayou_classic",
+     "display_name": "Bayou Classic"
+    }
+   ],
+   "attendance": 62732,
+   "capacity": null,
+   "venue_name": "Caesars Superdome"
+  }
+ ],
+ "items": [
+  {
+   "id": "performance-1",
+   "kind": "performance",
+   "category": "performance",
+   "score": 1.25,
+   "title": "Performance of the Day",
+   "headline": "Christian Johnson (SU) had 16-of-25 passing for 239 yards and 2 touchdowns, plus 110 rushing yards and a score in a 31-29 win against Grambling. The week's top production score.",
+   "stat": {
+    "display": "110",
+    "label": "rushing yards"
+   },
+   "team_ids": [
+    "swacsu"
+   ],
+   "person_id": "PERS_00013798",
+   "data": {
+    "person_id": "PERS_00013798",
+    "name": "Christian Johnson",
+    "last_name": "Johnson",
+    "position": "QB",
+    "team_id": "swacsu",
+    "class_year": "JR",
+    "image_url": "https://gojagsports.com/images/2026/8/23/_10_Christian_Johnson_7dCnH.JPG",
+    "production": 26.58,
+    "par": 36.42,
+    "avg_par": 5.59,
+    "par_components": {
+     "pass": 8.85,
+     "rush": 16.17,
+     "turn": 11.4,
+     "hit": null,
+     "hawk": null,
+     "scrum": null
+    },
+    "stat_line": [
+     {
+      "label": "CMP/ATT",
+      "value": "16/25"
+     },
+     {
+      "label": "YDS",
+      "value": 239
+     },
+     {
+      "label": "TD",
+      "value": 2
+     }
+    ],
+    "tag": null
+   }
+  },
+  {
+   "id": "valiant-2",
+   "kind": "valiant",
+   "category": "performance",
+   "score": 0.8438,
+   "title": "Valiant Effort",
+   "headline": "Lonell Cunningham (Grambling) had 5.5 tackles and a forced fumble in a 31-29 loss at SU.",
+   "stat": {
+    "display": "5.5",
+    "label": "tackles"
+   },
+   "team_ids": [
+    "swacgsu"
+   ],
+   "person_id": "PERS_00013586",
+   "data": {
+    "person_id": "PERS_00013586",
+    "name": "Lonell Cunningham",
+    "last_name": "Cunningham",
+    "position": "DB",
+    "team_id": "swacgsu",
+    "class_year": "FR",
+    "image_url": "https://gsutigers.com/images/2026/7/7/Lonell_Cunningham_.jpg",
+    "production": 21.68,
+    "par": 47.14,
+    "avg_par": 9.38,
+    "par_components": {
+     "pass": null,
+     "rush": null,
+     "turn": null,
+     "hit": 1.36,
+     "hawk": 0.0,
+     "scrum": 45.78
+    },
+    "stat_line": [
+     {
+      "label": "TKL",
+      "value": 5.5
+     },
+     {
+      "label": "HAVOC",
+      "value": 1.0
+     }
+    ],
+    "tag": "in a loss"
+   }
+  },
+  {
+   "id": "record_book-3",
+   "kind": "record_book",
+   "category": "record",
+   "score": 0.7221,
+   "title": "The Record Book",
+   "headline": "The crowd at the Caesars Superdome: 62,732 attendance. No. 2 for attendance in a game this season.",
+   "stat": {
+    "display": "62,732",
+    "label": "attendance"
+   },
+   "team_ids": [
+    "swacsu"
+   ],
+   "person_id": null,
+   "data": {
+    "fact": "No. 2 for attendance in a game this season",
+    "rows": [
+     {
+      "date_label": "Oct 31, 2026",
+      "value": "69,384",
+      "who": "at AAMU",
+      "is_current": false
+     },
+     {
+      "date_label": "Nov 28, 2026",
+      "value": "62,732",
+      "who": "at the Caesars Superdome",
+      "is_current": true
+     },
+     {
+      "date_label": "Nov 21, 2026",
+      "value": "51,345",
+      "who": "at BCU",
+      "is_current": false
+     },
+     {
+      "date_label": "Oct 17, 2026",
+      "value": "44,173",
+      "who": "at JSU",
+      "is_current": false
+     },
+     {
+      "date_label": "Sep 26, 2026",
+      "value": "42,942",
+      "who": "at Grambling",
+      "is_current": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "crowd-4",
+   "kind": "crowd",
+   "category": "crowd",
+   "score": 0.7221,
+   "title": "The Crowd",
+   "headline": "62,732 came out to the Caesars Superdome.",
+   "stat": {
+    "display": "62,732",
+    "label": "fans"
+   },
+   "team_ids": [
+    "swacsu"
+   ],
+   "person_id": null,
+   "data": {
+    "games": [
+     {
+      "game_path_id": "gsusu26",
+      "home_team_id": "swacsu",
+      "venue_name": "Caesars Superdome",
+      "attendance": 62732,
+      "neutral": true,
+      "capacity": null
+     }
+    ],
+    "where": "the Caesars Superdome"
+   }
+  },
+  {
+   "id": "big_number-5",
+   "kind": "big_number",
+   "category": "team",
+   "score": 0.6667,
+   "title": "On a Roll",
+   "headline": "SU has won 4 straight conference games.",
+   "stat": {
+    "display": "4",
+    "label": "straight conference wins"
+   },
+   "team_ids": [
+    "swacsu"
+   ],
+   "person_id": null,
+   "data": {}
+  },
+  {
+   "id": "big_number-6",
+   "kind": "big_number",
+   "category": "performance",
+   "score": 0.45,
+   "title": "Alabama Natives Delivered",
+   "headline": "Alabama natives had 3 of the week's 10 biggest days, led by Christian Johnson, Ashton Frye and Mike Franklin.",
+   "stat": {
+    "display": "3/10",
+    "label": "biggest days by Alabama natives"
+   },
+   "team_ids": [
+    "swacgsu",
+    "swacsu"
+   ],
+   "person_id": null,
+   "data": {}
+  }
+ ],
+ "method": {
+  "engine": "999-frontendfeedback/10 18/WEEK_RECAP_ENGINE.md",
+  "phase": "late",
+  "rarity_corpus": "games between two of the 18, 2019 and 2021-2026, this week left out",
+  "candidates": 23,
+  "items_target": "16-20"
+ }
+}

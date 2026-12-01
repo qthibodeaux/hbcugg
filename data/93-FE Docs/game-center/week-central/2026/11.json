@@ -1,0 +1,2350 @@
+{
+  "season": 2026,
+  "week": 11,
+  "week_label": "Week 11",
+  "label": "Week 11",
+  "compact_label": "Wk 11",
+  "date_range": "Nov 10 - Nov 16",
+  "is_current_week": false,
+  "default_week": 13,
+  "updated_at": "2026-11-29T05:17:18-06:00",
+  "weeks": [
+    {
+      "week": 0,
+      "label": "Week 0",
+      "compact_label": "Wk 0",
+      "game_count": 14
+    },
+    {
+      "week": 1,
+      "label": "Week 1",
+      "compact_label": "Wk 1",
+      "game_count": 16
+    },
+    {
+      "week": 2,
+      "label": "Week 2",
+      "compact_label": "Wk 2",
+      "game_count": 16
+    },
+    {
+      "week": 3,
+      "label": "Week 3",
+      "compact_label": "Wk 3",
+      "game_count": 14
+    },
+    {
+      "week": 4,
+      "label": "Week 4",
+      "compact_label": "Wk 4",
+      "game_count": 10
+    },
+    {
+      "week": 5,
+      "label": "Week 5",
+      "compact_label": "Wk 5",
+      "game_count": 12
+    },
+    {
+      "week": 6,
+      "label": "Week 6",
+      "compact_label": "Wk 6",
+      "game_count": 12
+    },
+    {
+      "week": 7,
+      "label": "Week 7",
+      "compact_label": "Wk 7",
+      "game_count": 7
+    },
+    {
+      "week": 8,
+      "label": "Week 8",
+      "compact_label": "Wk 8",
+      "game_count": 7
+    },
+    {
+      "week": 9,
+      "label": "Week 9",
+      "compact_label": "Wk 9",
+      "game_count": 8
+    },
+    {
+      "week": 10,
+      "label": "Week 10",
+      "compact_label": "Wk 10",
+      "game_count": 9
+    },
+    {
+      "week": 11,
+      "label": "Week 11",
+      "compact_label": "Wk 11",
+      "game_count": 9
+    },
+    {
+      "week": 12,
+      "label": "Week 12",
+      "compact_label": "Wk 12",
+      "game_count": 8
+    },
+    {
+      "week": 13,
+      "label": "Week 13",
+      "compact_label": "Wk 13",
+      "game_count": 2
+    },
+    {
+      "week": 14,
+      "label": "SWAC Championship",
+      "compact_label": "SWAC Champ",
+      "game_count": 1
+    }
+  ],
+  "summary": {
+    "total_games": 9,
+    "hbcu_matchups": 9,
+    "outside_games": 0,
+    "final_games": 9,
+    "preview_games": 0
+  },
+  "games": [
+    {
+      "game_id": "GRAMBCU14112026",
+      "game_path_id": "gsubcu26",
+      "route": "/game/gsubcu26",
+      "has_game_page": true,
+      "status": "final",
+      "status_label": "Final",
+      "date": "2026-11-14",
+      "date_label": "Nov 14",
+      "kickoff_label": "01:07 PM",
+      "tv": null,
+      "is_covered_matchup": true,
+      "tag": null,
+      "events": [],
+      "conference_game": true,
+      "bowl_game": false,
+      "away_team": {
+        "team_id": "swacgsu",
+        "name": "Grambling",
+        "short_name": "GRAM",
+        "score": 32,
+        "record": "4-5",
+        "conference_record": "2-4"
+      },
+      "home_team": {
+        "team_id": "swacbcu",
+        "name": "B-CU",
+        "short_name": "BCU",
+        "score": 21,
+        "record": "5-5",
+        "conference_record": "3-3"
+      },
+      "winner_team_id": "swacgsu",
+      "venue": {
+        "stadium": "Daytona Stadium",
+        "venue_label": "Daytona Stadium",
+        "city": "Daytona Beach",
+        "neutral_site_name": null,
+        "venue_id": "VEN_daytona_stadium",
+        "name": "Daytona Stadium"
+      },
+      "story_label": "Conference game",
+      "brief": {
+        "source": "parsed",
+        "line_score": {
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "away": [
+            3,
+            7,
+            16,
+            6
+          ],
+          "home": [
+            0,
+            0,
+            14,
+            7
+          ]
+        },
+        "mvp": {
+          "name": "Cordan Patterson",
+          "player_key": "PERS_00013483",
+          "image_url": "https://bcuathletics.com/images/2026/8/25/PATTERSON_CORDAN.png",
+          "position": "QB",
+          "team_id": "swacbcu",
+          "glory": 23.28,
+          "glory_metric": "production_score"
+        },
+        "metrics": [
+          {
+            "key": "team_box.total_yards",
+            "label": "Total yards",
+            "away_value": 401,
+            "home_value": 350,
+            "format": "int"
+          },
+          {
+            "key": "team_box.yards_per_play",
+            "label": "Yards per play",
+            "away_value": 6.3651,
+            "home_value": 5.5556,
+            "format": "dec1"
+          },
+          {
+            "key": "team_box.pass_yards",
+            "label": "Passing yards",
+            "away_value": 234,
+            "home_value": 206,
+            "format": "int"
+          },
+          {
+            "key": "team_box.rush_yards",
+            "label": "Rushing yards",
+            "away_value": 167,
+            "home_value": 167,
+            "format": "int"
+          },
+          {
+            "key": "advanced_team.epa_per_play",
+            "label": "EPA per play",
+            "away_value": 0.0704,
+            "home_value": 0.0152,
+            "format": "signed2"
+          },
+          {
+            "key": "advanced_team.success_rate",
+            "label": "Success rate",
+            "away_value": 0.4286,
+            "home_value": 0.3968,
+            "format": "pct"
+          },
+          {
+            "key": "advanced_team.explosive_drive_rate",
+            "label": "Explosive drive rate",
+            "away_value": 0.3333,
+            "home_value": 0.3333,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.third_down_conversion_rate",
+            "label": "Third down",
+            "away_value": 0.5333,
+            "home_value": 0.1818,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.points_per_drive",
+            "label": "Points per drive",
+            "away_value": 2.5,
+            "home_value": 1.75,
+            "format": "dec2"
+          },
+          {
+            "key": "team_box.turnovers_committed",
+            "label": "Turnovers",
+            "away_value": 2,
+            "home_value": 1,
+            "format": "int"
+          }
+        ],
+        "leaders": [
+          {
+            "key": "passing",
+            "label": "Passing",
+            "away": {
+              "name": "Jacobe Robinson",
+              "player_key": "PERS_00013572",
+              "image_url": "https://gsutigers.com/images/2026/7/8/Jacobe_Robinson.jpg",
+              "value": 224,
+              "stat_line": "11/23, 224 yds, 4 TD, 1 INT"
+            },
+            "home": {
+              "name": "Cordan Patterson",
+              "player_key": "PERS_00013483",
+              "image_url": "https://bcuathletics.com/images/2026/8/25/PATTERSON_CORDAN.png",
+              "value": 206,
+              "stat_line": "18/25, 206 yds, 2 TD"
+            }
+          },
+          {
+            "key": "rushing",
+            "label": "Rushing",
+            "away": {
+              "name": "D'Shuan Ford",
+              "player_key": "PERS_00013587",
+              "image_url": "https://gsutigers.com/images/2026/7/8/D_shaun_Ford.jpg",
+              "value": 108,
+              "stat_line": "21 car, 108 yds, 0 TD"
+            },
+            "home": {
+              "name": "Cordan Patterson",
+              "player_key": "PERS_00013483",
+              "image_url": "https://bcuathletics.com/images/2026/8/25/PATTERSON_CORDAN.png",
+              "value": 79,
+              "stat_line": "13 car, 79 yds, 0 TD"
+            }
+          },
+          {
+            "key": "receiving",
+            "label": "Receiving",
+            "away": {
+              "name": "Lantavious Murphy",
+              "player_key": "PERS_00013569",
+              "image_url": "https://gsutigers.com/images/2026/7/8/Lantavious_Murphy.jpg",
+              "value": 122,
+              "stat_line": "6 rec, 122 yds, 3 TD"
+            },
+            "home": {
+              "name": "Willie Anderson",
+              "player_key": "PERS_00011962",
+              "image_url": "https://bcuathletics.com/images/2026/8/25/ANDERSON_WILLIE.png",
+              "value": 58,
+              "stat_line": "5 rec, 58 yds, 0 TD"
+            }
+          },
+          {
+            "key": "defense",
+            "label": "Defense",
+            "away": {
+              "name": "Louis Foster",
+              "player_key": "PERS_00011082",
+              "image_url": "https://gsutigers.com/images/2026/7/7/Louis_Foster_.jpg",
+              "value": 10.67,
+              "stat_line": "10.7 production (DB)"
+            },
+            "home": {
+              "name": "Naim Lassiter",
+              "player_key": "PERS_00010987",
+              "image_url": "https://bcuathletics.com/images/2026/8/25/LASSITER_NAIM.png",
+              "value": 14.56,
+              "stat_line": "14.6 production (DB)"
+            }
+          },
+          {
+            "key": "production",
+            "label": "Top producer",
+            "away": {
+              "name": "Jacobe Robinson",
+              "player_key": "PERS_00013572",
+              "image_url": "https://gsutigers.com/images/2026/7/8/Jacobe_Robinson.jpg",
+              "value": 21.06,
+              "stat_line": "21.1 production (QB)"
+            },
+            "home": {
+              "name": "Cordan Patterson",
+              "player_key": "PERS_00013483",
+              "image_url": "https://bcuathletics.com/images/2026/8/25/PATTERSON_CORDAN.png",
+              "value": 23.28,
+              "stat_line": "23.3 production (QB)"
+            }
+          }
+        ],
+        "warnings": []
+      },
+      "sort_order": 0
+    },
+    {
+      "game_id": "NCCUSCSU14112026",
+      "game_path_id": "nccuscsu26",
+      "route": "/game/nccuscsu26",
+      "has_game_page": true,
+      "status": "final",
+      "status_label": "Final",
+      "date": "2026-11-14",
+      "date_label": "Nov 14",
+      "kickoff_label": "01:32 PM",
+      "tv": null,
+      "is_covered_matchup": true,
+      "tag": null,
+      "events": [],
+      "conference_game": true,
+      "bowl_game": false,
+      "away_team": {
+        "team_id": "meacnccu",
+        "name": "NC Central",
+        "short_name": "NCCU",
+        "score": 24,
+        "record": "5-5",
+        "conference_record": "3-0"
+      },
+      "home_team": {
+        "team_id": "meacscsu",
+        "name": "SC State",
+        "short_name": "SCSU",
+        "score": 38,
+        "record": "8-2",
+        "conference_record": "3-0"
+      },
+      "winner_team_id": "meacscsu",
+      "venue": {
+        "stadium": "Oliver C. Dawson Stadium",
+        "venue_label": "Oliver C. Dawson Stadium",
+        "city": "Orangeburg",
+        "neutral_site_name": null,
+        "venue_id": "VEN_oliver_c_dawson_stadium",
+        "name": "Oliver C. Dawson Stadium"
+      },
+      "story_label": "Conference game",
+      "brief": {
+        "source": "parsed",
+        "line_score": {
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "away": [
+            14,
+            10,
+            0,
+            0
+          ],
+          "home": [
+            14,
+            10,
+            14,
+            0
+          ]
+        },
+        "mvp": {
+          "name": "Marquis Lane-Owens",
+          "player_key": "PERS_00013282",
+          "image_url": "https://www.scsuathletics.com/images/2026/8/30/Lane-Owens__Marquis.jpg",
+          "position": "LB",
+          "team_id": "meacscsu",
+          "glory": 35.235,
+          "glory_metric": "production_score"
+        },
+        "metrics": [
+          {
+            "key": "team_box.total_yards",
+            "label": "Total yards",
+            "away_value": 317,
+            "home_value": 333,
+            "format": "int"
+          },
+          {
+            "key": "team_box.yards_per_play",
+            "label": "Yards per play",
+            "away_value": 3.8193,
+            "home_value": 5.371,
+            "format": "dec1"
+          },
+          {
+            "key": "team_box.pass_yards",
+            "label": "Passing yards",
+            "away_value": 176,
+            "home_value": 227,
+            "format": "int"
+          },
+          {
+            "key": "team_box.rush_yards",
+            "label": "Rushing yards",
+            "away_value": 171,
+            "home_value": 128,
+            "format": "int"
+          },
+          {
+            "key": "advanced_team.epa_per_play",
+            "label": "EPA per play",
+            "away_value": -0.0523,
+            "home_value": 0.0132,
+            "format": "signed2"
+          },
+          {
+            "key": "advanced_team.success_rate",
+            "label": "Success rate",
+            "away_value": 0.3012,
+            "home_value": 0.3871,
+            "format": "pct"
+          },
+          {
+            "key": "advanced_team.explosive_drive_rate",
+            "label": "Explosive drive rate",
+            "away_value": 0.0769,
+            "home_value": 0.1667,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.third_down_conversion_rate",
+            "label": "Third down",
+            "away_value": 0.35,
+            "home_value": 0.4167,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.points_per_drive",
+            "label": "Points per drive",
+            "away_value": 1.8462,
+            "home_value": 2.5833,
+            "format": "dec2"
+          },
+          {
+            "key": "team_box.turnovers_committed",
+            "label": "Turnovers",
+            "away_value": 1,
+            "home_value": 1,
+            "format": "int"
+          }
+        ],
+        "leaders": [
+          {
+            "key": "passing",
+            "label": "Passing",
+            "away": {
+              "name": "Cobey Thompkins",
+              "player_key": "PERS_00013173",
+              "image_url": "https://nccueaglepride.com/images/2026/8/5/Thompkins_Cobey.jpg",
+              "value": 104,
+              "stat_line": "12/30, 104 yds, 0 TD"
+            },
+            "home": {
+              "name": "Keely Watson",
+              "player_key": "PERS_00013278",
+              "image_url": "https://www.scsuathletics.com/images/2026/8/30/Watson__Keely.jpg",
+              "value": 169,
+              "stat_line": "15/25, 169 yds, 3 TD"
+            }
+          },
+          {
+            "key": "rushing",
+            "label": "Rushing",
+            "away": {
+              "name": "Gino Addison",
+              "player_key": "PERS_00013183",
+              "image_url": "https://nccueaglepride.com/images/2026/8/5/Addison_Gino.jpg",
+              "value": 119,
+              "stat_line": "22 car, 119 yds, 1 TD"
+            },
+            "home": {
+              "name": "Ricorian Brown",
+              "player_key": "PERS_00013292",
+              "image_url": "https://www.scsuathletics.com/images/2026/8/30/Brown__Ricorian.jpg",
+              "value": 48,
+              "stat_line": "13 car, 48 yds, 0 TD"
+            }
+          },
+          {
+            "key": "receiving",
+            "label": "Receiving",
+            "away": {
+              "name": "Tyree Saunders",
+              "player_key": "PERS_00006819",
+              "image_url": "https://nccueaglepride.com/images/2026/8/5/Saunders_Tyree.jpg",
+              "value": 63,
+              "stat_line": "4 rec, 63 yds, 0 TD"
+            },
+            "home": {
+              "name": "Malaqhi Jones",
+              "player_key": "PERS_00013281",
+              "image_url": "https://www.scsuathletics.com/images/2026/8/30/Jones__Malaqhi.jpg",
+              "value": 91,
+              "stat_line": "5 rec, 91 yds, 2 TD"
+            }
+          },
+          {
+            "key": "defense",
+            "label": "Defense",
+            "away": {
+              "name": "Camereon Cartlidge",
+              "player_key": "PERS_00013191",
+              "image_url": "https://nccueaglepride.com/images/2026/8/5/Cartlidge_Camereon.jpg",
+              "value": 23.37,
+              "stat_line": "23.4 production (LB)"
+            },
+            "home": {
+              "name": "Marquis Lane-Owens",
+              "player_key": "PERS_00013282",
+              "image_url": "https://www.scsuathletics.com/images/2026/8/30/Lane-Owens__Marquis.jpg",
+              "value": 35.235,
+              "stat_line": "35.2 production (LB)"
+            }
+          },
+          {
+            "key": "production",
+            "label": "Top producer",
+            "away": {
+              "name": "Camereon Cartlidge",
+              "player_key": "PERS_00013191",
+              "image_url": "https://nccueaglepride.com/images/2026/8/5/Cartlidge_Camereon.jpg",
+              "value": 23.37,
+              "stat_line": "23.4 production (LB)"
+            },
+            "home": {
+              "name": "Marquis Lane-Owens",
+              "player_key": "PERS_00013282",
+              "image_url": "https://www.scsuathletics.com/images/2026/8/30/Lane-Owens__Marquis.jpg",
+              "value": 35.235,
+              "stat_line": "35.2 production (LB)"
+            }
+          }
+        ],
+        "warnings": []
+      },
+      "sort_order": 1
+    },
+    {
+      "game_id": "JSUASU14112026",
+      "game_path_id": "jsuasu26",
+      "route": "/game/jsuasu26",
+      "has_game_page": true,
+      "status": "final",
+      "status_label": "Final",
+      "date": "2026-11-14",
+      "date_label": "Nov 14",
+      "kickoff_label": "02:03 PM",
+      "tv": null,
+      "is_covered_matchup": true,
+      "tag": "Hall of Fame Day/Weekend",
+      "events": [
+        {
+          "event_type_id": "hall_of_fame_day",
+          "display_name": "Hall of Fame Day/Weekend",
+          "category": "theme_day",
+          "teams": [
+            "swacasu"
+          ]
+        }
+      ],
+      "conference_game": true,
+      "bowl_game": false,
+      "away_team": {
+        "team_id": "swacjsu",
+        "name": "J-State",
+        "short_name": "JKST",
+        "score": 13,
+        "record": "7-2",
+        "conference_record": "4-2"
+      },
+      "home_team": {
+        "team_id": "swacasu",
+        "name": "Bama State",
+        "short_name": "ALST",
+        "score": 20,
+        "record": "5-4",
+        "conference_record": "3-3"
+      },
+      "winner_team_id": "swacasu",
+      "venue": {
+        "stadium": "ASU Stadium",
+        "venue_label": "ASU Stadium",
+        "city": "Montgomery",
+        "neutral_site_name": null,
+        "venue_id": "VEN_asu_stadium",
+        "name": "ASU Stadium"
+      },
+      "story_label": "Division game",
+      "brief": {
+        "source": "parsed",
+        "line_score": {
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "away": [
+            0,
+            10,
+            0,
+            3
+          ],
+          "home": [
+            14,
+            0,
+            0,
+            6
+          ]
+        },
+        "mvp": {
+          "name": "Myles Richardson",
+          "player_key": "PERS_00009122",
+          "image_url": "https://bamastatesports.com/images/2026/8/24/Richardson_Myles_081926-1.jpg",
+          "position": "DL",
+          "team_id": "swacasu",
+          "glory": 21.24,
+          "glory_metric": "production_score"
+        },
+        "metrics": [
+          {
+            "key": "team_box.total_yards",
+            "label": "Total yards",
+            "away_value": 297,
+            "home_value": 236,
+            "format": "int"
+          },
+          {
+            "key": "team_box.yards_per_play",
+            "label": "Yards per play",
+            "away_value": 4.7143,
+            "home_value": 3.746,
+            "format": "dec1"
+          },
+          {
+            "key": "team_box.pass_yards",
+            "label": "Passing yards",
+            "away_value": 229,
+            "home_value": 118,
+            "format": "int"
+          },
+          {
+            "key": "team_box.rush_yards",
+            "label": "Rushing yards",
+            "away_value": 75,
+            "home_value": 137,
+            "format": "int"
+          },
+          {
+            "key": "advanced_team.epa_per_play",
+            "label": "EPA per play",
+            "away_value": -0.3166,
+            "home_value": -0.3387,
+            "format": "signed2"
+          },
+          {
+            "key": "advanced_team.success_rate",
+            "label": "Success rate",
+            "away_value": 0.3333,
+            "home_value": 0.2857,
+            "format": "pct"
+          },
+          {
+            "key": "advanced_team.explosive_drive_rate",
+            "label": "Explosive drive rate",
+            "away_value": 0.0769,
+            "home_value": 0.0,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.third_down_conversion_rate",
+            "label": "Third down",
+            "away_value": 0.25,
+            "home_value": 0.4118,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.points_per_drive",
+            "label": "Points per drive",
+            "away_value": 1.0,
+            "home_value": 1.1818,
+            "format": "dec2"
+          },
+          {
+            "key": "team_box.turnovers_committed",
+            "label": "Turnovers",
+            "away_value": 3,
+            "home_value": 1,
+            "format": "int"
+          }
+        ],
+        "leaders": [
+          {
+            "key": "passing",
+            "label": "Passing",
+            "away": {
+              "name": "Jared Lockhart",
+              "player_key": "PERS_00012105",
+              "image_url": "https://gojsutigers.com/images/2026/7/14/LOCKHART_JARED.jpg",
+              "value": 229,
+              "stat_line": "21/36, 229 yds, 1 TD, 1 INT"
+            },
+            "home": {
+              "name": "Aaron Frye",
+              "player_key": "PERS_00013431",
+              "image_url": "https://bamastatesports.com/images/2026/8/24/Frye_Aaron_081926-1.jpg",
+              "value": 118,
+              "stat_line": "15/25, 118 yds, 0 TD, 1 INT"
+            }
+          },
+          {
+            "key": "rushing",
+            "label": "Rushing",
+            "away": {
+              "name": "Jartavious Smart",
+              "player_key": "PERS_00013639",
+              "image_url": "https://gojsutigers.com/images/2026/8/8/SMART_JARTAVIOUS.png",
+              "value": 40,
+              "stat_line": "8 car, 40 yds, 0 TD"
+            },
+            "home": {
+              "name": "Aaron Frye",
+              "player_key": "PERS_00013431",
+              "image_url": "https://bamastatesports.com/images/2026/8/24/Frye_Aaron_081926-1.jpg",
+              "value": 71,
+              "stat_line": "7 car, 71 yds, 1 TD"
+            }
+          },
+          {
+            "key": "receiving",
+            "label": "Receiving",
+            "away": {
+              "name": "Jabari Jones",
+              "player_key": "PERS_00012107",
+              "image_url": "https://gojsutigers.com/images/2026/7/14/JONES_JABARI.jpg",
+              "value": 66,
+              "stat_line": "5 rec, 66 yds, 0 TD"
+            },
+            "home": {
+              "name": "Daionte \"DJ\" Hicks",
+              "player_key": "PERS_00013467",
+              "image_url": "https://bamastatesports.com/images/2026/8/6/HicksDante.jpg",
+              "value": 33,
+              "stat_line": "6 rec, 33 yds, 0 TD"
+            }
+          },
+          {
+            "key": "defense",
+            "label": "Defense",
+            "away": {
+              "name": "J'Cori Hargon",
+              "player_key": "PERS_00010266",
+              "image_url": "https://gojsutigers.com/images/2026/7/14/HARGON_J_CORI.jpg",
+              "value": 10.07,
+              "stat_line": "10.1 production (LB)"
+            },
+            "home": {
+              "name": "Myles Richardson",
+              "player_key": "PERS_00009122",
+              "image_url": "https://bamastatesports.com/images/2026/8/24/Richardson_Myles_081926-1.jpg",
+              "value": 21.24,
+              "stat_line": "21.2 production (DL)"
+            }
+          },
+          {
+            "key": "production",
+            "label": "Top producer",
+            "away": {
+              "name": "Jared Lockhart",
+              "player_key": "PERS_00012105",
+              "image_url": "https://gojsutigers.com/images/2026/7/14/LOCKHART_JARED.jpg",
+              "value": 12.73,
+              "stat_line": "12.7 production (QB)"
+            },
+            "home": {
+              "name": "Myles Richardson",
+              "player_key": "PERS_00009122",
+              "image_url": "https://bamastatesports.com/images/2026/8/24/Richardson_Myles_081926-1.jpg",
+              "value": 21.24,
+              "stat_line": "21.2 production (DL)"
+            }
+          }
+        ],
+        "warnings": []
+      },
+      "sort_order": 2
+    },
+    {
+      "game_id": "ALCSU14112026",
+      "game_path_id": "alcsu26",
+      "route": "/game/alcsu26",
+      "has_game_page": true,
+      "status": "final",
+      "status_label": "Final",
+      "date": "2026-11-14",
+      "date_label": "Nov 14",
+      "kickoff_label": "02:05 PM",
+      "tv": null,
+      "is_covered_matchup": true,
+      "tag": "Senior Day",
+      "events": [
+        {
+          "event_type_id": "senior_day",
+          "display_name": "Senior Day",
+          "category": "theme_day",
+          "teams": [
+            "swacsu"
+          ]
+        },
+        {
+          "event_type_id": "ag_day",
+          "display_name": "Ag/Aggie Day",
+          "category": "theme_day",
+          "teams": [
+            "swacsu"
+          ]
+        },
+        {
+          "event_type_id": "military_appreciation",
+          "display_name": "Military/Veteran Appreciation",
+          "category": "theme_day",
+          "teams": [
+            "swacsu"
+          ]
+        },
+        {
+          "event_type_id": "color_out",
+          "display_name": "Color/Wardrobe Out",
+          "category": "color_out",
+          "teams": [
+            "swacsu"
+          ],
+          "color": "navy"
+        }
+      ],
+      "conference_game": true,
+      "bowl_game": false,
+      "away_team": {
+        "team_id": "swacalc",
+        "name": "Alcorn",
+        "short_name": "ALCN",
+        "score": 28,
+        "record": "6-4",
+        "conference_record": "4-2"
+      },
+      "home_team": {
+        "team_id": "swacsu",
+        "name": "Southern",
+        "short_name": "SOU",
+        "score": 41,
+        "record": "5-5",
+        "conference_record": "3-3"
+      },
+      "winner_team_id": "swacsu",
+      "venue": {
+        "stadium": "A.W. Mumford Stadium",
+        "venue_label": "A.W. Mumford Stadium",
+        "city": "Baton Rouge",
+        "neutral_site_name": null,
+        "venue_id": "VEN_a_w_mumford_stadium",
+        "name": "A.W. Mumford Stadium"
+      },
+      "story_label": "Division game",
+      "brief": {
+        "source": "parsed",
+        "line_score": {
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "away": [
+            7,
+            14,
+            7,
+            0
+          ],
+          "home": [
+            13,
+            14,
+            7,
+            7
+          ]
+        },
+        "mvp": {
+          "name": "Christian Johnson",
+          "player_key": "PERS_00013798",
+          "image_url": "https://gojagsports.com/images/2026/8/23/_10_Christian_Johnson_7dCnH.JPG",
+          "position": "QB",
+          "team_id": "swacsu",
+          "glory": 20.31,
+          "glory_metric": "production_score"
+        },
+        "metrics": [
+          {
+            "key": "team_box.total_yards",
+            "label": "Total yards",
+            "away_value": 396,
+            "home_value": 498,
+            "format": "int"
+          },
+          {
+            "key": "team_box.yards_per_play",
+            "label": "Yards per play",
+            "away_value": 9.4286,
+            "home_value": 5.9286,
+            "format": "dec1"
+          },
+          {
+            "key": "team_box.pass_yards",
+            "label": "Passing yards",
+            "away_value": 237,
+            "home_value": 201,
+            "format": "int"
+          },
+          {
+            "key": "team_box.rush_yards",
+            "label": "Rushing yards",
+            "away_value": 171,
+            "home_value": 305,
+            "format": "int"
+          },
+          {
+            "key": "advanced_team.epa_per_play",
+            "label": "EPA per play",
+            "away_value": 0.3812,
+            "home_value": 0.3325,
+            "format": "signed2"
+          },
+          {
+            "key": "advanced_team.success_rate",
+            "label": "Success rate",
+            "away_value": 0.5,
+            "home_value": 0.5119,
+            "format": "pct"
+          },
+          {
+            "key": "advanced_team.explosive_drive_rate",
+            "label": "Explosive drive rate",
+            "away_value": 0.4444,
+            "home_value": 0.2222,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.third_down_conversion_rate",
+            "label": "Third down",
+            "away_value": 0.2,
+            "home_value": 0.8333,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.points_per_drive",
+            "label": "Points per drive",
+            "away_value": 3.1111,
+            "home_value": 4.5556,
+            "format": "dec2"
+          },
+          {
+            "key": "team_box.turnovers_committed",
+            "label": "Turnovers",
+            "away_value": 2,
+            "home_value": 0,
+            "format": "int"
+          }
+        ],
+        "leaders": [
+          {
+            "key": "passing",
+            "label": "Passing",
+            "away": {
+              "name": "Jaylon Tolbert",
+              "player_key": "PERS_00007631",
+              "image_url": "https://alcornsports.com/images/2026/8/25/BUCC9563_6ecSX.JPG",
+              "value": 237,
+              "stat_line": "15/21, 237 yds, 3 TD, 1 INT"
+            },
+            "home": {
+              "name": "Christian Johnson",
+              "player_key": "PERS_00013798",
+              "image_url": "https://gojagsports.com/images/2026/8/23/_10_Christian_Johnson_7dCnH.JPG",
+              "value": 201,
+              "stat_line": "17/24, 201 yds, 2 TD"
+            }
+          },
+          {
+            "key": "rushing",
+            "label": "Rushing",
+            "away": {
+              "name": "Fredrick Robertson",
+              "player_key": "PERS_00013383",
+              "image_url": "https://alcornsports.com/images/2026/8/24/BUCC9573_4QL7b.JPG",
+              "value": 99,
+              "stat_line": "10 car, 99 yds, 1 TD"
+            },
+            "home": {
+              "name": "Trey Holly",
+              "player_key": "PERS_00012282",
+              "image_url": "https://gojagsports.com/images/2026/8/23/_6_Trey_STye2.JPG",
+              "value": 154,
+              "stat_line": "33 car, 154 yds, 3 TD"
+            }
+          },
+          {
+            "key": "receiving",
+            "label": "Receiving",
+            "away": {
+              "name": "J.Rush",
+              "player_key": "PERS_00011823",
+              "image_url": null,
+              "value": 88,
+              "stat_line": "1 rec, 88 yds, 1 TD"
+            },
+            "home": {
+              "name": "Daejawn Smith",
+              "player_key": "PERS_00013789",
+              "image_url": "https://gojagsports.com/images/2026/8/23/_2_Daejawn_xnurm.JPG",
+              "value": 105,
+              "stat_line": "6 rec, 105 yds, 0 TD"
+            }
+          },
+          {
+            "key": "defense",
+            "label": "Defense",
+            "away": {
+              "name": "Jordan Daniel",
+              "player_key": "PERS_00013387",
+              "image_url": "https://alcornsports.com/images/2026/8/24/Daniel__Jordan.JPG",
+              "value": 8.25,
+              "stat_line": "8.2 production (LB)"
+            },
+            "home": {
+              "name": "Ckelby Givens",
+              "player_key": "PERS_00009483",
+              "image_url": "https://gojagsports.com/images/2026/8/23/_1_Ckleby_Givens_G77B2.JPEG",
+              "value": 12.53,
+              "stat_line": "12.5 production (DL)"
+            }
+          },
+          {
+            "key": "production",
+            "label": "Top producer",
+            "away": {
+              "name": "Jaylon Tolbert",
+              "player_key": "PERS_00007631",
+              "image_url": "https://alcornsports.com/images/2026/8/25/BUCC9563_6ecSX.JPG",
+              "value": 18.36,
+              "stat_line": "18.4 production (QB)"
+            },
+            "home": {
+              "name": "Christian Johnson",
+              "player_key": "PERS_00013798",
+              "image_url": "https://gojagsports.com/images/2026/8/23/_10_Christian_Johnson_7dCnH.JPG",
+              "value": 20.31,
+              "stat_line": "20.3 production (QB)"
+            }
+          }
+        ],
+        "warnings": []
+      },
+      "sort_order": 3
+    },
+    {
+      "game_id": "PVAMUUAPB14112026",
+      "game_path_id": "pvamuuapb26",
+      "route": "/game/pvamuuapb26",
+      "has_game_page": true,
+      "status": "final",
+      "status_label": "Final",
+      "date": "2026-11-14",
+      "date_label": "Nov 14",
+      "kickoff_label": "02:05 PM",
+      "tv": null,
+      "is_covered_matchup": true,
+      "tag": null,
+      "events": [],
+      "conference_game": true,
+      "bowl_game": false,
+      "away_team": {
+        "team_id": "swacpvamu",
+        "name": "PVAMU",
+        "short_name": "PVAMU",
+        "score": 13,
+        "record": "5-5",
+        "conference_record": "4-2"
+      },
+      "home_team": {
+        "team_id": "swacuapb",
+        "name": "UAPB",
+        "short_name": "UAPB",
+        "score": 10,
+        "record": "6-3",
+        "conference_record": "4-2"
+      },
+      "winner_team_id": "swacpvamu",
+      "venue": {
+        "stadium": "Simmons Bank Field",
+        "venue_label": "Simmons Bank Field",
+        "city": "Pine Bluff",
+        "neutral_site_name": null,
+        "venue_id": "VEN_simmons_bank_field",
+        "name": "Simmons Bank Field"
+      },
+      "story_label": "Division game",
+      "brief": {
+        "source": "parsed",
+        "line_score": {
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "away": [
+            0,
+            7,
+            3,
+            3
+          ],
+          "home": [
+            0,
+            7,
+            0,
+            3
+          ]
+        },
+        "mvp": {
+          "name": "Tevin Carter",
+          "player_key": "PERS_00012215",
+          "image_url": "https://pvpanthers.com/images/2026/4/21/11_Tevin_Carter.jpg",
+          "position": "QB",
+          "team_id": "swacpvamu",
+          "glory": 24.15,
+          "glory_metric": "production_score"
+        },
+        "metrics": [
+          {
+            "key": "team_box.total_yards",
+            "label": "Total yards",
+            "away_value": 311,
+            "home_value": 247,
+            "format": "int"
+          },
+          {
+            "key": "team_box.yards_per_play",
+            "label": "Yards per play",
+            "away_value": 4.5735,
+            "home_value": 4.75,
+            "format": "dec1"
+          },
+          {
+            "key": "team_box.pass_yards",
+            "label": "Passing yards",
+            "away_value": 206,
+            "home_value": 140,
+            "format": "int"
+          },
+          {
+            "key": "team_box.rush_yards",
+            "label": "Rushing yards",
+            "away_value": 115,
+            "home_value": 121,
+            "format": "int"
+          },
+          {
+            "key": "advanced_team.epa_per_play",
+            "label": "EPA per play",
+            "away_value": -0.0008,
+            "home_value": -0.195,
+            "format": "signed2"
+          },
+          {
+            "key": "advanced_team.success_rate",
+            "label": "Success rate",
+            "away_value": 0.3824,
+            "home_value": 0.3269,
+            "format": "pct"
+          },
+          {
+            "key": "advanced_team.explosive_drive_rate",
+            "label": "Explosive drive rate",
+            "away_value": 0.1,
+            "home_value": 0.2,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.third_down_conversion_rate",
+            "label": "Third down",
+            "away_value": 0.5,
+            "home_value": 0.25,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.points_per_drive",
+            "label": "Points per drive",
+            "away_value": 1.3,
+            "home_value": 1.0,
+            "format": "dec2"
+          },
+          {
+            "key": "team_box.turnovers_committed",
+            "label": "Turnovers",
+            "away_value": 0,
+            "home_value": 0,
+            "format": "int"
+          }
+        ],
+        "leaders": [
+          {
+            "key": "passing",
+            "label": "Passing",
+            "away": {
+              "name": "Tevin Carter",
+              "player_key": "PERS_00012215",
+              "image_url": "https://pvpanthers.com/images/2026/4/21/11_Tevin_Carter.jpg",
+              "value": 206,
+              "stat_line": "30/40, 206 yds, 0 TD"
+            },
+            "home": {
+              "name": "Jack Schierholz",
+              "player_key": "PERS_00013910",
+              "image_url": "https://uapblionsroar.com/images/2026/8/11/FB_Headshots_12_Jack_Schierholz.jpg",
+              "value": 140,
+              "stat_line": "10/21, 140 yds, 0 TD"
+            }
+          },
+          {
+            "key": "rushing",
+            "label": "Rushing",
+            "away": {
+              "name": "Tevin Carter",
+              "player_key": "PERS_00012215",
+              "image_url": "https://pvpanthers.com/images/2026/4/21/11_Tevin_Carter.jpg",
+              "value": 74,
+              "stat_line": "11 car, 74 yds, 1 TD"
+            },
+            "home": {
+              "name": "Jack Schierholz",
+              "player_key": "PERS_00013910",
+              "image_url": "https://uapblionsroar.com/images/2026/8/11/FB_Headshots_12_Jack_Schierholz.jpg",
+              "value": 54,
+              "stat_line": "10 car, 54 yds, 0 TD"
+            }
+          },
+          {
+            "key": "receiving",
+            "label": "Receiving",
+            "away": {
+              "name": "Travon Jones",
+              "player_key": "PERS_00012209",
+              "image_url": "https://pvpanthers.com/images/2026/4/21/69_Travon_Jones.jpg",
+              "value": 64,
+              "stat_line": "6 rec, 64 yds, 0 TD"
+            },
+            "home": {
+              "name": "Jordan Jackson",
+              "player_key": "PERS_00012382",
+              "image_url": "https://uapblionsroar.com/images/2026/8/11/FB_Headshots_6_Jordan_Jackson.jpg",
+              "value": 78,
+              "stat_line": "2 rec, 78 yds, 0 TD"
+            }
+          },
+          {
+            "key": "defense",
+            "label": "Defense",
+            "away": {
+              "name": "Dorian Gates",
+              "player_key": "PERS_00013747",
+              "image_url": "https://pvpanthers.com/images/2026/4/25/FB-9_Dorran_Gats.jpg",
+              "value": 9.215,
+              "stat_line": "9.2 production (DL)"
+            },
+            "home": {
+              "name": "Derick Simon Jr.",
+              "player_key": "PERS_00013950",
+              "image_url": "https://uapblionsroar.com/images/2026/8/11/FB_Headshots_90_Derick_Simon_Jr..jpg",
+              "value": 6.78,
+              "stat_line": "6.8 production (DL)"
+            }
+          },
+          {
+            "key": "production",
+            "label": "Top producer",
+            "away": {
+              "name": "Tevin Carter",
+              "player_key": "PERS_00012215",
+              "image_url": "https://pvpanthers.com/images/2026/4/21/11_Tevin_Carter.jpg",
+              "value": 24.15,
+              "stat_line": "24.1 production (QB)"
+            },
+            "home": {
+              "name": "Jack Schierholz",
+              "player_key": "PERS_00013910",
+              "image_url": "https://uapblionsroar.com/images/2026/8/11/FB_Headshots_12_Jack_Schierholz.jpg",
+              "value": 11.94,
+              "stat_line": "11.9 production (QB)"
+            }
+          }
+        ],
+        "warnings": []
+      },
+      "sort_order": 4
+    },
+    {
+      "game_id": "TSUAAMU14112026",
+      "game_path_id": "tsuaamu26",
+      "route": "/game/tsuaamu26",
+      "has_game_page": true,
+      "status": "final",
+      "status_label": "Final",
+      "date": "2026-11-14",
+      "date_label": "Nov 14",
+      "kickoff_label": "02:06 PM",
+      "tv": null,
+      "is_covered_matchup": true,
+      "tag": "Senior Day",
+      "events": [
+        {
+          "event_type_id": "senior_day",
+          "display_name": "Senior Day",
+          "category": "theme_day",
+          "teams": [
+            "swacaamu"
+          ]
+        },
+        {
+          "event_type_id": "military_appreciation",
+          "display_name": "Military/Veteran Appreciation",
+          "category": "theme_day",
+          "teams": [
+            "swacaamu"
+          ]
+        }
+      ],
+      "conference_game": true,
+      "bowl_game": false,
+      "away_team": {
+        "team_id": "swactsu",
+        "name": "TSU",
+        "short_name": "TXSO",
+        "score": 6,
+        "record": "3-6",
+        "conference_record": "2-4"
+      },
+      "home_team": {
+        "team_id": "swacaamu",
+        "name": "AAMU",
+        "short_name": "AAMU",
+        "score": 35,
+        "record": "7-3",
+        "conference_record": "4-2"
+      },
+      "winner_team_id": "swacaamu",
+      "venue": {
+        "stadium": "Louis Crews Stadium",
+        "venue_label": "Louis Crews Stadium",
+        "city": "Normal",
+        "neutral_site_name": null,
+        "venue_id": "VEN_louis_crews_stadium",
+        "name": "Louis Crews Stadium"
+      },
+      "story_label": "Conference game",
+      "brief": {
+        "source": "parsed",
+        "line_score": {
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "away": [
+            0,
+            0,
+            0,
+            6
+          ],
+          "home": [
+            14,
+            14,
+            7,
+            0
+          ]
+        },
+        "mvp": {
+          "name": "Cornelious Brown IV",
+          "player_key": "PERS_00000446",
+          "image_url": "https://aamusports.com/images/2026/7/13/26CorneliousBrownIV.jpg",
+          "position": "QB",
+          "team_id": "swacaamu",
+          "glory": 23.04,
+          "glory_metric": "production_score"
+        },
+        "metrics": [
+          {
+            "key": "team_box.total_yards",
+            "label": "Total yards",
+            "away_value": 252,
+            "home_value": 425,
+            "format": "int"
+          },
+          {
+            "key": "team_box.yards_per_play",
+            "label": "Yards per play",
+            "away_value": 4.6667,
+            "home_value": 6.25,
+            "format": "dec1"
+          },
+          {
+            "key": "team_box.pass_yards",
+            "label": "Passing yards",
+            "away_value": 69,
+            "home_value": 201,
+            "format": "int"
+          },
+          {
+            "key": "team_box.rush_yards",
+            "label": "Rushing yards",
+            "away_value": 198,
+            "home_value": 229,
+            "format": "int"
+          },
+          {
+            "key": "advanced_team.epa_per_play",
+            "label": "EPA per play",
+            "away_value": -0.0684,
+            "home_value": 0.1557,
+            "format": "signed2"
+          },
+          {
+            "key": "advanced_team.success_rate",
+            "label": "Success rate",
+            "away_value": 0.2778,
+            "home_value": 0.5,
+            "format": "pct"
+          },
+          {
+            "key": "advanced_team.explosive_drive_rate",
+            "label": "Explosive drive rate",
+            "away_value": 0.1,
+            "home_value": 0.2727,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.third_down_conversion_rate",
+            "label": "Third down",
+            "away_value": 0.2308,
+            "home_value": 0.3846,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.points_per_drive",
+            "label": "Points per drive",
+            "away_value": 0.6,
+            "home_value": 3.1818,
+            "format": "dec2"
+          },
+          {
+            "key": "team_box.turnovers_committed",
+            "label": "Turnovers",
+            "away_value": 1,
+            "home_value": 0,
+            "format": "int"
+          }
+        ],
+        "leaders": [
+          {
+            "key": "passing",
+            "label": "Passing",
+            "away": {
+              "name": "Cam'Ron McCoy",
+              "player_key": "PERS_00011135",
+              "image_url": "https://datg7il085uh2.cloudfront.net/images/2026/8/24/McCoy__Cam_ron__0.JPG",
+              "value": 61,
+              "stat_line": "6/15, 61 yds, 0 TD"
+            },
+            "home": {
+              "name": "Cornelious Brown IV",
+              "player_key": "PERS_00000446",
+              "image_url": "https://aamusports.com/images/2026/7/13/26CorneliousBrownIV.jpg",
+              "value": 201,
+              "stat_line": "18/24, 201 yds, 2 TD"
+            }
+          },
+          {
+            "key": "rushing",
+            "label": "Rushing",
+            "away": {
+              "name": "David Kency, Jr.",
+              "player_key": "PERS_00013874",
+              "image_url": "https://datg7il085uh2.cloudfront.net/images/2026/8/24/Kency__David__38.JPG",
+              "value": 105,
+              "stat_line": "5 car, 105 yds, 1 TD"
+            },
+            "home": {
+              "name": "Kolton Nero",
+              "player_key": "PERS_00010842",
+              "image_url": "https://aamusports.com/images/2026/7/13/26KoltonNero.jpg",
+              "value": 100,
+              "stat_line": "18 car, 100 yds, 2 TD"
+            }
+          },
+          {
+            "key": "receiving",
+            "label": "Receiving",
+            "away": {
+              "name": "Roriyon Richardson",
+              "player_key": "PERS_00010463",
+              "image_url": "https://datg7il085uh2.cloudfront.net/images/2026/8/24/Richardson__Roriyon__1.JPG",
+              "value": 46,
+              "stat_line": "2 rec, 46 yds, 0 TD"
+            },
+            "home": {
+              "name": "Jaylan Bean",
+              "player_key": "PERS_00013332",
+              "image_url": "https://aamusports.com/images/2026/7/13/26JaylanBean.jpg",
+              "value": 59,
+              "stat_line": "4 rec, 59 yds, 0 TD"
+            }
+          },
+          {
+            "key": "defense",
+            "label": "Defense",
+            "away": {
+              "name": "Josh Dorsainvil",
+              "player_key": "PERS_00013867",
+              "image_url": "https://datg7il085uh2.cloudfront.net/images/2026/8/24/Dorsainvil__Josh__18.JPG",
+              "value": 7.77,
+              "stat_line": "7.8 production (DL)"
+            },
+            "home": {
+              "name": "Jeremiah Hudson-Davis",
+              "player_key": "PERS_00000456",
+              "image_url": "https://aamusports.com/images/2026/7/13/26JeremiahHudsonDavis.jpg",
+              "value": 15.0,
+              "stat_line": "15.0 production (DB)"
+            }
+          },
+          {
+            "key": "production",
+            "label": "Top producer",
+            "away": {
+              "name": "Josh Dorsainvil",
+              "player_key": "PERS_00013867",
+              "image_url": "https://datg7il085uh2.cloudfront.net/images/2026/8/24/Dorsainvil__Josh__18.JPG",
+              "value": 7.77,
+              "stat_line": "7.8 production (DL)"
+            },
+            "home": {
+              "name": "Cornelious Brown IV",
+              "player_key": "PERS_00000446",
+              "image_url": "https://aamusports.com/images/2026/7/13/26CorneliousBrownIV.jpg",
+              "value": 23.04,
+              "stat_line": "23.0 production (QB)"
+            }
+          }
+        ],
+        "warnings": []
+      },
+      "sort_order": 5
+    },
+    {
+      "game_id": "MVSUFAMU14112026",
+      "game_path_id": "mvsufamu26",
+      "route": "/game/mvsufamu26",
+      "has_game_page": true,
+      "status": "final",
+      "status_label": "Final",
+      "date": "2026-11-14",
+      "date_label": "Nov 14",
+      "kickoff_label": "03:06 PM",
+      "tv": null,
+      "is_covered_matchup": true,
+      "tag": null,
+      "events": [],
+      "conference_game": true,
+      "bowl_game": false,
+      "away_team": {
+        "team_id": "swacmvsu",
+        "name": "MVSU",
+        "short_name": "MVSU",
+        "score": 13,
+        "record": "3-7",
+        "conference_record": "2-4"
+      },
+      "home_team": {
+        "team_id": "swacfamu",
+        "name": "FAMU",
+        "short_name": "FAMU",
+        "score": 16,
+        "record": "2-8",
+        "conference_record": "1-5"
+      },
+      "winner_team_id": "swacfamu",
+      "venue": {
+        "stadium": "Bragg Memorial Stadium",
+        "venue_label": "Bragg Memorial Stadium",
+        "city": "Tallahassee",
+        "neutral_site_name": null,
+        "venue_id": "VEN_bragg_memorial_stadium",
+        "name": "Bragg Memorial Stadium"
+      },
+      "story_label": "Division game",
+      "brief": {
+        "source": "parsed",
+        "line_score": {
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "away": [
+            7,
+            0,
+            6,
+            0
+          ],
+          "home": [
+            3,
+            3,
+            7,
+            3
+          ]
+        },
+        "mvp": {
+          "name": "Hollis Sams",
+          "player_key": "PERS_00013702",
+          "image_url": null,
+          "position": "DL",
+          "team_id": "swacmvsu",
+          "glory": 22.085,
+          "glory_metric": "production_score"
+        },
+        "metrics": [
+          {
+            "key": "team_box.total_yards",
+            "label": "Total yards",
+            "away_value": 231,
+            "home_value": 322,
+            "format": "int"
+          },
+          {
+            "key": "team_box.yards_per_play",
+            "label": "Yards per play",
+            "away_value": 3.5538,
+            "home_value": 5.0312,
+            "format": "dec1"
+          },
+          {
+            "key": "team_box.pass_yards",
+            "label": "Passing yards",
+            "away_value": 70,
+            "home_value": 144,
+            "format": "int"
+          },
+          {
+            "key": "team_box.rush_yards",
+            "label": "Rushing yards",
+            "away_value": 164,
+            "home_value": 197,
+            "format": "int"
+          },
+          {
+            "key": "advanced_team.epa_per_play",
+            "label": "EPA per play",
+            "away_value": -0.1438,
+            "home_value": -0.1773,
+            "format": "signed2"
+          },
+          {
+            "key": "advanced_team.success_rate",
+            "label": "Success rate",
+            "away_value": 0.3538,
+            "home_value": 0.4219,
+            "format": "pct"
+          },
+          {
+            "key": "advanced_team.explosive_drive_rate",
+            "label": "Explosive drive rate",
+            "away_value": 0.0,
+            "home_value": 0.2727,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.third_down_conversion_rate",
+            "label": "Third down",
+            "away_value": 0.4118,
+            "home_value": 0.3077,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.points_per_drive",
+            "label": "Points per drive",
+            "away_value": 1.0833,
+            "home_value": 1.4545,
+            "format": "dec2"
+          },
+          {
+            "key": "team_box.turnovers_committed",
+            "label": "Turnovers",
+            "away_value": 1,
+            "home_value": 3,
+            "format": "int"
+          }
+        ],
+        "leaders": [
+          {
+            "key": "passing",
+            "label": "Passing",
+            "away": {
+              "name": "Joshua Brown",
+              "player_key": "PERS_00013680",
+              "image_url": "https://mvsusports.com/images/2026/8/2/BROWN_JOSHUA.jpg",
+              "value": 70,
+              "stat_line": "9/23, 70 yds, 0 TD, 1 INT"
+            },
+            "home": {
+              "name": "James Hayes",
+              "player_key": "PERS_00010917",
+              "image_url": "https://bamastatesports.com/images/2025/8/7/hayes_james_080425.JPG",
+              "value": 144,
+              "stat_line": "14/28, 144 yds, 0 TD, 2 INT"
+            }
+          },
+          {
+            "key": "rushing",
+            "label": "Rushing",
+            "away": {
+              "name": "Dezmond Ray",
+              "player_key": "PERS_00013673",
+              "image_url": "https://mvsusports.com/images/2026/8/2/RAY_DEZMOND.jpg",
+              "value": 63,
+              "stat_line": "15 car, 63 yds, 1 TD"
+            },
+            "home": {
+              "name": "Chase Gillespie",
+              "player_key": "PERS_00013534",
+              "image_url": "https://www.famuathletics.com/images/2026/8/6/Chase_Gillespie.jpg",
+              "value": 111,
+              "stat_line": "13 car, 111 yds, 0 TD"
+            }
+          },
+          {
+            "key": "receiving",
+            "label": "Receiving",
+            "away": {
+              "name": "Dezmond Ray",
+              "player_key": "PERS_00013673",
+              "image_url": "https://mvsusports.com/images/2026/8/2/RAY_DEZMOND.jpg",
+              "value": 26,
+              "stat_line": "2 rec, 26 yds, 0 TD"
+            },
+            "home": {
+              "name": "Armand Burris",
+              "player_key": "PERS_00011056",
+              "image_url": "https://www.famuathletics.com/images/2025/7/21/Burris.png",
+              "value": 57,
+              "stat_line": "3 rec, 57 yds, 0 TD"
+            }
+          },
+          {
+            "key": "defense",
+            "label": "Defense",
+            "away": {
+              "name": "Hollis Sams",
+              "player_key": "PERS_00013702",
+              "image_url": null,
+              "value": 22.085,
+              "stat_line": "22.1 production (DL)"
+            },
+            "home": {
+              "name": "Isaiah Morrison",
+              "player_key": "PERS_00013532",
+              "image_url": "https://www.famuathletics.com/images/2026/8/6/Isaiah_Morrison.jpg",
+              "value": 17.22,
+              "stat_line": "17.2 production (DL)"
+            }
+          },
+          {
+            "key": "production",
+            "label": "Top producer",
+            "away": {
+              "name": "Hollis Sams",
+              "player_key": "PERS_00013702",
+              "image_url": null,
+              "value": 22.085,
+              "stat_line": "22.1 production (DL)"
+            },
+            "home": {
+              "name": "Isaiah Morrison",
+              "player_key": "PERS_00013532",
+              "image_url": "https://www.famuathletics.com/images/2026/8/6/Isaiah_Morrison.jpg",
+              "value": 17.22,
+              "stat_line": "17.2 production (DL)"
+            }
+          }
+        ],
+        "warnings": []
+      },
+      "sort_order": 6
+    },
+    {
+      "game_id": "DSUHU14112026",
+      "game_path_id": "dsuhu26",
+      "route": "/game/dsuhu26",
+      "has_game_page": true,
+      "status": "final",
+      "status_label": "Final",
+      "date": "2026-11-14",
+      "date_label": "Nov 14",
+      "kickoff_label": "10:04 AM",
+      "tv": null,
+      "is_covered_matchup": true,
+      "tag": "Senior Day",
+      "events": [
+        {
+          "event_type_id": "senior_day",
+          "display_name": "Senior Day",
+          "category": "theme_day",
+          "teams": [
+            "meachu"
+          ]
+        }
+      ],
+      "conference_game": true,
+      "bowl_game": false,
+      "away_team": {
+        "team_id": "meacdsu",
+        "name": "Del State",
+        "short_name": "DSU",
+        "score": 24,
+        "record": "6-4",
+        "conference_record": "2-1"
+      },
+      "home_team": {
+        "team_id": "meachu",
+        "name": "Howard",
+        "short_name": "HOW",
+        "score": 30,
+        "record": "4-6",
+        "conference_record": "1-2"
+      },
+      "winner_team_id": "meachu",
+      "venue": {
+        "stadium": "Greene Stadium",
+        "venue_label": "Greene Stadium",
+        "city": "Washington",
+        "neutral_site_name": null,
+        "venue_id": "VEN_greene_stadium",
+        "name": "Greene Stadium"
+      },
+      "story_label": "Conference game",
+      "brief": {
+        "source": "parsed",
+        "line_score": {
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "away": [
+            14,
+            7,
+            0,
+            3
+          ],
+          "home": [
+            7,
+            7,
+            14,
+            2
+          ]
+        },
+        "mvp": {
+          "name": "Israel Lucas",
+          "player_key": "PERS_00010648",
+          "image_url": "https://hubison.com/images/2026/8/26/LUCAS_ISRAEL.jpg",
+          "position": "DL",
+          "team_id": "meachu",
+          "glory": 15.255,
+          "glory_metric": "production_score"
+        },
+        "metrics": [
+          {
+            "key": "team_box.total_yards",
+            "label": "Total yards",
+            "away_value": 246,
+            "home_value": 451,
+            "format": "int"
+          },
+          {
+            "key": "team_box.yards_per_play",
+            "label": "Yards per play",
+            "away_value": 4.1,
+            "home_value": 6.8333,
+            "format": "dec1"
+          },
+          {
+            "key": "team_box.pass_yards",
+            "label": "Passing yards",
+            "away_value": 52,
+            "home_value": 166,
+            "format": "int"
+          },
+          {
+            "key": "team_box.rush_yards",
+            "label": "Rushing yards",
+            "away_value": 220,
+            "home_value": 297,
+            "format": "int"
+          },
+          {
+            "key": "advanced_team.epa_per_play",
+            "label": "EPA per play",
+            "away_value": -0.1709,
+            "home_value": 0.066,
+            "format": "signed2"
+          },
+          {
+            "key": "advanced_team.success_rate",
+            "label": "Success rate",
+            "away_value": 0.2833,
+            "home_value": 0.5,
+            "format": "pct"
+          },
+          {
+            "key": "advanced_team.explosive_drive_rate",
+            "label": "Explosive drive rate",
+            "away_value": 0.0833,
+            "home_value": 0.4167,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.third_down_conversion_rate",
+            "label": "Third down",
+            "away_value": 0.3571,
+            "home_value": 0.4545,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.points_per_drive",
+            "label": "Points per drive",
+            "away_value": 2.0,
+            "home_value": 2.3333,
+            "format": "dec2"
+          },
+          {
+            "key": "team_box.turnovers_committed",
+            "label": "Turnovers",
+            "away_value": 1,
+            "home_value": 2,
+            "format": "int"
+          }
+        ],
+        "leaders": [
+          {
+            "key": "passing",
+            "label": "Passing",
+            "away": {
+              "name": "Ui Ale",
+              "player_key": "PERS_00013045",
+              "image_url": "https://dsuhornets.com/images/2026/8/17/Ui_Ale.jpg",
+              "value": 46,
+              "stat_line": "9/20, 46 yds, 0 TD, 1 INT"
+            },
+            "home": {
+              "name": "Isaiah Freeman",
+              "player_key": "PERS_00013079",
+              "image_url": "https://hubison.com/images/2026/8/26/FREEMAN_ISAIAH.jpg",
+              "value": 166,
+              "stat_line": "14/23, 166 yds, 0 TD, 2 INT"
+            }
+          },
+          {
+            "key": "rushing",
+            "label": "Rushing",
+            "away": {
+              "name": "Paul Kamdem",
+              "player_key": "PERS_00013057",
+              "image_url": "https://dsuhornets.com/images/2026/8/20/Paul_Kamden.jpg",
+              "value": 90,
+              "stat_line": "10 car, 90 yds, 0 TD"
+            },
+            "home": {
+              "name": "Billy Roberson II",
+              "player_key": "PERS_00014184",
+              "image_url": "https://hubison.com/images/2026/8/26/ROBERSON_II_BILLY.jpg",
+              "value": 160,
+              "stat_line": "28 car, 160 yds, 3 TD"
+            }
+          },
+          {
+            "key": "receiving",
+            "label": "Receiving",
+            "away": {
+              "name": "Terrence Rone",
+              "player_key": "PERS_00011476",
+              "image_url": "https://dsuhornets.com/images/2026/9/10/Terrence_Rone.JPG",
+              "value": 31,
+              "stat_line": "2 rec, 31 yds, 0 TD"
+            },
+            "home": {
+              "name": "Antonio Hunter",
+              "player_key": "PERS_00011516",
+              "image_url": "https://hubison.com/images/2026/8/26/HUNTER_ANTONIO.jpg",
+              "value": 60,
+              "stat_line": "2 rec, 60 yds, 0 TD"
+            }
+          },
+          {
+            "key": "defense",
+            "label": "Defense",
+            "away": {
+              "name": "Jordan Banks",
+              "player_key": "PERS_00013038",
+              "image_url": "https://dsuhornets.com/images/2026/9/10/Jordan_Banks.JPG",
+              "value": 12.255,
+              "stat_line": "12.3 production (LB)"
+            },
+            "home": {
+              "name": "Israel Lucas",
+              "player_key": "PERS_00010648",
+              "image_url": "https://hubison.com/images/2026/8/26/LUCAS_ISRAEL.jpg",
+              "value": 15.255,
+              "stat_line": "15.3 production (DL)"
+            }
+          },
+          {
+            "key": "production",
+            "label": "Top producer",
+            "away": {
+              "name": "Jordan Banks",
+              "player_key": "PERS_00013038",
+              "image_url": "https://dsuhornets.com/images/2026/9/10/Jordan_Banks.JPG",
+              "value": 12.255,
+              "stat_line": "12.3 production (LB)"
+            },
+            "home": {
+              "name": "Israel Lucas",
+              "player_key": "PERS_00010648",
+              "image_url": "https://hubison.com/images/2026/8/26/LUCAS_ISRAEL.jpg",
+              "value": 15.255,
+              "stat_line": "15.3 production (DL)"
+            }
+          }
+        ],
+        "warnings": []
+      },
+      "sort_order": 7
+    },
+    {
+      "game_id": "NSUMORG14112026",
+      "game_path_id": "nsumsu26",
+      "route": "/game/nsumsu26",
+      "has_game_page": true,
+      "status": "final",
+      "status_label": "Final",
+      "date": "2026-11-14",
+      "date_label": "Nov 14",
+      "kickoff_label": "12:02 PM",
+      "tv": null,
+      "is_covered_matchup": true,
+      "tag": null,
+      "events": [],
+      "conference_game": true,
+      "bowl_game": false,
+      "away_team": {
+        "team_id": "meacnsu",
+        "name": "Norfolk",
+        "short_name": "NSU",
+        "score": 7,
+        "record": "4-6",
+        "conference_record": "0-3"
+      },
+      "home_team": {
+        "team_id": "meacmsu",
+        "name": "Morgan",
+        "short_name": "MSU",
+        "score": 17,
+        "record": "5-5",
+        "conference_record": "0-3"
+      },
+      "winner_team_id": "meacmsu",
+      "venue": {
+        "stadium": "Hughes Stadium",
+        "venue_label": "Hughes Stadium",
+        "city": "Baltimore",
+        "neutral_site_name": null,
+        "venue_id": "VEN_hughes_stadium",
+        "name": "Hughes Stadium"
+      },
+      "story_label": "Conference game",
+      "brief": {
+        "source": "parsed",
+        "line_score": {
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "away": [
+            0,
+            0,
+            7,
+            0
+          ],
+          "home": [
+            0,
+            7,
+            7,
+            3
+          ]
+        },
+        "mvp": {
+          "name": "Raquane Matthews",
+          "player_key": "PERS_00013121",
+          "image_url": "https://morganstatebears.com/images/2026/7/24/MATTHEWS_Raqaun.jpg",
+          "position": "DB",
+          "team_id": "meacmsu",
+          "glory": 29.73,
+          "glory_metric": "production_score"
+        },
+        "metrics": [
+          {
+            "key": "team_box.total_yards",
+            "label": "Total yards",
+            "away_value": 321,
+            "home_value": 316,
+            "format": "int"
+          },
+          {
+            "key": "team_box.yards_per_play",
+            "label": "Yards per play",
+            "away_value": 5.0156,
+            "home_value": 5.3559,
+            "format": "dec1"
+          },
+          {
+            "key": "team_box.pass_yards",
+            "label": "Passing yards",
+            "away_value": 203,
+            "home_value": 107,
+            "format": "int"
+          },
+          {
+            "key": "team_box.rush_yards",
+            "label": "Rushing yards",
+            "away_value": 146,
+            "home_value": 211,
+            "format": "int"
+          },
+          {
+            "key": "advanced_team.epa_per_play",
+            "label": "EPA per play",
+            "away_value": -0.25,
+            "home_value": -0.0632,
+            "format": "signed2"
+          },
+          {
+            "key": "advanced_team.success_rate",
+            "label": "Success rate",
+            "away_value": 0.3281,
+            "home_value": 0.322,
+            "format": "pct"
+          },
+          {
+            "key": "advanced_team.explosive_drive_rate",
+            "label": "Explosive drive rate",
+            "away_value": 0.0909,
+            "home_value": 0.3333,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.third_down_conversion_rate",
+            "label": "Third down",
+            "away_value": 0.4286,
+            "home_value": 0.2308,
+            "format": "pct"
+          },
+          {
+            "key": "team_box.points_per_drive",
+            "label": "Points per drive",
+            "away_value": 0.6364,
+            "home_value": 1.4167,
+            "format": "dec2"
+          },
+          {
+            "key": "team_box.turnovers_committed",
+            "label": "Turnovers",
+            "away_value": 6,
+            "home_value": 2,
+            "format": "int"
+          }
+        ],
+        "leaders": [
+          {
+            "key": "passing",
+            "label": "Passing",
+            "away": {
+              "name": "Da'Jean Golmond",
+              "player_key": "PERS_00013224",
+              "image_url": "https://dxo3n8k6foq4c.cloudfront.net/images/2026/7/17/Da_Jean_Golmond.jpg",
+              "value": 165,
+              "stat_line": "12/21, 165 yds, 0 TD, 3 INT"
+            },
+            "home": {
+              "name": "Ade Olanegan",
+              "player_key": "PERS_00013125",
+              "image_url": "https://morganstatebears.com/images/2026/7/24/OLANEGAN_Ade.jpg",
+              "value": 107,
+              "stat_line": "14/26, 107 yds, 0 TD, 2 INT"
+            }
+          },
+          {
+            "key": "rushing",
+            "label": "Rushing",
+            "away": {
+              "name": "Deljay Bailey",
+              "player_key": "PERS_00011071",
+              "image_url": "https://dxo3n8k6foq4c.cloudfront.net/images/2026/7/17/Deljay_Bailey.jpg",
+              "value": 65,
+              "stat_line": "6 car, 65 yds, 0 TD"
+            },
+            "home": {
+              "name": "Keith Jenkins Jr.",
+              "player_key": "PERS_00008824",
+              "image_url": "https://morganstatebears.com/images/2026/7/24/JENKINS_JR._Keith.jpg",
+              "value": 159,
+              "stat_line": "17 car, 159 yds, 1 TD"
+            }
+          },
+          {
+            "key": "receiving",
+            "label": "Receiving",
+            "away": {
+              "name": "Elyjah Mitchell",
+              "player_key": "PERS_00009881",
+              "image_url": "https://dxo3n8k6foq4c.cloudfront.net/images/2026/7/17/Elyjah_Mitchell.jpg",
+              "value": 79,
+              "stat_line": "4 rec, 79 yds, 0 TD"
+            },
+            "home": {
+              "name": "Joseph Towler",
+              "player_key": "PERS_00013116",
+              "image_url": "https://morganstatebears.com/images/2026/7/24/TOWLER_Joseph.jpg",
+              "value": 54,
+              "stat_line": "4 rec, 54 yds, 0 TD"
+            }
+          },
+          {
+            "key": "defense",
+            "label": "Defense",
+            "away": {
+              "name": "Caleb Turner",
+              "player_key": "PERS_00011665",
+              "image_url": "https://dxo3n8k6foq4c.cloudfront.net/images/2026/8/6/Turner__Caleb_cropped.jpg",
+              "value": 9.98,
+              "stat_line": "10.0 production (DB)"
+            },
+            "home": {
+              "name": "Raquane Matthews",
+              "player_key": "PERS_00013121",
+              "image_url": "https://morganstatebears.com/images/2026/7/24/MATTHEWS_Raqaun.jpg",
+              "value": 29.73,
+              "stat_line": "29.7 production (DB)"
+            }
+          },
+          {
+            "key": "production",
+            "label": "Top producer",
+            "away": {
+              "name": "Caleb Turner",
+              "player_key": "PERS_00011665",
+              "image_url": "https://dxo3n8k6foq4c.cloudfront.net/images/2026/8/6/Turner__Caleb_cropped.jpg",
+              "value": 9.98,
+              "stat_line": "10.0 production (DB)"
+            },
+            "home": {
+              "name": "Raquane Matthews",
+              "player_key": "PERS_00013121",
+              "image_url": "https://morganstatebears.com/images/2026/7/24/MATTHEWS_Raqaun.jpg",
+              "value": 29.73,
+              "stat_line": "29.7 production (DB)"
+            }
+          }
+        ],
+        "warnings": []
+      },
+      "sort_order": 8
+    }
+  ]
+}

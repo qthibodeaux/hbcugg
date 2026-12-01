@@ -1,0 +1,2518 @@
+{
+ "season": 2025,
+ "generated_at": "2026-11-25T17:23:28-06:00",
+ "definitions": {
+  "late_close": "4th quarter with the margin before the kick within 8, or overtime (play_filters.is_late_and_close_state; the clutch-kick rule). Never garbage time.",
+  "inside_5": "a punt that ends at or inside the receiving team's 5, not a touchback, not blocked (the same end spot as inside_20 / inside_10 in special_teams_season).",
+  "backed_up_punts": "punts snapped at or inside the punting team's own 10 (situations.BACKED_UP_YL_ABS, the drive engine's backed-up zone); net average and blocks.",
+  "returns_to_midfield": "punt returns that end at or past midfield (the return team's frame).",
+  "returns_past_own_40": "kickoff returns that end at or past the return team's own 40.",
+  "tie_or_lead": "4th-quarter or overtime field goals with the kicking team down 0-3 before the kick: a make ties or takes the lead. `against` / `stopped` are the same kicks faced.",
+  "two_point": "live two-point tries (special_teams.two_point_tries). mandatory = overtime from the second round on. stops = tries against that failed.",
+  "special_teams_epa": "sum of the stream EPA of every late-and-close kick, in this team's frame (kicking or returning), from st_events.",
+  "margin_source": "the kick row's own score margin and garbage-time verdict (kick rows are scored from the kicking team's side, enrichment score_perspective_team_id).",
+  "scope": "games between two of the 18 with play-by-play. `competitive` drops garbage-time kicks (play_filters.is_garbage_time); late-and-close fields are identical in both."
+ },
+ "garbage_time": {
+  "rule": "dual-surfaced: `all` and `competitive` per team",
+  "check": [
+   {
+    "team_id": "swacasu",
+    "field": "punting.inside_5",
+    "all": 1,
+    "competitive": 0
+   },
+   {
+    "team_id": "swacfamu",
+    "field": "two_point.attempts",
+    "all": 7,
+    "competitive": 5
+   },
+   {
+    "team_id": "swacfamu",
+    "field": "two_point.made",
+    "all": 3,
+    "competitive": 2
+   },
+   {
+    "team_id": "swacjsu",
+    "field": "two_point.stops",
+    "all": 1,
+    "competitive": 0
+   }
+  ]
+ },
+ "pulled_elsewhere": {
+  "fg_clutch_and_ranges": "90-Output/{season}/team_season_{season}.json special_teams_season.field_goal_unit (clutch_attempts/made/pct, by_range, distance_bands)",
+  "punt_inside_20_10_and_zones": "special_teams_season.punt_team (inside_20/10, zone.flip / zone.pin)",
+  "pat_clutch": "special_teams_season.pat_offense"
+ },
+ "teams": [
+  {
+   "team_id": "meacdsu",
+   "conference": "meac",
+   "games": 5,
+   "all": {
+    "punting": {
+     "punts": 23,
+     "inside_5": 1,
+     "inside_5_rate": 0.0435,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 1.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 4,
+     "late_close_net_avg": 37.2,
+     "late_close_inside_20": 1,
+     "late_close_inside_20_rate": 0.25,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 26,
+     "returns": 7,
+     "returns_to_midfield": 0,
+     "returns_to_midfield_rate": 0.0,
+     "late_close_punts_faced": 2,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 2,
+     "late_close_returns_allowed": 1,
+     "late_close_return_avg_allowed": 43.0,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 12,
+     "returns_past_own_40": 0,
+     "returns_past_own_40_rate": 0.0,
+     "late_close_kickoffs_faced": 3,
+     "late_close_returns": 3,
+     "late_close_return_avg": 16.3,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 1,
+     "rate": 1.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 1,
+     "stops": 1,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 1,
+     "late_close_stops": 1
+    },
+    "late_close": {
+     "kicks": 18,
+     "special_teams_epa": -2.275
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 23,
+     "inside_5": 1,
+     "inside_5_rate": 0.0435,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 1.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 4,
+     "late_close_net_avg": 37.2,
+     "late_close_inside_20": 1,
+     "late_close_inside_20_rate": 0.25,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 26,
+     "returns": 7,
+     "returns_to_midfield": 0,
+     "returns_to_midfield_rate": 0.0,
+     "late_close_punts_faced": 2,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 2,
+     "late_close_returns_allowed": 1,
+     "late_close_return_avg_allowed": 43.0,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 12,
+     "returns_past_own_40": 0,
+     "returns_past_own_40_rate": 0.0,
+     "late_close_kickoffs_faced": 3,
+     "late_close_returns": 3,
+     "late_close_return_avg": 16.3,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 1,
+     "rate": 1.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 1,
+     "stops": 1,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 1,
+     "late_close_stops": 1
+    },
+    "late_close": {
+     "kicks": 18,
+     "special_teams_epa": -2.275
+    }
+   }
+  },
+  {
+   "team_id": "meachu",
+   "conference": "meac",
+   "games": 6,
+   "all": {
+    "punting": {
+     "punts": 29,
+     "inside_5": 0,
+     "inside_5_rate": 0.0,
+     "backed_up_punts": 2,
+     "backed_up_net_avg": 47.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 2,
+     "late_close_net_avg": 30.0,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": 0.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 25,
+     "returns": 12,
+     "returns_to_midfield": 2,
+     "returns_to_midfield_rate": 0.1667,
+     "late_close_punts_faced": 2,
+     "late_close_returns": 1,
+     "late_close_return_avg": 0.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 2,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 2,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 32.5,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 24,
+     "returns_past_own_40": 6,
+     "returns_past_own_40_rate": 0.25,
+     "late_close_kickoffs_faced": 3,
+     "late_close_returns": 2,
+     "late_close_return_avg": 21.0,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 1,
+     "tie_or_lead_against": 2,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 1,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 1,
+     "stops": 1,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 15,
+     "special_teams_epa": -1.953
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 24,
+     "inside_5": 0,
+     "inside_5_rate": 0.0,
+     "backed_up_punts": 2,
+     "backed_up_net_avg": 47.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 2,
+     "late_close_net_avg": 30.0,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": 0.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 22,
+     "returns": 9,
+     "returns_to_midfield": 1,
+     "returns_to_midfield_rate": 0.1111,
+     "late_close_punts_faced": 2,
+     "late_close_returns": 1,
+     "late_close_return_avg": 0.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 2,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 2,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 32.5,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 22,
+     "returns_past_own_40": 5,
+     "returns_past_own_40_rate": 0.2273,
+     "late_close_kickoffs_faced": 3,
+     "late_close_returns": 2,
+     "late_close_return_avg": 21.0,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 1,
+     "tie_or_lead_against": 2,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 1,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 1,
+     "stops": 1,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 15,
+     "special_teams_epa": -1.953
+    }
+   }
+  },
+  {
+   "team_id": "meacmsu",
+   "conference": "meac",
+   "games": 5,
+   "all": {
+    "punting": {
+     "punts": 27,
+     "inside_5": 1,
+     "inside_5_rate": 0.037,
+     "backed_up_punts": 0,
+     "backed_up_net_avg": null,
+     "backed_up_blocked": 0,
+     "late_close_punts": 3,
+     "late_close_net_avg": 29.3,
+     "late_close_inside_20": 1,
+     "late_close_inside_20_rate": 0.3333,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 19,
+     "returns": 2,
+     "returns_to_midfield": 0,
+     "returns_to_midfield_rate": 0.0,
+     "late_close_punts_faced": 5,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 2,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 4,
+     "late_close_returns_allowed": 4,
+     "late_close_return_avg_allowed": 11.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 18,
+     "returns_past_own_40": 4,
+     "returns_past_own_40_rate": 0.2222,
+     "late_close_kickoffs_faced": 2,
+     "late_close_returns": 2,
+     "late_close_return_avg": 32.5,
+     "late_close_explosive_returns": 1
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 2,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 1,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 3,
+     "stops": 2,
+     "stop_rate": 0.6667,
+     "late_close_tries_against": 1,
+     "late_close_stops": 1
+    },
+    "late_close": {
+     "kicks": 22,
+     "special_teams_epa": -1.753
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 27,
+     "inside_5": 1,
+     "inside_5_rate": 0.037,
+     "backed_up_punts": 0,
+     "backed_up_net_avg": null,
+     "backed_up_blocked": 0,
+     "late_close_punts": 3,
+     "late_close_net_avg": 29.3,
+     "late_close_inside_20": 1,
+     "late_close_inside_20_rate": 0.3333,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 19,
+     "returns": 2,
+     "returns_to_midfield": 0,
+     "returns_to_midfield_rate": 0.0,
+     "late_close_punts_faced": 5,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 2,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 4,
+     "late_close_returns_allowed": 4,
+     "late_close_return_avg_allowed": 11.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 17,
+     "returns_past_own_40": 4,
+     "returns_past_own_40_rate": 0.2353,
+     "late_close_kickoffs_faced": 2,
+     "late_close_returns": 2,
+     "late_close_return_avg": 32.5,
+     "late_close_explosive_returns": 1
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 2,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 1,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 3,
+     "stops": 2,
+     "stop_rate": 0.6667,
+     "late_close_tries_against": 1,
+     "late_close_stops": 1
+    },
+    "late_close": {
+     "kicks": 22,
+     "special_teams_epa": -1.753
+    }
+   }
+  },
+  {
+   "team_id": "meacnccu",
+   "conference": "meac",
+   "games": 7,
+   "all": {
+    "punting": {
+     "punts": 22,
+     "inside_5": 0,
+     "inside_5_rate": 0.0,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 47.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 4,
+     "late_close_net_avg": 46.5,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.5,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 35,
+     "returns": 10,
+     "returns_to_midfield": 4,
+     "returns_to_midfield_rate": 0.4,
+     "late_close_punts_faced": 1,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 1,
+     "late_close_returns_allowed": 1,
+     "late_close_return_avg_allowed": 20.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 22,
+     "returns_past_own_40": 5,
+     "returns_past_own_40_rate": 0.2273,
+     "late_close_kickoffs_faced": 5,
+     "late_close_returns": 3,
+     "late_close_return_avg": 30.3,
+     "late_close_explosive_returns": 2
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 1,
+     "rate": 0.5,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 0,
+     "stops": 0,
+     "stop_rate": null,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 18,
+     "special_teams_epa": -1.28
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 20,
+     "inside_5": 0,
+     "inside_5_rate": 0.0,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 47.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 4,
+     "late_close_net_avg": 46.5,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.5,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 32,
+     "returns": 10,
+     "returns_to_midfield": 4,
+     "returns_to_midfield_rate": 0.4,
+     "late_close_punts_faced": 1,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 1,
+     "late_close_returns_allowed": 1,
+     "late_close_return_avg_allowed": 20.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 22,
+     "returns_past_own_40": 5,
+     "returns_past_own_40_rate": 0.2273,
+     "late_close_kickoffs_faced": 5,
+     "late_close_returns": 3,
+     "late_close_return_avg": 30.3,
+     "late_close_explosive_returns": 2
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 1,
+     "rate": 0.5,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 0,
+     "stops": 0,
+     "stop_rate": null,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 18,
+     "special_teams_epa": -1.28
+    }
+   }
+  },
+  {
+   "team_id": "meacnsu",
+   "conference": "meac",
+   "games": 5,
+   "all": {
+    "punting": {
+     "punts": 22,
+     "inside_5": 1,
+     "inside_5_rate": 0.0455,
+     "backed_up_punts": 4,
+     "backed_up_net_avg": 40.5,
+     "backed_up_blocked": 0,
+     "late_close_punts": 1,
+     "late_close_net_avg": 47.0,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": 0.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 15,
+     "returns": 6,
+     "returns_to_midfield": 1,
+     "returns_to_midfield_rate": 0.1667,
+     "late_close_punts_faced": 1,
+     "late_close_returns": 1,
+     "late_close_return_avg": 0.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 3,
+     "late_close_returns_allowed": 1,
+     "late_close_return_avg_allowed": 10.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 27,
+     "returns_past_own_40": 7,
+     "returns_past_own_40_rate": 0.2593,
+     "late_close_kickoffs_faced": 2,
+     "late_close_returns": 2,
+     "late_close_return_avg": 3.0,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 1,
+     "rate": 0.5,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 2,
+     "stops": 0,
+     "stop_rate": 0.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 15,
+     "special_teams_epa": -1.776
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 20,
+     "inside_5": 1,
+     "inside_5_rate": 0.05,
+     "backed_up_punts": 4,
+     "backed_up_net_avg": 40.5,
+     "backed_up_blocked": 0,
+     "late_close_punts": 1,
+     "late_close_net_avg": 47.0,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": 0.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 14,
+     "returns": 5,
+     "returns_to_midfield": 1,
+     "returns_to_midfield_rate": 0.2,
+     "late_close_punts_faced": 1,
+     "late_close_returns": 1,
+     "late_close_return_avg": 0.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 3,
+     "late_close_returns_allowed": 1,
+     "late_close_return_avg_allowed": 10.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 25,
+     "returns_past_own_40": 7,
+     "returns_past_own_40_rate": 0.28,
+     "late_close_kickoffs_faced": 2,
+     "late_close_returns": 2,
+     "late_close_return_avg": 3.0,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 1,
+     "rate": 0.5,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 2,
+     "stops": 0,
+     "stop_rate": 0.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 15,
+     "special_teams_epa": -1.776
+    }
+   }
+  },
+  {
+   "team_id": "meacscsu",
+   "conference": "meac",
+   "games": 7,
+   "all": {
+    "punting": {
+     "punts": 29,
+     "inside_5": 5,
+     "inside_5_rate": 0.1724,
+     "backed_up_punts": 0,
+     "backed_up_net_avg": null,
+     "backed_up_blocked": 0,
+     "late_close_punts": 1,
+     "late_close_net_avg": 51.0,
+     "late_close_inside_20": 1,
+     "late_close_inside_20_rate": 1.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 34,
+     "returns": 11,
+     "returns_to_midfield": 3,
+     "returns_to_midfield_rate": 0.2727,
+     "late_close_punts_faced": 4,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 4,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 24.0,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 21,
+     "returns_past_own_40": 6,
+     "returns_past_own_40_rate": 0.2857,
+     "late_close_kickoffs_faced": 2,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 1,
+     "tie_or_lead_against": 2,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 1,
+     "rate": 0.5,
+     "late_close_attempts": 2,
+     "late_close_made": 1,
+     "mandatory_attempts": 2,
+     "mandatory_made": 1,
+     "tries_against": 3,
+     "stops": 3,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 2,
+     "late_close_stops": 2
+    },
+    "late_close": {
+     "kicks": 22,
+     "special_teams_epa": 7.562
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 27,
+     "inside_5": 5,
+     "inside_5_rate": 0.1852,
+     "backed_up_punts": 0,
+     "backed_up_net_avg": null,
+     "backed_up_blocked": 0,
+     "late_close_punts": 1,
+     "late_close_net_avg": 51.0,
+     "late_close_inside_20": 1,
+     "late_close_inside_20_rate": 1.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 29,
+     "returns": 9,
+     "returns_to_midfield": 2,
+     "returns_to_midfield_rate": 0.2222,
+     "late_close_punts_faced": 4,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 4,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 24.0,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 20,
+     "returns_past_own_40": 6,
+     "returns_past_own_40_rate": 0.3,
+     "late_close_kickoffs_faced": 2,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 1,
+     "tie_or_lead_against": 2,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 1,
+     "rate": 0.5,
+     "late_close_attempts": 2,
+     "late_close_made": 1,
+     "mandatory_attempts": 2,
+     "mandatory_made": 1,
+     "tries_against": 3,
+     "stops": 3,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 2,
+     "late_close_stops": 2
+    },
+    "late_close": {
+     "kicks": 22,
+     "special_teams_epa": 7.562
+    }
+   }
+  },
+  {
+   "team_id": "swacaamu",
+   "conference": "swac",
+   "games": 9,
+   "all": {
+    "punting": {
+     "punts": 54,
+     "inside_5": 3,
+     "inside_5_rate": 0.0556,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 37.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 7,
+     "late_close_net_avg": 25.6,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.2857,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "punt_return": {
+     "punts_faced": 35,
+     "returns": 10,
+     "returns_to_midfield": 1,
+     "returns_to_midfield_rate": 0.1,
+     "late_close_punts_faced": 3,
+     "late_close_returns": 1,
+     "late_close_return_avg": 3.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 2,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 22.0,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 36,
+     "returns_past_own_40": 3,
+     "returns_past_own_40_rate": 0.0833,
+     "late_close_kickoffs_faced": 4,
+     "late_close_returns": 1,
+     "late_close_return_avg": 16.0,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 1,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 3,
+     "stops": 3,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 23,
+     "special_teams_epa": -5.458
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 44,
+     "inside_5": 3,
+     "inside_5_rate": 0.0682,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 37.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 7,
+     "late_close_net_avg": 25.6,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.2857,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "punt_return": {
+     "punts_faced": 30,
+     "returns": 10,
+     "returns_to_midfield": 1,
+     "returns_to_midfield_rate": 0.1,
+     "late_close_punts_faced": 3,
+     "late_close_returns": 1,
+     "late_close_return_avg": 3.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 2,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 22.0,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 33,
+     "returns_past_own_40": 3,
+     "returns_past_own_40_rate": 0.0909,
+     "late_close_kickoffs_faced": 4,
+     "late_close_returns": 1,
+     "late_close_return_avg": 16.0,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 1,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 3,
+     "stops": 3,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 23,
+     "special_teams_epa": -5.458
+    }
+   }
+  },
+  {
+   "team_id": "swacalc",
+   "conference": "swac",
+   "games": 9,
+   "all": {
+    "punting": {
+     "punts": 43,
+     "inside_5": 2,
+     "inside_5_rate": 0.0465,
+     "backed_up_punts": 2,
+     "backed_up_net_avg": 40.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 5,
+     "late_close_net_avg": 40.0,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.4,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 45,
+     "returns": 17,
+     "returns_to_midfield": 6,
+     "returns_to_midfield_rate": 0.3529,
+     "late_close_punts_faced": 4,
+     "late_close_returns": 2,
+     "late_close_return_avg": 12.5,
+     "late_close_explosive_returns": 1
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 5,
+     "late_close_returns_allowed": 3,
+     "late_close_return_avg_allowed": 26.7,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 28,
+     "returns_past_own_40": 6,
+     "returns_past_own_40_rate": 0.2143,
+     "late_close_kickoffs_faced": 4,
+     "late_close_returns": 2,
+     "late_close_return_avg": 15.5,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 2,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 3,
+     "stops": 2,
+     "stop_rate": 0.6667,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 28,
+     "special_teams_epa": -5.089
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 42,
+     "inside_5": 2,
+     "inside_5_rate": 0.0476,
+     "backed_up_punts": 2,
+     "backed_up_net_avg": 40.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 5,
+     "late_close_net_avg": 40.0,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.4,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 44,
+     "returns": 17,
+     "returns_to_midfield": 6,
+     "returns_to_midfield_rate": 0.3529,
+     "late_close_punts_faced": 4,
+     "late_close_returns": 2,
+     "late_close_return_avg": 12.5,
+     "late_close_explosive_returns": 1
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 5,
+     "late_close_returns_allowed": 3,
+     "late_close_return_avg_allowed": 26.7,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 27,
+     "returns_past_own_40": 6,
+     "returns_past_own_40_rate": 0.2222,
+     "late_close_kickoffs_faced": 4,
+     "late_close_returns": 2,
+     "late_close_return_avg": 15.5,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 2,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 3,
+     "stops": 2,
+     "stop_rate": 0.6667,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 28,
+     "special_teams_epa": -5.089
+    }
+   }
+  },
+  {
+   "team_id": "swacasu",
+   "conference": "swac",
+   "games": 9,
+   "all": {
+    "punting": {
+     "punts": 24,
+     "inside_5": 1,
+     "inside_5_rate": 0.0417,
+     "backed_up_punts": 0,
+     "backed_up_net_avg": null,
+     "backed_up_blocked": 0,
+     "late_close_punts": 1,
+     "late_close_net_avg": 42.0,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": 0.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 31,
+     "returns": 15,
+     "returns_to_midfield": 3,
+     "returns_to_midfield_rate": 0.2,
+     "late_close_punts_faced": 0,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 2,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 24.0,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 24,
+     "returns_past_own_40": 7,
+     "returns_past_own_40_rate": 0.2917,
+     "late_close_kickoffs_faced": 2,
+     "late_close_returns": 2,
+     "late_close_return_avg": 23.5,
+     "late_close_explosive_returns": 1
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 1,
+     "stops": 0,
+     "stop_rate": 0.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 10,
+     "special_teams_epa": 1.409
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 17,
+     "inside_5": 0,
+     "inside_5_rate": 0.0,
+     "backed_up_punts": 0,
+     "backed_up_net_avg": null,
+     "backed_up_blocked": 0,
+     "late_close_punts": 1,
+     "late_close_net_avg": 42.0,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": 0.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 23,
+     "returns": 11,
+     "returns_to_midfield": 3,
+     "returns_to_midfield_rate": 0.2727,
+     "late_close_punts_faced": 0,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 2,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 24.0,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 21,
+     "returns_past_own_40": 7,
+     "returns_past_own_40_rate": 0.3333,
+     "late_close_kickoffs_faced": 2,
+     "late_close_returns": 2,
+     "late_close_return_avg": 23.5,
+     "late_close_explosive_returns": 1
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 0,
+     "stops": 0,
+     "stop_rate": null,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 10,
+     "special_teams_epa": 1.409
+    }
+   }
+  },
+  {
+   "team_id": "swacbcu",
+   "conference": "swac",
+   "games": 9,
+   "all": {
+    "punting": {
+     "punts": 32,
+     "inside_5": 1,
+     "inside_5_rate": 0.0312,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 32.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 9,
+     "late_close_net_avg": 41.3,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.2222,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 36,
+     "returns": 11,
+     "returns_to_midfield": 6,
+     "returns_to_midfield_rate": 0.5455,
+     "late_close_punts_faced": 5,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 4,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 8.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 44,
+     "returns_past_own_40": 8,
+     "returns_past_own_40_rate": 0.1818,
+     "late_close_kickoffs_faced": 6,
+     "late_close_returns": 5,
+     "late_close_return_avg": 24.2,
+     "late_close_explosive_returns": 2
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 0,
+     "made": 0,
+     "rate": null,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 1,
+     "stops": 0,
+     "stop_rate": 0.0,
+     "late_close_tries_against": 1,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 30,
+     "special_teams_epa": -5.135
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 32,
+     "inside_5": 1,
+     "inside_5_rate": 0.0312,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 32.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 9,
+     "late_close_net_avg": 41.3,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.2222,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 35,
+     "returns": 11,
+     "returns_to_midfield": 6,
+     "returns_to_midfield_rate": 0.5455,
+     "late_close_punts_faced": 5,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 4,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 8.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 41,
+     "returns_past_own_40": 8,
+     "returns_past_own_40_rate": 0.1951,
+     "late_close_kickoffs_faced": 6,
+     "late_close_returns": 5,
+     "late_close_return_avg": 24.2,
+     "late_close_explosive_returns": 2
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 0,
+     "made": 0,
+     "rate": null,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 1,
+     "stops": 0,
+     "stop_rate": 0.0,
+     "late_close_tries_against": 1,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 30,
+     "special_teams_epa": -5.135
+    }
+   }
+  },
+  {
+   "team_id": "swacfamu",
+   "conference": "swac",
+   "games": 10,
+   "all": {
+    "punting": {
+     "punts": 41,
+     "inside_5": 2,
+     "inside_5_rate": 0.0488,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 28.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 1,
+     "late_close_net_avg": 31.0,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": 0.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 40,
+     "returns": 13,
+     "returns_to_midfield": 2,
+     "returns_to_midfield_rate": 0.1538,
+     "late_close_punts_faced": 8,
+     "late_close_returns": 1,
+     "late_close_return_avg": 0.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 10,
+     "late_close_returns_allowed": 4,
+     "late_close_return_avg_allowed": 22.0,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 29,
+     "returns_past_own_40": 8,
+     "returns_past_own_40_rate": 0.2759,
+     "late_close_kickoffs_faced": 11,
+     "late_close_returns": 6,
+     "late_close_return_avg": 23.3,
+     "late_close_explosive_returns": 2
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 1,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 7,
+     "made": 3,
+     "rate": 0.4286,
+     "late_close_attempts": 1,
+     "late_close_made": 1,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 0,
+     "stops": 0,
+     "stop_rate": null,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 53,
+     "special_teams_epa": 11.394
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 37,
+     "inside_5": 2,
+     "inside_5_rate": 0.0541,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 28.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 1,
+     "late_close_net_avg": 31.0,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": 0.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 38,
+     "returns": 13,
+     "returns_to_midfield": 2,
+     "returns_to_midfield_rate": 0.1538,
+     "late_close_punts_faced": 8,
+     "late_close_returns": 1,
+     "late_close_return_avg": 0.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 10,
+     "late_close_returns_allowed": 4,
+     "late_close_return_avg_allowed": 22.0,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 27,
+     "returns_past_own_40": 7,
+     "returns_past_own_40_rate": 0.2593,
+     "late_close_kickoffs_faced": 11,
+     "late_close_returns": 6,
+     "late_close_return_avg": 23.3,
+     "late_close_explosive_returns": 2
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 1,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 5,
+     "made": 2,
+     "rate": 0.4,
+     "late_close_attempts": 1,
+     "late_close_made": 1,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 0,
+     "stops": 0,
+     "stop_rate": null,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 53,
+     "special_teams_epa": 11.394
+    }
+   }
+  },
+  {
+   "team_id": "swacgsu",
+   "conference": "swac",
+   "games": 8,
+   "all": {
+    "punting": {
+     "punts": 43,
+     "inside_5": 3,
+     "inside_5_rate": 0.0698,
+     "backed_up_punts": 4,
+     "backed_up_net_avg": 45.5,
+     "backed_up_blocked": 0,
+     "late_close_punts": 3,
+     "late_close_net_avg": 35.3,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.6667,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 45,
+     "returns": 9,
+     "returns_to_midfield": 3,
+     "returns_to_midfield_rate": 0.3333,
+     "late_close_punts_faced": 10,
+     "late_close_returns": 4,
+     "late_close_return_avg": 17.0,
+     "late_close_explosive_returns": 1
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 6,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 15.5,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 26,
+     "returns_past_own_40": 8,
+     "returns_past_own_40_rate": 0.3077,
+     "late_close_kickoffs_faced": 9,
+     "late_close_returns": 5,
+     "late_close_return_avg": 9.6,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 3,
+     "tie_or_lead_made": 2,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 1,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 0,
+     "stops": 0,
+     "stop_rate": null,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 41,
+     "special_teams_epa": 14.471
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 43,
+     "inside_5": 3,
+     "inside_5_rate": 0.0698,
+     "backed_up_punts": 4,
+     "backed_up_net_avg": 45.5,
+     "backed_up_blocked": 0,
+     "late_close_punts": 3,
+     "late_close_net_avg": 35.3,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.6667,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 45,
+     "returns": 9,
+     "returns_to_midfield": 3,
+     "returns_to_midfield_rate": 0.3333,
+     "late_close_punts_faced": 10,
+     "late_close_returns": 4,
+     "late_close_return_avg": 17.0,
+     "late_close_explosive_returns": 1
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 6,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 15.5,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 26,
+     "returns_past_own_40": 8,
+     "returns_past_own_40_rate": 0.3077,
+     "late_close_kickoffs_faced": 9,
+     "late_close_returns": 5,
+     "late_close_return_avg": 9.6,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 3,
+     "tie_or_lead_made": 2,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 1,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 0,
+     "stops": 0,
+     "stop_rate": null,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 41,
+     "special_teams_epa": 14.471
+    }
+   }
+  },
+  {
+   "team_id": "swacjsu",
+   "conference": "swac",
+   "games": 9,
+   "all": {
+    "punting": {
+     "punts": 27,
+     "inside_5": 1,
+     "inside_5_rate": 0.037,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 51.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 4,
+     "late_close_net_avg": 43.2,
+     "late_close_inside_20": 3,
+     "late_close_inside_20_rate": 0.75,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 45,
+     "returns": 12,
+     "returns_to_midfield": 2,
+     "returns_to_midfield_rate": 0.1667,
+     "late_close_punts_faced": 3,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 3,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 23.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 35,
+     "returns_past_own_40": 5,
+     "returns_past_own_40_rate": 0.1429,
+     "late_close_kickoffs_faced": 4,
+     "late_close_returns": 4,
+     "late_close_return_avg": 25.0,
+     "late_close_explosive_returns": 2
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 0,
+     "made": 0,
+     "rate": null,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 1,
+     "stops": 1,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 21,
+     "special_teams_epa": 2.487
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 25,
+     "inside_5": 1,
+     "inside_5_rate": 0.04,
+     "backed_up_punts": 1,
+     "backed_up_net_avg": 51.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 4,
+     "late_close_net_avg": 43.2,
+     "late_close_inside_20": 3,
+     "late_close_inside_20_rate": 0.75,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 40,
+     "returns": 12,
+     "returns_to_midfield": 2,
+     "returns_to_midfield_rate": 0.1667,
+     "late_close_punts_faced": 3,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 3,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 23.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 35,
+     "returns_past_own_40": 5,
+     "returns_past_own_40_rate": 0.1429,
+     "late_close_kickoffs_faced": 4,
+     "late_close_returns": 4,
+     "late_close_return_avg": 25.0,
+     "late_close_explosive_returns": 2
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 0,
+     "made": 0,
+     "rate": null,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 0,
+     "stops": 0,
+     "stop_rate": null,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 21,
+     "special_teams_epa": 2.487
+    }
+   }
+  },
+  {
+   "team_id": "swacmvsu",
+   "conference": "swac",
+   "games": 9,
+   "all": {
+    "punting": {
+     "punts": 51,
+     "inside_5": 1,
+     "inside_5_rate": 0.0196,
+     "backed_up_punts": 3,
+     "backed_up_net_avg": 37.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 5,
+     "late_close_net_avg": 38.0,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.4,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 36,
+     "returns": 7,
+     "returns_to_midfield": 1,
+     "returns_to_midfield_rate": 0.1429,
+     "late_close_punts_faced": 5,
+     "late_close_returns": 2,
+     "late_close_return_avg": 2.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 2,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 5,
+     "late_close_returns_allowed": 4,
+     "late_close_return_avg_allowed": 34.5,
+     "late_close_explosive_returns_allowed": 2
+    },
+    "kick_return": {
+     "returns": 32,
+     "returns_past_own_40": 1,
+     "returns_past_own_40_rate": 0.0312,
+     "late_close_kickoffs_faced": 3,
+     "late_close_returns": 3,
+     "late_close_return_avg": 15.7,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 3,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 2,
+     "stops": 2,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 25,
+     "special_teams_epa": -14.787
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 42,
+     "inside_5": 1,
+     "inside_5_rate": 0.0238,
+     "backed_up_punts": 2,
+     "backed_up_net_avg": 38.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 5,
+     "late_close_net_avg": 38.0,
+     "late_close_inside_20": 2,
+     "late_close_inside_20_rate": 0.4,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 31,
+     "returns": 6,
+     "returns_to_midfield": 1,
+     "returns_to_midfield_rate": 0.1667,
+     "late_close_punts_faced": 5,
+     "late_close_returns": 2,
+     "late_close_return_avg": 2.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 2,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 5,
+     "late_close_returns_allowed": 4,
+     "late_close_return_avg_allowed": 34.5,
+     "late_close_explosive_returns_allowed": 2
+    },
+    "kick_return": {
+     "returns": 28,
+     "returns_past_own_40": 1,
+     "returns_past_own_40_rate": 0.0357,
+     "late_close_kickoffs_faced": 3,
+     "late_close_returns": 3,
+     "late_close_return_avg": 15.7,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 3,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 2,
+     "stops": 2,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 25,
+     "special_teams_epa": -14.787
+    }
+   }
+  },
+  {
+   "team_id": "swacpvamu",
+   "conference": "swac",
+   "games": 10,
+   "all": {
+    "punting": {
+     "punts": 37,
+     "inside_5": 3,
+     "inside_5_rate": 0.0811,
+     "backed_up_punts": 2,
+     "backed_up_net_avg": 48.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 7,
+     "late_close_net_avg": 37.0,
+     "late_close_inside_20": 3,
+     "late_close_inside_20_rate": 0.4286,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "punt_return": {
+     "punts_faced": 66,
+     "returns": 19,
+     "returns_to_midfield": 2,
+     "returns_to_midfield_rate": 0.1053,
+     "late_close_punts_faced": 6,
+     "late_close_returns": 1,
+     "late_close_return_avg": 4.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 3,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 22.5,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 21,
+     "returns_past_own_40": 6,
+     "returns_past_own_40_rate": 0.2857,
+     "late_close_kickoffs_faced": 5,
+     "late_close_returns": 3,
+     "late_close_return_avg": 22.0,
+     "late_close_explosive_returns": 2
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 4,
+     "tie_or_lead_made": 2,
+     "tie_or_lead_against": 2,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 2,
+     "late_close_made": 0,
+     "mandatory_attempts": 2,
+     "mandatory_made": 0,
+     "tries_against": 3,
+     "stops": 2,
+     "stop_rate": 0.6667,
+     "late_close_tries_against": 2,
+     "late_close_stops": 1
+    },
+    "late_close": {
+     "kicks": 32,
+     "special_teams_epa": 0.542
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 35,
+     "inside_5": 3,
+     "inside_5_rate": 0.0857,
+     "backed_up_punts": 2,
+     "backed_up_net_avg": 48.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 7,
+     "late_close_net_avg": 37.0,
+     "late_close_inside_20": 3,
+     "late_close_inside_20_rate": 0.4286,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "punt_return": {
+     "punts_faced": 55,
+     "returns": 15,
+     "returns_to_midfield": 1,
+     "returns_to_midfield_rate": 0.0667,
+     "late_close_punts_faced": 6,
+     "late_close_returns": 1,
+     "late_close_return_avg": 4.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 3,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 22.5,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 19,
+     "returns_past_own_40": 6,
+     "returns_past_own_40_rate": 0.3158,
+     "late_close_kickoffs_faced": 5,
+     "late_close_returns": 3,
+     "late_close_return_avg": 22.0,
+     "late_close_explosive_returns": 2
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 4,
+     "tie_or_lead_made": 2,
+     "tie_or_lead_against": 2,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 2,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 2,
+     "late_close_made": 0,
+     "mandatory_attempts": 2,
+     "mandatory_made": 0,
+     "tries_against": 3,
+     "stops": 2,
+     "stop_rate": 0.6667,
+     "late_close_tries_against": 2,
+     "late_close_stops": 1
+    },
+    "late_close": {
+     "kicks": 32,
+     "special_teams_epa": 0.542
+    }
+   }
+  },
+  {
+   "team_id": "swacsu",
+   "conference": "swac",
+   "games": 11,
+   "all": {
+    "punting": {
+     "punts": 54,
+     "inside_5": 2,
+     "inside_5_rate": 0.037,
+     "backed_up_punts": 2,
+     "backed_up_net_avg": 23.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 3,
+     "late_close_net_avg": 32.7,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": 0.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 38,
+     "returns": 12,
+     "returns_to_midfield": 3,
+     "returns_to_midfield_rate": 0.25,
+     "late_close_punts_faced": 2,
+     "late_close_returns": 1,
+     "late_close_return_avg": -5.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 6,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 18.5,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 40,
+     "returns_past_own_40": 5,
+     "returns_past_own_40_rate": 0.125,
+     "late_close_kickoffs_faced": 5,
+     "late_close_returns": 1,
+     "late_close_return_avg": 14.0,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 1,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 2,
+     "stops": 2,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 27,
+     "special_teams_epa": 0.084
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 53,
+     "inside_5": 2,
+     "inside_5_rate": 0.0377,
+     "backed_up_punts": 2,
+     "backed_up_net_avg": 23.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 3,
+     "late_close_net_avg": 32.7,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": 0.0,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 38,
+     "returns": 12,
+     "returns_to_midfield": 3,
+     "returns_to_midfield_rate": 0.25,
+     "late_close_punts_faced": 2,
+     "late_close_returns": 1,
+     "late_close_return_avg": -5.0,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 6,
+     "late_close_returns_allowed": 2,
+     "late_close_return_avg_allowed": 18.5,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "kick_return": {
+     "returns": 37,
+     "returns_past_own_40": 5,
+     "returns_past_own_40_rate": 0.1351,
+     "late_close_kickoffs_faced": 5,
+     "late_close_returns": 1,
+     "late_close_return_avg": 14.0,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 1,
+     "tie_or_lead_stopped": 1
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 1,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 2,
+     "stops": 2,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 0,
+     "late_close_stops": 0
+    },
+    "late_close": {
+     "kicks": 27,
+     "special_teams_epa": 0.084
+    }
+   }
+  },
+  {
+   "team_id": "swactsu",
+   "conference": "swac",
+   "games": 8,
+   "all": {
+    "punting": {
+     "punts": 33,
+     "inside_5": 3,
+     "inside_5_rate": 0.0909,
+     "backed_up_punts": 0,
+     "backed_up_net_avg": null,
+     "backed_up_blocked": 0,
+     "late_close_punts": 5,
+     "late_close_net_avg": 35.8,
+     "late_close_inside_20": 4,
+     "late_close_inside_20_rate": 0.8,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 30,
+     "returns": 7,
+     "returns_to_midfield": 2,
+     "returns_to_midfield_rate": 0.2857,
+     "late_close_punts_faced": 3,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 5,
+     "late_close_returns_allowed": 4,
+     "late_close_return_avg_allowed": 19.5,
+     "late_close_explosive_returns_allowed": 2
+    },
+    "kick_return": {
+     "returns": 32,
+     "returns_past_own_40": 11,
+     "returns_past_own_40_rate": 0.3438,
+     "late_close_kickoffs_faced": 2,
+     "late_close_returns": 1,
+     "late_close_return_avg": 52.0,
+     "late_close_explosive_returns": 1
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 0,
+     "made": 0,
+     "rate": null,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 2,
+     "stops": 2,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 1,
+     "late_close_stops": 1
+    },
+    "late_close": {
+     "kicks": 18,
+     "special_teams_epa": 5.551
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 31,
+     "inside_5": 3,
+     "inside_5_rate": 0.0968,
+     "backed_up_punts": 0,
+     "backed_up_net_avg": null,
+     "backed_up_blocked": 0,
+     "late_close_punts": 5,
+     "late_close_net_avg": 35.8,
+     "late_close_inside_20": 4,
+     "late_close_inside_20_rate": 0.8,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 27,
+     "returns": 7,
+     "returns_to_midfield": 2,
+     "returns_to_midfield_rate": 0.2857,
+     "late_close_punts_faced": 3,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 0,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 5,
+     "late_close_returns_allowed": 4,
+     "late_close_return_avg_allowed": 19.5,
+     "late_close_explosive_returns_allowed": 2
+    },
+    "kick_return": {
+     "returns": 30,
+     "returns_past_own_40": 10,
+     "returns_past_own_40_rate": 0.3333,
+     "late_close_kickoffs_faced": 2,
+     "late_close_returns": 1,
+     "late_close_return_avg": 52.0,
+     "late_close_explosive_returns": 1
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 0,
+     "tie_or_lead_made": 0,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 0,
+     "made": 0,
+     "rate": null,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 2,
+     "stops": 2,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 1,
+     "late_close_stops": 1
+    },
+    "late_close": {
+     "kicks": 18,
+     "special_teams_epa": 5.551
+    }
+   }
+  },
+  {
+   "team_id": "swacuapb",
+   "conference": "swac",
+   "games": 8,
+   "all": {
+    "punting": {
+     "punts": 38,
+     "inside_5": 3,
+     "inside_5_rate": 0.0789,
+     "backed_up_punts": 3,
+     "backed_up_net_avg": 50.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 0,
+     "late_close_net_avg": null,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": null,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 28,
+     "returns": 3,
+     "returns_to_midfield": 1,
+     "returns_to_midfield_rate": 0.3333,
+     "late_close_punts_faced": 1,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 6,
+     "late_close_returns_allowed": 5,
+     "late_close_return_avg_allowed": 10.8,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 15,
+     "returns_past_own_40": 2,
+     "returns_past_own_40_rate": 0.1333,
+     "late_close_kickoffs_faced": 1,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 1,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 2,
+     "stops": 2,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 1,
+     "late_close_stops": 1
+    },
+    "late_close": {
+     "kicks": 16,
+     "special_teams_epa": -3.994
+    }
+   },
+   "competitive": {
+    "punting": {
+     "punts": 31,
+     "inside_5": 3,
+     "inside_5_rate": 0.0968,
+     "backed_up_punts": 3,
+     "backed_up_net_avg": 50.0,
+     "backed_up_blocked": 0,
+     "late_close_punts": 0,
+     "late_close_net_avg": null,
+     "late_close_inside_20": 0,
+     "late_close_inside_20_rate": null,
+     "late_close_explosive_returns_allowed": 0
+    },
+    "punt_return": {
+     "punts_faced": 25,
+     "returns": 3,
+     "returns_to_midfield": 1,
+     "returns_to_midfield_rate": 0.3333,
+     "late_close_punts_faced": 1,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "kickoff": {
+     "onside_kicks": 1,
+     "onside_recovered": 0,
+     "late_close_kickoffs": 6,
+     "late_close_returns_allowed": 5,
+     "late_close_return_avg_allowed": 10.8,
+     "late_close_explosive_returns_allowed": 1
+    },
+    "kick_return": {
+     "returns": 13,
+     "returns_past_own_40": 1,
+     "returns_past_own_40_rate": 0.0769,
+     "late_close_kickoffs_faced": 1,
+     "late_close_returns": 0,
+     "late_close_return_avg": null,
+     "late_close_explosive_returns": 0
+    },
+    "field_goal": {
+     "tie_or_lead_attempts": 1,
+     "tie_or_lead_made": 1,
+     "tie_or_lead_against": 0,
+     "tie_or_lead_stopped": 0
+    },
+    "two_point": {
+     "attempts": 1,
+     "made": 0,
+     "rate": 0.0,
+     "late_close_attempts": 0,
+     "late_close_made": 0,
+     "mandatory_attempts": 0,
+     "mandatory_made": 0,
+     "tries_against": 2,
+     "stops": 2,
+     "stop_rate": 1.0,
+     "late_close_tries_against": 1,
+     "late_close_stops": 1
+    },
+    "late_close": {
+     "kicks": 16,
+     "special_teams_epa": -3.994
+    }
+   }
+  }
+ ]
+}

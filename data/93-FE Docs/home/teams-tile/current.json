@@ -1,0 +1,154 @@
+{
+  "season": 2026,
+  "week": 13,
+  "week_label": "Week 13",
+  "generated_at": "2026-11-29T05:19:13-06:00",
+  "source": "current_season",
+  "rotation": [
+    "division_race",
+    "hot_streak",
+    "rivalry",
+    "home_field",
+    "band"
+  ],
+  "items": [
+    {
+      "key": "division_race",
+      "title": "Division Race",
+      "headline": "AAMU lead SWAC East at 6-2.",
+      "teams": [
+        "swacaamu",
+        "swacjsu"
+      ],
+      "why": "The tightest race at the top of the three groups (1 games between first and second).",
+      "data": {
+        "group_label": "SWAC East",
+        "games_total": 8,
+        "rows": [
+          {
+            "team_id": "swacaamu",
+            "conf_wins": 6,
+            "conf_losses": 2,
+            "record": "9-3"
+          },
+          {
+            "team_id": "swacjsu",
+            "conf_wins": 5,
+            "conf_losses": 3,
+            "record": "8-3"
+          },
+          {
+            "team_id": "swacasu",
+            "conf_wins": 4,
+            "conf_losses": 4,
+            "record": "7-5"
+          },
+          {
+            "team_id": "swacfamu",
+            "conf_wins": 3,
+            "conf_losses": 5,
+            "record": "4-8"
+          },
+          {
+            "team_id": "swacbcu",
+            "conf_wins": 3,
+            "conf_losses": 5,
+            "record": "5-7"
+          },
+          {
+            "team_id": "swacmvsu",
+            "conf_wins": 2,
+            "conf_losses": 6,
+            "record": "3-9"
+          }
+        ]
+      }
+    },
+    {
+      "key": "hot_streak",
+      "title": "Hot Streak",
+      "headline": "SC State have won 5 straight and sit at 10-2.",
+      "teams": [
+        "meacscsu"
+      ],
+      "why": "Longest active winning streak among the 18.",
+      "data": {
+        "team_id": "meacscsu",
+        "streak": 5,
+        "record": "10-2",
+        "results": [
+          {
+            "result": "W"
+          },
+          {
+            "result": "W"
+          },
+          {
+            "result": "W"
+          },
+          {
+            "result": "W"
+          },
+          {
+            "result": "W"
+          }
+        ]
+      }
+    },
+    {
+      "key": "rivalry",
+      "title": "Rivalry",
+      "headline": "SWAC Football Championship: AAMU vs PVAMU, Dec 5.",
+      "teams": [
+        "swacaamu",
+        "swacpvamu"
+      ],
+      "why": "The next named series game between two of the 18 (SWAC Football Championship).",
+      "data": {
+        "event_name": "SWAC Football Championship",
+        "team_a": "swacaamu",
+        "team_b": "swacpvamu",
+        "wins_a": 0,
+        "wins_b": 2,
+        "ties": 0,
+        "series_from": 2025,
+        "last_meeting": {
+          "date": "2026-11-07",
+          "a_score": 10,
+          "b_score": 31
+        },
+        "next_meeting": {
+          "date": "2026-12-05",
+          "venue": "Panther Stadium at Blackshear Field"
+        }
+      }
+    },
+    {
+      "key": "home_field",
+      "title": "Home Field",
+      "headline": "J-State are 6-0 at home this season.",
+      "teams": [
+        "swacjsu"
+      ],
+      "why": "Best home record among the 18 (two or more home games).",
+      "data": {
+        "team_id": "swacjsu",
+        "home_wins": 6,
+        "home_losses": 0,
+        "image_url": null
+      }
+    },
+    {
+      "key": "band",
+      "title": "The Band",
+      "headline": "",
+      "teams": [
+        "swacpvamu"
+      ],
+      "why": "PVAMU host SWAC Football Championship on Dec 5.",
+      "data": {
+        "team_id": "swacpvamu"
+      }
+    }
+  ]
+}

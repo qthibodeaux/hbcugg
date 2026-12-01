@@ -1,0 +1,5361 @@
+{
+ "season": 2026,
+ "generated_at": "2026-11-29T05:20:42-06:00",
+ "games_through": {
+  "week": 13,
+  "label": "Week 13"
+ },
+ "tier": "league",
+ "tier_note": "Totals over games between two of the 18 (the games with play-by-play). Games against outside opponents are not included: no box score is sourced for them.",
+ "league": {
+  "all": {
+   "teams": 18,
+   "games": 136,
+   "offense": {
+    "scoring": {
+     "td": 491,
+     "fg": 134,
+     "xpt": 440,
+     "two_pt": 10,
+     "def_xp": 4,
+     "saf": 4,
+     "pts": 3824,
+     "avg_g": 28.1
+    },
+    "totals": {
+     "rush": 25075,
+     "pass": 25972,
+     "plays": 8337,
+     "yds": 51047,
+     "avg_p": 6.1,
+     "td": 457,
+     "avg_g": 375.3
+    },
+    "rushing": {
+     "att": 4638,
+     "yds": 25075,
+     "avg": 5.4,
+     "td": 238,
+     "long": 87,
+     "avg_g": 184.4
+    },
+    "passing": {
+     "att": 3699,
+     "cmp": 2130,
+     "int": 110,
+     "pct": 0.576,
+     "yds": 25972,
+     "avg_a": 7.0,
+     "td": 219,
+     "long": 92,
+     "avg_g": 191.0
+    },
+    "returns": {
+     "pr": {
+      "no": 145,
+      "yds": 1503,
+      "avg": 10.4,
+      "td": 3,
+      "long": 82
+     },
+     "kr": {
+      "no": 471,
+      "yds": 10199,
+      "avg": 21.7,
+      "td": 7,
+      "long": 100
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 653,
+      "yds": 24991,
+      "avg": 38.3,
+      "long": 68,
+      "tb": 35,
+      "fc": 182,
+      "i20": 197,
+      "blk": 8
+     },
+     "fg": {
+      "fgm": 134,
+      "fga": 190,
+      "pct": 0.705,
+      "long": 56,
+      "blk": 9,
+      "pat_made": 440,
+      "pat_att": 466
+     }
+    },
+    "defense": {
+     "ua": 4634,
+     "a": 3958,
+     "tot": 8592,
+     "tfl": 742,
+     "sacks": 281,
+     "int": 110,
+     "brup": 414,
+     "qbh": 322,
+     "fr": 84,
+     "ff": 66,
+     "blk": 17,
+     "saf": 4
+    },
+    "conversions": {
+     "third": {
+      "att": 1817,
+      "conv": 710,
+      "pct": 0.391
+     },
+     "fourth": {
+      "att": 194,
+      "conv": 98,
+      "pct": 0.505
+     },
+     "red_zone": {
+      "att": 657,
+      "scores": 560,
+      "td": 458,
+      "fg": 102,
+      "pct": 0.852
+     }
+    },
+    "misc": {
+     "first_downs": 2307,
+     "fd_rush": 1110,
+     "fd_pass": 925,
+     "fd_pen": 272,
+     "fum": 113,
+     "fum_lost": 86,
+     "pen": 1113,
+     "pen_yds": 9588,
+     "top_avg": 1773
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 491,
+     "fg": 134,
+     "xpt": 440,
+     "two_pt": 10,
+     "def_xp": 4,
+     "saf": 4,
+     "pts": 3824,
+     "avg_g": 28.1
+    },
+    "totals": {
+     "rush": 25075,
+     "pass": 25972,
+     "plays": 8337,
+     "yds": 51047,
+     "avg_p": 6.1,
+     "td": 457,
+     "avg_g": 375.3
+    },
+    "rushing": {
+     "att": 4638,
+     "yds": 25075,
+     "avg": 5.4,
+     "td": 238,
+     "long": 87,
+     "avg_g": 184.4
+    },
+    "passing": {
+     "att": 3699,
+     "cmp": 2130,
+     "int": 110,
+     "pct": 0.576,
+     "yds": 25972,
+     "avg_a": 7.0,
+     "td": 219,
+     "long": 92,
+     "avg_g": 191.0
+    },
+    "returns": {
+     "pr": {
+      "no": 145,
+      "yds": 1503,
+      "avg": 10.4,
+      "td": 3,
+      "long": 82
+     },
+     "kr": {
+      "no": 471,
+      "yds": 10199,
+      "avg": 21.7,
+      "td": 7,
+      "long": 100
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 653,
+      "yds": 24991,
+      "avg": 38.3,
+      "long": 68,
+      "tb": 35,
+      "fc": 182,
+      "i20": 197,
+      "blk": 8
+     },
+     "fg": {
+      "fgm": 134,
+      "fga": 190,
+      "pct": 0.705,
+      "long": 56,
+      "blk": 9,
+      "pat_made": 440,
+      "pat_att": 466
+     }
+    },
+    "defense": {
+     "ua": 4634,
+     "a": 3958,
+     "tot": 8592,
+     "tfl": 742,
+     "sacks": 281,
+     "int": 110,
+     "brup": 414,
+     "qbh": 322,
+     "fr": 84,
+     "ff": 66,
+     "blk": 17,
+     "saf": 4
+    },
+    "conversions": {
+     "third": {
+      "att": 1817,
+      "conv": 710,
+      "pct": 0.391
+     },
+     "fourth": {
+      "att": 194,
+      "conv": 98,
+      "pct": 0.505
+     },
+     "red_zone": {
+      "att": 657,
+      "scores": 560,
+      "td": 458,
+      "fg": 102,
+      "pct": 0.852
+     }
+    },
+    "misc": {
+     "first_downs": 2307,
+     "fd_rush": 1110,
+     "fd_pass": 925,
+     "fd_pen": 272,
+     "fum": 113,
+     "fum_lost": 86,
+     "pen": 1113,
+     "pen_yds": 9588,
+     "top_avg": 1773
+    }
+   }
+  },
+  "swac": {
+   "teams": 12,
+   "games": 102,
+   "offense": {
+    "scoring": {
+     "td": 383,
+     "fg": 100,
+     "xpt": 345,
+     "two_pt": 7,
+     "def_xp": 1,
+     "saf": 3,
+     "pts": 2965,
+     "avg_g": 29.1
+    },
+    "totals": {
+     "rush": 19323,
+     "pass": 19566,
+     "plays": 6251,
+     "yds": 38889,
+     "avg_p": 6.2,
+     "td": 359,
+     "avg_g": 381.3
+    },
+    "rushing": {
+     "att": 3573,
+     "yds": 19323,
+     "avg": 5.4,
+     "td": 188,
+     "long": 87,
+     "avg_g": 189.4
+    },
+    "passing": {
+     "att": 2678,
+     "cmp": 1539,
+     "int": 81,
+     "pct": 0.575,
+     "yds": 19566,
+     "avg_a": 7.3,
+     "td": 171,
+     "long": 92,
+     "avg_g": 191.8
+    },
+    "returns": {
+     "pr": {
+      "no": 108,
+      "yds": 1128,
+      "avg": 10.4,
+      "td": 1,
+      "long": 82
+     },
+     "kr": {
+      "no": 356,
+      "yds": 7743,
+      "avg": 21.8,
+      "td": 6,
+      "long": 100
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 474,
+      "yds": 17955,
+      "avg": 37.9,
+      "long": 68,
+      "tb": 26,
+      "fc": 135,
+      "i20": 140,
+      "blk": 5
+     },
+     "fg": {
+      "fgm": 100,
+      "fga": 141,
+      "pct": 0.709,
+      "long": 56,
+      "blk": 9,
+      "pat_made": 345,
+      "pat_att": 365
+     }
+    },
+    "defense": {
+     "ua": 3419,
+     "a": 3236,
+     "tot": 6655,
+     "tfl": 550,
+     "sacks": 195,
+     "int": 82,
+     "brup": 301,
+     "qbh": 202,
+     "fr": 62,
+     "ff": 45,
+     "blk": 15,
+     "saf": 3
+    },
+    "conversions": {
+     "third": {
+      "att": 1357,
+      "conv": 545,
+      "pct": 0.402
+     },
+     "fourth": {
+      "att": 147,
+      "conv": 74,
+      "pct": 0.503
+     },
+     "red_zone": {
+      "att": 507,
+      "scores": 433,
+      "td": 360,
+      "fg": 73,
+      "pct": 0.854
+     }
+    },
+    "misc": {
+     "first_downs": 1729,
+     "fd_rush": 851,
+     "fd_pass": 679,
+     "fd_pen": 199,
+     "fum": 87,
+     "fum_lost": 65,
+     "pen": 789,
+     "pen_yds": 6821,
+     "top_avg": 1764
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 384,
+     "fg": 105,
+     "xpt": 345,
+     "two_pt": 8,
+     "def_xp": 1,
+     "saf": 3,
+     "pts": 2988,
+     "avg_g": 29.3
+    },
+    "totals": {
+     "rush": 19645,
+     "pass": 19622,
+     "plays": 6302,
+     "yds": 39267,
+     "avg_p": 6.2,
+     "td": 362,
+     "avg_g": 385.0
+    },
+    "rushing": {
+     "att": 3622,
+     "yds": 19645,
+     "avg": 5.4,
+     "td": 191,
+     "long": 87,
+     "avg_g": 192.6
+    },
+    "passing": {
+     "att": 2680,
+     "cmp": 1542,
+     "int": 82,
+     "pct": 0.575,
+     "yds": 19622,
+     "avg_a": 7.3,
+     "td": 171,
+     "long": 92,
+     "avg_g": 192.4
+    },
+    "returns": {
+     "pr": {
+      "no": 104,
+      "yds": 1123,
+      "avg": 10.8,
+      "td": 1,
+      "long": 82
+     },
+     "kr": {
+      "no": 351,
+      "yds": 7630,
+      "avg": 21.7,
+      "td": 6,
+      "long": 100
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 470,
+      "yds": 17834,
+      "avg": 37.9,
+      "long": 68,
+      "tb": 26,
+      "fc": 132,
+      "i20": 142,
+      "blk": 6
+     },
+     "fg": {
+      "fgm": 105,
+      "fga": 145,
+      "pct": 0.724,
+      "long": 56,
+      "blk": 9,
+      "pat_made": 345,
+      "pat_att": 365
+     }
+    },
+    "defense": {
+     "ua": 3385,
+     "a": 3230,
+     "tot": 6615,
+     "tfl": 556,
+     "sacks": 198,
+     "int": 81,
+     "brup": 299,
+     "qbh": 204,
+     "fr": 62,
+     "ff": 46,
+     "blk": 15,
+     "saf": 3
+    },
+    "conversions": {
+     "third": {
+      "att": 1360,
+      "conv": 545,
+      "pct": 0.401
+     },
+     "fourth": {
+      "att": 150,
+      "conv": 78,
+      "pct": 0.52
+     },
+     "red_zone": {
+      "att": 517,
+      "scores": 440,
+      "td": 363,
+      "fg": 77,
+      "pct": 0.851
+     }
+    },
+    "misc": {
+     "first_downs": 1754,
+     "fd_rush": 867,
+     "fd_pass": 686,
+     "fd_pen": 201,
+     "fum": 86,
+     "fum_lost": 65,
+     "pen": 792,
+     "pen_yds": 6813,
+     "top_avg": 1780
+    }
+   }
+  },
+  "meac": {
+   "teams": 6,
+   "games": 34,
+   "offense": {
+    "scoring": {
+     "td": 108,
+     "fg": 34,
+     "xpt": 95,
+     "two_pt": 3,
+     "def_xp": 3,
+     "saf": 1,
+     "pts": 859,
+     "avg_g": 25.3
+    },
+    "totals": {
+     "rush": 5752,
+     "pass": 6406,
+     "plays": 2086,
+     "yds": 12158,
+     "avg_p": 5.8,
+     "td": 98,
+     "avg_g": 357.6
+    },
+    "rushing": {
+     "att": 1065,
+     "yds": 5752,
+     "avg": 5.4,
+     "td": 50,
+     "long": 64,
+     "avg_g": 169.2
+    },
+    "passing": {
+     "att": 1021,
+     "cmp": 591,
+     "int": 29,
+     "pct": 0.579,
+     "yds": 6406,
+     "avg_a": 6.3,
+     "td": 48,
+     "long": 88,
+     "avg_g": 188.4
+    },
+    "returns": {
+     "pr": {
+      "no": 37,
+      "yds": 375,
+      "avg": 10.1,
+      "td": 2,
+      "long": 60
+     },
+     "kr": {
+      "no": 115,
+      "yds": 2456,
+      "avg": 21.4,
+      "td": 1,
+      "long": 89
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 179,
+      "yds": 7036,
+      "avg": 39.3,
+      "long": 68,
+      "tb": 9,
+      "fc": 47,
+      "i20": 57,
+      "blk": 3
+     },
+     "fg": {
+      "fgm": 34,
+      "fga": 49,
+      "pct": 0.694,
+      "long": 50,
+      "blk": 0,
+      "pat_made": 95,
+      "pat_att": 101
+     }
+    },
+    "defense": {
+     "ua": 1215,
+     "a": 722,
+     "tot": 1937,
+     "tfl": 192,
+     "sacks": 86,
+     "int": 28,
+     "brup": 113,
+     "qbh": 120,
+     "fr": 22,
+     "ff": 21,
+     "blk": 2,
+     "saf": 1
+    },
+    "conversions": {
+     "third": {
+      "att": 460,
+      "conv": 165,
+      "pct": 0.359
+     },
+     "fourth": {
+      "att": 47,
+      "conv": 24,
+      "pct": 0.511
+     },
+     "red_zone": {
+      "att": 150,
+      "scores": 127,
+      "td": 98,
+      "fg": 29,
+      "pct": 0.847
+     }
+    },
+    "misc": {
+     "first_downs": 578,
+     "fd_rush": 259,
+     "fd_pass": 246,
+     "fd_pen": 73,
+     "fum": 26,
+     "fum_lost": 21,
+     "pen": 324,
+     "pen_yds": 2767,
+     "top_avg": 1799
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 107,
+     "fg": 29,
+     "xpt": 95,
+     "two_pt": 2,
+     "def_xp": 3,
+     "saf": 1,
+     "pts": 836,
+     "avg_g": 24.6
+    },
+    "totals": {
+     "rush": 5430,
+     "pass": 6350,
+     "plays": 2035,
+     "yds": 11780,
+     "avg_p": 5.8,
+     "td": 95,
+     "avg_g": 346.5
+    },
+    "rushing": {
+     "att": 1016,
+     "yds": 5430,
+     "avg": 5.3,
+     "td": 47,
+     "long": 64,
+     "avg_g": 159.7
+    },
+    "passing": {
+     "att": 1019,
+     "cmp": 588,
+     "int": 28,
+     "pct": 0.577,
+     "yds": 6350,
+     "avg_a": 6.2,
+     "td": 48,
+     "long": 88,
+     "avg_g": 186.8
+    },
+    "returns": {
+     "pr": {
+      "no": 41,
+      "yds": 380,
+      "avg": 9.3,
+      "td": 2,
+      "long": 60
+     },
+     "kr": {
+      "no": 120,
+      "yds": 2569,
+      "avg": 21.4,
+      "td": 1,
+      "long": 89
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 183,
+      "yds": 7157,
+      "avg": 39.1,
+      "long": 68,
+      "tb": 9,
+      "fc": 50,
+      "i20": 55,
+      "blk": 2
+     },
+     "fg": {
+      "fgm": 29,
+      "fga": 45,
+      "pct": 0.644,
+      "long": 50,
+      "blk": 0,
+      "pat_made": 95,
+      "pat_att": 101
+     }
+    },
+    "defense": {
+     "ua": 1249,
+     "a": 728,
+     "tot": 1977,
+     "tfl": 186,
+     "sacks": 83,
+     "int": 29,
+     "brup": 115,
+     "qbh": 118,
+     "fr": 22,
+     "ff": 20,
+     "blk": 2,
+     "saf": 1
+    },
+    "conversions": {
+     "third": {
+      "att": 457,
+      "conv": 165,
+      "pct": 0.361
+     },
+     "fourth": {
+      "att": 44,
+      "conv": 20,
+      "pct": 0.455
+     },
+     "red_zone": {
+      "att": 140,
+      "scores": 120,
+      "td": 95,
+      "fg": 25,
+      "pct": 0.857
+     }
+    },
+    "misc": {
+     "first_downs": 553,
+     "fd_rush": 243,
+     "fd_pass": 239,
+     "fd_pen": 71,
+     "fum": 27,
+     "fum_lost": 21,
+     "pen": 321,
+     "pen_yds": 2775,
+     "top_avg": 1753
+    }
+   }
+  }
+ },
+ "league_definition": "Each group's teams pooled as one: their league games summed, every rate and per-game value computed the same way as a team row. Same games and tier as teams[]. Garbage time included, as in teams[].",
+ "teams": [
+  {
+   "team_id": "meacdsu",
+   "name": "Delaware State University",
+   "short": "DSU",
+   "conference": "MEAC",
+   "division": null,
+   "games": 5,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 14,
+     "fg": 5,
+     "xpt": 11,
+     "two_pt": 0,
+     "def_xp": 1,
+     "saf": 0,
+     "pts": 112,
+     "avg_g": 22.4
+    },
+    "totals": {
+     "rush": 685,
+     "pass": 828,
+     "plays": 276,
+     "yds": 1513,
+     "avg_p": 5.5,
+     "td": 13,
+     "avg_g": 302.6
+    },
+    "rushing": {
+     "att": 139,
+     "yds": 685,
+     "avg": 4.9,
+     "td": 7,
+     "long": 42,
+     "avg_g": 137.0
+    },
+    "passing": {
+     "att": 137,
+     "cmp": 74,
+     "int": 4,
+     "pct": 0.54,
+     "yds": 828,
+     "avg_a": 6.0,
+     "td": 6,
+     "long": 46,
+     "avg_g": 165.6
+    },
+    "returns": {
+     "pr": {
+      "no": 1,
+      "yds": 17,
+      "avg": 17.0,
+      "td": 0,
+      "long": 17
+     },
+     "kr": {
+      "no": 20,
+      "yds": 363,
+      "avg": 18.1,
+      "td": 0,
+      "long": 34
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 27,
+      "yds": 1006,
+      "avg": 37.3,
+      "long": 53,
+      "tb": 0,
+      "fc": 5,
+      "i20": 6,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 5,
+      "fga": 8,
+      "pct": 0.625,
+      "long": 42,
+      "blk": 0,
+      "pat_made": 11,
+      "pat_att": 12
+     }
+    },
+    "defense": {
+     "ua": 218,
+     "a": 79,
+     "tot": 297,
+     "tfl": 27,
+     "sacks": 10,
+     "int": 5,
+     "brup": 11,
+     "qbh": 10,
+     "fr": 4,
+     "ff": 2,
+     "blk": 1,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 65,
+      "conv": 21,
+      "pct": 0.323
+     },
+     "fourth": {
+      "att": 6,
+      "conv": 3,
+      "pct": 0.5
+     },
+     "red_zone": {
+      "att": 18,
+      "scores": 17,
+      "td": 13,
+      "fg": 4,
+      "pct": 0.944
+     }
+    },
+    "misc": {
+     "first_downs": 74,
+     "fd_rush": 30,
+     "fd_pass": 30,
+     "fd_pen": 14,
+     "fum": 5,
+     "fum_lost": 3,
+     "pen": 46,
+     "pen_yds": 356,
+     "top_avg": 1707
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 17,
+     "fg": 4,
+     "xpt": 16,
+     "two_pt": 0,
+     "def_xp": 1,
+     "saf": 1,
+     "pts": 134,
+     "avg_g": 26.8
+    },
+    "totals": {
+     "rush": 888,
+     "pass": 946,
+     "plays": 319,
+     "yds": 1834,
+     "avg_p": 5.7,
+     "td": 16,
+     "avg_g": 366.8
+    },
+    "rushing": {
+     "att": 177,
+     "yds": 888,
+     "avg": 5.0,
+     "td": 12,
+     "long": 54,
+     "avg_g": 177.6
+    },
+    "passing": {
+     "att": 142,
+     "cmp": 92,
+     "int": 5,
+     "pct": 0.648,
+     "yds": 946,
+     "avg_a": 6.7,
+     "td": 4,
+     "long": 49,
+     "avg_g": 189.2
+    },
+    "returns": {
+     "pr": {
+      "no": 10,
+      "yds": 152,
+      "avg": 15.2,
+      "td": 1,
+      "long": 60
+     },
+     "kr": {
+      "no": 16,
+      "yds": 296,
+      "avg": 18.5,
+      "td": 0,
+      "long": 45
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 20,
+      "yds": 826,
+      "avg": 41.3,
+      "long": 65,
+      "tb": 2,
+      "fc": 6,
+      "i20": 6,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 4,
+      "fga": 8,
+      "pct": 0.5,
+      "long": 50,
+      "blk": 0,
+      "pat_made": 16,
+      "pat_att": 17
+     }
+    },
+    "defense": {
+     "ua": 170,
+     "a": 69,
+     "tot": 239,
+     "tfl": 34,
+     "sacks": 14,
+     "int": 4,
+     "brup": 18,
+     "qbh": 19,
+     "fr": 3,
+     "ff": 6,
+     "blk": 0,
+     "saf": 1
+    },
+    "conversions": {
+     "third": {
+      "att": 66,
+      "conv": 26,
+      "pct": 0.394
+     },
+     "fourth": {
+      "att": 8,
+      "conv": 3,
+      "pct": 0.375
+     },
+     "red_zone": {
+      "att": 23,
+      "scores": 19,
+      "td": 16,
+      "fg": 3,
+      "pct": 0.826
+     }
+    },
+    "misc": {
+     "first_downs": 92,
+     "fd_rush": 44,
+     "fd_pass": 40,
+     "fd_pen": 8,
+     "fum": 6,
+     "fum_lost": 3,
+     "pen": 45,
+     "pen_yds": 420,
+     "top_avg": 1845
+    }
+   },
+   "unattributed": {
+    "rushing_yds": -14,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "meachu",
+   "name": "Howard University",
+   "short": "HOW",
+   "conference": "MEAC",
+   "division": null,
+   "games": 6,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 15,
+     "fg": 5,
+     "xpt": 13,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 1,
+     "pts": 122,
+     "avg_g": 20.3
+    },
+    "totals": {
+     "rush": 1011,
+     "pass": 1035,
+     "plays": 379,
+     "yds": 2046,
+     "avg_p": 5.4,
+     "td": 14,
+     "avg_g": 341.0
+    },
+    "rushing": {
+     "att": 195,
+     "yds": 1011,
+     "avg": 5.2,
+     "td": 6,
+     "long": 38,
+     "avg_g": 168.5
+    },
+    "passing": {
+     "att": 184,
+     "cmp": 95,
+     "int": 8,
+     "pct": 0.516,
+     "yds": 1035,
+     "avg_a": 5.6,
+     "td": 8,
+     "long": 54,
+     "avg_g": 172.5
+    },
+    "returns": {
+     "pr": {
+      "no": 10,
+      "yds": 26,
+      "avg": 2.6,
+      "td": 0,
+      "long": 14
+     },
+     "kr": {
+      "no": 28,
+      "yds": 694,
+      "avg": 24.8,
+      "td": 0,
+      "long": 61
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 35,
+      "yds": 1537,
+      "avg": 43.9,
+      "long": 68,
+      "tb": 3,
+      "fc": 7,
+      "i20": 8,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 5,
+      "fga": 6,
+      "pct": 0.833,
+      "long": 38,
+      "blk": 0,
+      "pat_made": 13,
+      "pat_att": 13
+     }
+    },
+    "defense": {
+     "ua": 206,
+     "a": 162,
+     "tot": 368,
+     "tfl": 22,
+     "sacks": 9,
+     "int": 3,
+     "brup": 19,
+     "qbh": 22,
+     "fr": 2,
+     "ff": 4,
+     "blk": 0,
+     "saf": 1
+    },
+    "conversions": {
+     "third": {
+      "att": 88,
+      "conv": 33,
+      "pct": 0.375
+     },
+     "fourth": {
+      "att": 10,
+      "conv": 3,
+      "pct": 0.3
+     },
+     "red_zone": {
+      "att": 23,
+      "scores": 19,
+      "td": 14,
+      "fg": 5,
+      "pct": 0.826
+     }
+    },
+    "misc": {
+     "first_downs": 92,
+     "fd_rush": 47,
+     "fd_pass": 39,
+     "fd_pen": 6,
+     "fum": 3,
+     "fum_lost": 2,
+     "pen": 55,
+     "pen_yds": 493,
+     "top_avg": 1698
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 21,
+     "fg": 8,
+     "xpt": 20,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 172,
+     "avg_g": 28.7
+    },
+    "totals": {
+     "rush": 1209,
+     "pass": 1201,
+     "plays": 370,
+     "yds": 2410,
+     "avg_p": 6.5,
+     "td": 19,
+     "avg_g": 401.7
+    },
+    "rushing": {
+     "att": 186,
+     "yds": 1209,
+     "avg": 6.5,
+     "td": 9,
+     "long": 64,
+     "avg_g": 201.5
+    },
+    "passing": {
+     "att": 184,
+     "cmp": 110,
+     "int": 3,
+     "pct": 0.598,
+     "yds": 1201,
+     "avg_a": 6.5,
+     "td": 10,
+     "long": 88,
+     "avg_g": 200.2
+    },
+    "returns": {
+     "pr": {
+      "no": 12,
+      "yds": 86,
+      "avg": 7.2,
+      "td": 0,
+      "long": 17
+     },
+     "kr": {
+      "no": 23,
+      "yds": 460,
+      "avg": 20.0,
+      "td": 0,
+      "long": 39
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 35,
+      "yds": 1337,
+      "avg": 38.2,
+      "long": 56,
+      "tb": 1,
+      "fc": 12,
+      "i20": 14,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 8,
+      "fga": 11,
+      "pct": 0.727,
+      "long": 49,
+      "blk": 0,
+      "pat_made": 20,
+      "pat_att": 20
+     }
+    },
+    "defense": {
+     "ua": 219,
+     "a": 160,
+     "tot": 379,
+     "tfl": 34,
+     "sacks": 15,
+     "int": 8,
+     "brup": 21,
+     "qbh": 25,
+     "fr": 2,
+     "ff": 2,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 79,
+      "conv": 27,
+      "pct": 0.342
+     },
+     "fourth": {
+      "att": 4,
+      "conv": 2,
+      "pct": 0.5
+     },
+     "red_zone": {
+      "att": 27,
+      "scores": 25,
+      "td": 19,
+      "fg": 6,
+      "pct": 0.926
+     }
+    },
+    "misc": {
+     "first_downs": 101,
+     "fd_rush": 47,
+     "fd_pass": 43,
+     "fd_pen": 11,
+     "fum": 5,
+     "fum_lost": 2,
+     "pen": 59,
+     "pen_yds": 504,
+     "top_avg": 1838
+    }
+   },
+   "unattributed": {
+    "rushing_yds": 4,
+    "passing_yds": 0,
+    "receiving_yds": 13
+   }
+  },
+  {
+   "team_id": "meacmsu",
+   "name": "Morgan State University",
+   "short": "MSU",
+   "conference": "MEAC",
+   "division": null,
+   "games": 5,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 11,
+     "fg": 4,
+     "xpt": 10,
+     "two_pt": 1,
+     "def_xp": 1,
+     "saf": 0,
+     "pts": 92,
+     "avg_g": 18.4
+    },
+    "totals": {
+     "rush": 517,
+     "pass": 822,
+     "plays": 271,
+     "yds": 1339,
+     "avg_p": 4.9,
+     "td": 8,
+     "avg_g": 267.8
+    },
+    "rushing": {
+     "att": 111,
+     "yds": 517,
+     "avg": 4.7,
+     "td": 3,
+     "long": 57,
+     "avg_g": 103.4
+    },
+    "passing": {
+     "att": 160,
+     "cmp": 96,
+     "int": 4,
+     "pct": 0.6,
+     "yds": 822,
+     "avg_a": 5.1,
+     "td": 5,
+     "long": 44,
+     "avg_g": 164.4
+    },
+    "returns": {
+     "pr": {
+      "no": 6,
+      "yds": 111,
+      "avg": 18.5,
+      "td": 1,
+      "long": 60
+     },
+     "kr": {
+      "no": 15,
+      "yds": 381,
+      "avg": 25.4,
+      "td": 1,
+      "long": 89
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 32,
+      "yds": 1161,
+      "avg": 36.3,
+      "long": 47,
+      "tb": 2,
+      "fc": 11,
+      "i20": 7,
+      "blk": 1
+     },
+     "fg": {
+      "fgm": 4,
+      "fga": 9,
+      "pct": 0.444,
+      "long": 42,
+      "blk": 0,
+      "pat_made": 10,
+      "pat_att": 10
+     }
+    },
+    "defense": {
+     "ua": 176,
+     "a": 119,
+     "tot": 295,
+     "tfl": 26,
+     "sacks": 11,
+     "int": 4,
+     "brup": 15,
+     "qbh": 11,
+     "fr": 5,
+     "ff": 4,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 66,
+      "conv": 16,
+      "pct": 0.242
+     },
+     "fourth": {
+      "att": 6,
+      "conv": 3,
+      "pct": 0.5
+     },
+     "red_zone": {
+      "att": 14,
+      "scores": 11,
+      "td": 8,
+      "fg": 3,
+      "pct": 0.786
+     }
+    },
+    "misc": {
+     "first_downs": 64,
+     "fd_rush": 23,
+     "fd_pass": 29,
+     "fd_pen": 12,
+     "fum": 2,
+     "fum_lost": 2,
+     "pen": 59,
+     "pen_yds": 486,
+     "top_avg": 1749
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 20,
+     "fg": 4,
+     "xpt": 17,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 149,
+     "avg_g": 29.8
+    },
+    "totals": {
+     "rush": 864,
+     "pass": 946,
+     "plays": 315,
+     "yds": 1810,
+     "avg_p": 5.7,
+     "td": 17,
+     "avg_g": 362.0
+    },
+    "rushing": {
+     "att": 166,
+     "yds": 864,
+     "avg": 5.2,
+     "td": 10,
+     "long": 49,
+     "avg_g": 172.8
+    },
+    "passing": {
+     "att": 149,
+     "cmp": 87,
+     "int": 4,
+     "pct": 0.584,
+     "yds": 946,
+     "avg_a": 6.3,
+     "td": 7,
+     "long": 40,
+     "avg_g": 189.2
+    },
+    "returns": {
+     "pr": {
+      "no": 4,
+      "yds": 21,
+      "avg": 5.2,
+      "td": 0,
+      "long": 15
+     },
+     "kr": {
+      "no": 18,
+      "yds": 411,
+      "avg": 22.8,
+      "td": 0,
+      "long": 61
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 26,
+      "yds": 961,
+      "avg": 37.0,
+      "long": 52,
+      "tb": 0,
+      "fc": 11,
+      "i20": 7,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 4,
+      "fga": 4,
+      "pct": 1.0,
+      "long": 38,
+      "blk": 0,
+      "pat_made": 17,
+      "pat_att": 19
+     }
+    },
+    "defense": {
+     "ua": 164,
+     "a": 93,
+     "tot": 257,
+     "tfl": 25,
+     "sacks": 13,
+     "int": 4,
+     "brup": 21,
+     "qbh": 22,
+     "fr": 2,
+     "ff": 1,
+     "blk": 1,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 69,
+      "conv": 31,
+      "pct": 0.449
+     },
+     "fourth": {
+      "att": 6,
+      "conv": 2,
+      "pct": 0.333
+     },
+     "red_zone": {
+      "att": 23,
+      "scores": 21,
+      "td": 17,
+      "fg": 4,
+      "pct": 0.913
+     }
+    },
+    "misc": {
+     "first_downs": 91,
+     "fd_rush": 43,
+     "fd_pass": 40,
+     "fd_pen": 8,
+     "fum": 5,
+     "fum_lost": 5,
+     "pen": 46,
+     "pen_yds": 411,
+     "top_avg": 1807
+    }
+   },
+   "unattributed": {
+    "rushing_yds": -11,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "meacnccu",
+   "name": "North Carolina Central University",
+   "short": "NCCU",
+   "conference": "MEAC",
+   "division": null,
+   "games": 6,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 24,
+     "fg": 8,
+     "xpt": 21,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 189,
+     "avg_g": 31.5
+    },
+    "totals": {
+     "rush": 1289,
+     "pass": 1093,
+     "plays": 398,
+     "yds": 2382,
+     "avg_p": 6.0,
+     "td": 23,
+     "avg_g": 397.0
+    },
+    "rushing": {
+     "att": 219,
+     "yds": 1289,
+     "avg": 5.9,
+     "td": 12,
+     "long": 60,
+     "avg_g": 214.8
+    },
+    "passing": {
+     "att": 179,
+     "cmp": 98,
+     "int": 4,
+     "pct": 0.547,
+     "yds": 1093,
+     "avg_a": 6.1,
+     "td": 11,
+     "long": 88,
+     "avg_g": 182.2
+    },
+    "returns": {
+     "pr": {
+      "no": 11,
+      "yds": 97,
+      "avg": 8.8,
+      "td": 0,
+      "long": 22
+     },
+     "kr": {
+      "no": 12,
+      "yds": 258,
+      "avg": 21.5,
+      "td": 0,
+      "long": 36
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 31,
+      "yds": 1227,
+      "avg": 39.6,
+      "long": 58,
+      "tb": 3,
+      "fc": 11,
+      "i20": 8,
+      "blk": 1
+     },
+     "fg": {
+      "fgm": 8,
+      "fga": 8,
+      "pct": 1.0,
+      "long": 37,
+      "blk": 0,
+      "pat_made": 21,
+      "pat_att": 23
+     }
+    },
+    "defense": {
+     "ua": 193,
+     "a": 142,
+     "tot": 335,
+     "tfl": 34,
+     "sacks": 18,
+     "int": 5,
+     "brup": 22,
+     "qbh": 26,
+     "fr": 4,
+     "ff": 4,
+     "blk": 1,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 84,
+      "conv": 32,
+      "pct": 0.381
+     },
+     "fourth": {
+      "att": 11,
+      "conv": 8,
+      "pct": 0.727
+     },
+     "red_zone": {
+      "att": 35,
+      "scores": 31,
+      "td": 23,
+      "fg": 8,
+      "pct": 0.886
+     }
+    },
+    "misc": {
+     "first_downs": 123,
+     "fd_rush": 62,
+     "fd_pass": 42,
+     "fd_pen": 19,
+     "fum": 5,
+     "fum_lost": 1,
+     "pen": 42,
+     "pen_yds": 382,
+     "top_avg": 1936
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 21,
+     "fg": 1,
+     "xpt": 18,
+     "two_pt": 1,
+     "def_xp": 1,
+     "saf": 0,
+     "pts": 151,
+     "avg_g": 25.2
+    },
+    "totals": {
+     "rush": 899,
+     "pass": 1096,
+     "plays": 321,
+     "yds": 1995,
+     "avg_p": 6.2,
+     "td": 18,
+     "avg_g": 332.5
+    },
+    "rushing": {
+     "att": 166,
+     "yds": 899,
+     "avg": 5.4,
+     "td": 6,
+     "long": 45,
+     "avg_g": 149.8
+    },
+    "passing": {
+     "att": 155,
+     "cmp": 89,
+     "int": 5,
+     "pct": 0.574,
+     "yds": 1096,
+     "avg_a": 7.1,
+     "td": 12,
+     "long": 58,
+     "avg_g": 182.7
+    },
+    "returns": {
+     "pr": {
+      "no": 4,
+      "yds": 26,
+      "avg": 6.5,
+      "td": 0,
+      "long": 22
+     },
+     "kr": {
+      "no": 26,
+      "yds": 644,
+      "avg": 24.8,
+      "td": 1,
+      "long": 89
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 36,
+      "yds": 1394,
+      "avg": 38.7,
+      "long": 60,
+      "tb": 1,
+      "fc": 6,
+      "i20": 13,
+      "blk": 2
+     },
+     "fg": {
+      "fgm": 1,
+      "fga": 5,
+      "pct": 0.2,
+      "long": 38,
+      "blk": 0,
+      "pat_made": 18,
+      "pat_att": 19
+     }
+    },
+    "defense": {
+     "ua": 241,
+     "a": 130,
+     "tot": 371,
+     "tfl": 35,
+     "sacks": 18,
+     "int": 4,
+     "brup": 22,
+     "qbh": 11,
+     "fr": 2,
+     "ff": 2,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 67,
+      "conv": 20,
+      "pct": 0.299
+     },
+     "fourth": {
+      "att": 4,
+      "conv": 2,
+      "pct": 0.5
+     },
+     "red_zone": {
+      "att": 23,
+      "scores": 19,
+      "td": 18,
+      "fg": 1,
+      "pct": 0.826
+     }
+    },
+    "misc": {
+     "first_downs": 86,
+     "fd_rush": 43,
+     "fd_pass": 34,
+     "fd_pen": 9,
+     "fum": 4,
+     "fum_lost": 4,
+     "pen": 60,
+     "pen_yds": 546,
+     "top_avg": 1610
+    }
+   },
+   "unattributed": {
+    "rushing_yds": -18,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "meacnsu",
+   "name": "Norfolk State University",
+   "short": "NSU",
+   "conference": "MEAC",
+   "division": null,
+   "games": 5,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 15,
+     "fg": 1,
+     "xpt": 15,
+     "two_pt": 0,
+     "def_xp": 1,
+     "saf": 0,
+     "pts": 110,
+     "avg_g": 22.0
+    },
+    "totals": {
+     "rush": 752,
+     "pass": 1091,
+     "plays": 298,
+     "yds": 1843,
+     "avg_p": 6.2,
+     "td": 12,
+     "avg_g": 368.6
+    },
+    "rushing": {
+     "att": 147,
+     "yds": 752,
+     "avg": 5.1,
+     "td": 6,
+     "long": 52,
+     "avg_g": 150.4
+    },
+    "passing": {
+     "att": 151,
+     "cmp": 94,
+     "int": 7,
+     "pct": 0.623,
+     "yds": 1091,
+     "avg_a": 7.2,
+     "td": 6,
+     "long": 49,
+     "avg_g": 218.2
+    },
+    "returns": {
+     "pr": {
+      "no": 3,
+      "yds": 87,
+      "avg": 29.0,
+      "td": 1,
+      "long": 47
+     },
+     "kr": {
+      "no": 18,
+      "yds": 302,
+      "avg": 16.8,
+      "td": 0,
+      "long": 40
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 20,
+      "yds": 720,
+      "avg": 36.0,
+      "long": 49,
+      "tb": 1,
+      "fc": 5,
+      "i20": 9,
+      "blk": 1
+     },
+     "fg": {
+      "fgm": 1,
+      "fga": 6,
+      "pct": 0.167,
+      "long": 32,
+      "blk": 0,
+      "pat_made": 15,
+      "pat_att": 15
+     }
+    },
+    "defense": {
+     "ua": 191,
+     "a": 84,
+     "tot": 275,
+     "tfl": 25,
+     "sacks": 12,
+     "int": 7,
+     "brup": 20,
+     "qbh": 11,
+     "fr": 4,
+     "ff": 5,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 64,
+      "conv": 27,
+      "pct": 0.422
+     },
+     "fourth": {
+      "att": 6,
+      "conv": 1,
+      "pct": 0.167
+     },
+     "red_zone": {
+      "att": 19,
+      "scores": 13,
+      "td": 12,
+      "fg": 1,
+      "pct": 0.684
+     }
+    },
+    "misc": {
+     "first_downs": 83,
+     "fd_rush": 34,
+     "fd_pass": 43,
+     "fd_pen": 6,
+     "fum": 8,
+     "fum_lost": 8,
+     "pen": 48,
+     "pen_yds": 425,
+     "top_avg": 1778
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 13,
+     "fg": 8,
+     "xpt": 9,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 111,
+     "avg_g": 22.2
+    },
+    "totals": {
+     "rush": 799,
+     "pass": 911,
+     "plays": 308,
+     "yds": 1710,
+     "avg_p": 5.6,
+     "td": 13,
+     "avg_g": 342.0
+    },
+    "rushing": {
+     "att": 156,
+     "yds": 799,
+     "avg": 5.1,
+     "td": 5,
+     "long": 57,
+     "avg_g": 159.8
+    },
+    "passing": {
+     "att": 152,
+     "cmp": 86,
+     "int": 7,
+     "pct": 0.566,
+     "yds": 911,
+     "avg_a": 6.0,
+     "td": 8,
+     "long": 40,
+     "avg_g": 182.2
+    },
+    "returns": {
+     "pr": {
+      "no": 1,
+      "yds": 1,
+      "avg": 1.0,
+      "td": 0,
+      "long": 1
+     },
+     "kr": {
+      "no": 16,
+      "yds": 313,
+      "avg": 19.6,
+      "td": 0,
+      "long": 47
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 22,
+      "yds": 851,
+      "avg": 38.7,
+      "long": 68,
+      "tb": 3,
+      "fc": 3,
+      "i20": 8,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 8,
+      "fga": 9,
+      "pct": 0.889,
+      "long": 46,
+      "blk": 0,
+      "pat_made": 9,
+      "pat_att": 11
+     }
+    },
+    "defense": {
+     "ua": 183,
+     "a": 96,
+     "tot": 279,
+     "tfl": 29,
+     "sacks": 13,
+     "int": 7,
+     "brup": 13,
+     "qbh": 19,
+     "fr": 8,
+     "ff": 4,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 70,
+      "conv": 27,
+      "pct": 0.386
+     },
+     "fourth": {
+      "att": 10,
+      "conv": 5,
+      "pct": 0.5
+     },
+     "red_zone": {
+      "att": 24,
+      "scores": 20,
+      "td": 13,
+      "fg": 7,
+      "pct": 0.833
+     }
+    },
+    "misc": {
+     "first_downs": 84,
+     "fd_rush": 38,
+     "fd_pass": 33,
+     "fd_pen": 13,
+     "fum": 5,
+     "fum_lost": 4,
+     "pen": 47,
+     "pen_yds": 364,
+     "top_avg": 1780
+    }
+   },
+   "unattributed": {
+    "rushing_yds": 0,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "meacscsu",
+   "name": "South Carolina State University",
+   "short": "SCSU",
+   "conference": "MEAC",
+   "division": null,
+   "games": 7,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 29,
+     "fg": 11,
+     "xpt": 25,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 234,
+     "avg_g": 33.4
+    },
+    "totals": {
+     "rush": 1498,
+     "pass": 1537,
+     "plays": 464,
+     "yds": 3035,
+     "avg_p": 6.5,
+     "td": 28,
+     "avg_g": 433.6
+    },
+    "rushing": {
+     "att": 254,
+     "yds": 1498,
+     "avg": 5.9,
+     "td": 16,
+     "long": 64,
+     "avg_g": 214.0
+    },
+    "passing": {
+     "att": 210,
+     "cmp": 134,
+     "int": 2,
+     "pct": 0.638,
+     "yds": 1537,
+     "avg_a": 7.3,
+     "td": 12,
+     "long": 58,
+     "avg_g": 219.6
+    },
+    "returns": {
+     "pr": {
+      "no": 6,
+      "yds": 37,
+      "avg": 6.2,
+      "td": 0,
+      "long": 9
+     },
+     "kr": {
+      "no": 22,
+      "yds": 458,
+      "avg": 20.8,
+      "td": 0,
+      "long": 53
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 34,
+      "yds": 1385,
+      "avg": 40.7,
+      "long": 60,
+      "tb": 0,
+      "fc": 8,
+      "i20": 19,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 11,
+      "fga": 12,
+      "pct": 0.917,
+      "long": 50,
+      "blk": 0,
+      "pat_made": 25,
+      "pat_att": 28
+     }
+    },
+    "defense": {
+     "ua": 231,
+     "a": 136,
+     "tot": 367,
+     "tfl": 58,
+     "sacks": 26,
+     "int": 4,
+     "brup": 26,
+     "qbh": 40,
+     "fr": 3,
+     "ff": 2,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 93,
+      "conv": 36,
+      "pct": 0.387
+     },
+     "fourth": {
+      "att": 8,
+      "conv": 6,
+      "pct": 0.75
+     },
+     "red_zone": {
+      "att": 41,
+      "scores": 36,
+      "td": 28,
+      "fg": 8,
+      "pct": 0.878
+     }
+    },
+    "misc": {
+     "first_downs": 142,
+     "fd_rush": 63,
+     "fd_pass": 63,
+     "fd_pen": 16,
+     "fum": 7,
+     "fum_lost": 5,
+     "pen": 74,
+     "pen_yds": 625,
+     "top_avg": 1886
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 15,
+     "fg": 4,
+     "xpt": 15,
+     "two_pt": 0,
+     "def_xp": 1,
+     "saf": 0,
+     "pts": 119,
+     "avg_g": 17.0
+    },
+    "totals": {
+     "rush": 771,
+     "pass": 1250,
+     "plays": 402,
+     "yds": 2021,
+     "avg_p": 5.0,
+     "td": 12,
+     "avg_g": 288.7
+    },
+    "rushing": {
+     "att": 165,
+     "yds": 771,
+     "avg": 4.7,
+     "td": 5,
+     "long": 63,
+     "avg_g": 110.1
+    },
+    "passing": {
+     "att": 237,
+     "cmp": 124,
+     "int": 4,
+     "pct": 0.523,
+     "yds": 1250,
+     "avg_a": 5.3,
+     "td": 7,
+     "long": 51,
+     "avg_g": 178.6
+    },
+    "returns": {
+     "pr": {
+      "no": 10,
+      "yds": 94,
+      "avg": 9.4,
+      "td": 1,
+      "long": 47
+     },
+     "kr": {
+      "no": 21,
+      "yds": 445,
+      "avg": 21.2,
+      "td": 0,
+      "long": 34
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 44,
+      "yds": 1788,
+      "avg": 40.6,
+      "long": 68,
+      "tb": 2,
+      "fc": 12,
+      "i20": 7,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 4,
+      "fga": 8,
+      "pct": 0.5,
+      "long": 31,
+      "blk": 0,
+      "pat_made": 15,
+      "pat_att": 15
+     }
+    },
+    "defense": {
+     "ua": 272,
+     "a": 180,
+     "tot": 452,
+     "tfl": 29,
+     "sacks": 10,
+     "int": 2,
+     "brup": 20,
+     "qbh": 22,
+     "fr": 5,
+     "ff": 5,
+     "blk": 1,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 106,
+      "conv": 34,
+      "pct": 0.321
+     },
+     "fourth": {
+      "att": 12,
+      "conv": 6,
+      "pct": 0.5
+     },
+     "red_zone": {
+      "att": 20,
+      "scores": 16,
+      "td": 12,
+      "fg": 4,
+      "pct": 0.8
+     }
+    },
+    "misc": {
+     "first_downs": 99,
+     "fd_rush": 28,
+     "fd_pass": 49,
+     "fd_pen": 22,
+     "fum": 3,
+     "fum_lost": 3,
+     "pen": 64,
+     "pen_yds": 530,
+     "top_avg": 1678
+    }
+   },
+   "unattributed": {
+    "rushing_yds": 7,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swacaamu",
+   "name": "Alabama A&M University",
+   "short": "AAMU",
+   "conference": "SWAC",
+   "division": "SWAC East",
+   "games": 9,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 44,
+     "fg": 9,
+     "xpt": 42,
+     "two_pt": 0,
+     "def_xp": 1,
+     "saf": 0,
+     "pts": 335,
+     "avg_g": 37.2
+    },
+    "totals": {
+     "rush": 1946,
+     "pass": 2109,
+     "plays": 584,
+     "yds": 4055,
+     "avg_p": 6.9,
+     "td": 43,
+     "avg_g": 450.6
+    },
+    "rushing": {
+     "att": 297,
+     "yds": 1946,
+     "avg": 6.6,
+     "td": 23,
+     "long": 68,
+     "avg_g": 216.2
+    },
+    "passing": {
+     "att": 287,
+     "cmp": 162,
+     "int": 7,
+     "pct": 0.564,
+     "yds": 2109,
+     "avg_a": 7.3,
+     "td": 20,
+     "long": 70,
+     "avg_g": 234.3
+    },
+    "returns": {
+     "pr": {
+      "no": 13,
+      "yds": 114,
+      "avg": 8.8,
+      "td": 0,
+      "long": 30
+     },
+     "kr": {
+      "no": 20,
+      "yds": 481,
+      "avg": 24.1,
+      "td": 0,
+      "long": 83
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 38,
+      "yds": 1432,
+      "avg": 37.7,
+      "long": 53,
+      "tb": 2,
+      "fc": 8,
+      "i20": 13,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 9,
+      "fga": 14,
+      "pct": 0.643,
+      "long": 56,
+      "blk": 0,
+      "pat_made": 42,
+      "pat_att": 44
+     }
+    },
+    "defense": {
+     "ua": 258,
+     "a": 398,
+     "tot": 656,
+     "tfl": 60,
+     "sacks": 21,
+     "int": 9,
+     "brup": 30,
+     "qbh": 24,
+     "fr": 9,
+     "ff": 6,
+     "blk": 2,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 107,
+      "conv": 45,
+      "pct": 0.421
+     },
+     "fourth": {
+      "att": 6,
+      "conv": 3,
+      "pct": 0.5
+     },
+     "red_zone": {
+      "att": 57,
+      "scores": 50,
+      "td": 43,
+      "fg": 7,
+      "pct": 0.877
+     }
+    },
+    "misc": {
+     "first_downs": 179,
+     "fd_rush": 80,
+     "fd_pass": 73,
+     "fd_pen": 26,
+     "fum": 7,
+     "fum_lost": 5,
+     "pen": 64,
+     "pen_yds": 622,
+     "top_avg": 1739
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 26,
+     "fg": 11,
+     "xpt": 20,
+     "two_pt": 3,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 215,
+     "avg_g": 23.9
+    },
+    "totals": {
+     "rush": 1322,
+     "pass": 1534,
+     "plays": 564,
+     "yds": 2856,
+     "avg_p": 5.1,
+     "td": 25,
+     "avg_g": 317.3
+    },
+    "rushing": {
+     "att": 320,
+     "yds": 1322,
+     "avg": 4.1,
+     "td": 14,
+     "long": 78,
+     "avg_g": 146.9
+    },
+    "passing": {
+     "att": 244,
+     "cmp": 127,
+     "int": 9,
+     "pct": 0.52,
+     "yds": 1534,
+     "avg_a": 6.3,
+     "td": 11,
+     "long": 56,
+     "avg_g": 170.4
+    },
+    "returns": {
+     "pr": {
+      "no": 12,
+      "yds": 112,
+      "avg": 9.3,
+      "td": 0,
+      "long": 25
+     },
+     "kr": {
+      "no": 42,
+      "yds": 1039,
+      "avg": 24.7,
+      "td": 1,
+      "long": 100
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 52,
+      "yds": 2000,
+      "avg": 38.5,
+      "long": 58,
+      "tb": 3,
+      "fc": 17,
+      "i20": 13,
+      "blk": 1
+     },
+     "fg": {
+      "fgm": 11,
+      "fga": 13,
+      "pct": 0.846,
+      "long": 46,
+      "blk": 1,
+      "pat_made": 20,
+      "pat_att": 21
+     }
+    },
+    "defense": {
+     "ua": 236,
+     "a": 378,
+     "tot": 614,
+     "tfl": 32,
+     "sacks": 6,
+     "int": 7,
+     "brup": 48,
+     "qbh": 19,
+     "fr": 5,
+     "ff": 4,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 132,
+      "conv": 46,
+      "pct": 0.348
+     },
+     "fourth": {
+      "att": 13,
+      "conv": 9,
+      "pct": 0.692
+     },
+     "red_zone": {
+      "att": 40,
+      "scores": 34,
+      "td": 25,
+      "fg": 9,
+      "pct": 0.85
+     }
+    },
+    "misc": {
+     "first_downs": 143,
+     "fd_rush": 68,
+     "fd_pass": 55,
+     "fd_pen": 20,
+     "fum": 10,
+     "fum_lost": 10,
+     "pen": 67,
+     "pen_yds": 651,
+     "top_avg": 1804
+    }
+   },
+   "unattributed": {
+    "rushing_yds": 0,
+    "passing_yds": 62,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swacalc",
+   "name": "Alcorn State University",
+   "short": "ALCN",
+   "conference": "SWAC",
+   "division": "SWAC West",
+   "games": 8,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 49,
+     "fg": 5,
+     "xpt": 40,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 351,
+     "avg_g": 43.9
+    },
+    "totals": {
+     "rush": 1590,
+     "pass": 2820,
+     "plays": 536,
+     "yds": 4410,
+     "avg_p": 8.2,
+     "td": 49,
+     "avg_g": 551.2
+    },
+    "rushing": {
+     "att": 266,
+     "yds": 1590,
+     "avg": 6.0,
+     "td": 19,
+     "long": 60,
+     "avg_g": 198.8
+    },
+    "passing": {
+     "att": 270,
+     "cmp": 175,
+     "int": 5,
+     "pct": 0.648,
+     "yds": 2820,
+     "avg_a": 10.4,
+     "td": 30,
+     "long": 92,
+     "avg_g": 352.5
+    },
+    "returns": {
+     "pr": {
+      "no": 10,
+      "yds": 113,
+      "avg": 11.3,
+      "td": 0,
+      "long": 29
+     },
+     "kr": {
+      "no": 28,
+      "yds": 541,
+      "avg": 19.3,
+      "td": 0,
+      "long": 32
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 26,
+      "yds": 910,
+      "avg": 35.0,
+      "long": 55,
+      "tb": 2,
+      "fc": 10,
+      "i20": 9,
+      "blk": 1
+     },
+     "fg": {
+      "fgm": 5,
+      "fga": 9,
+      "pct": 0.556,
+      "long": 40,
+      "blk": 1,
+      "pat_made": 40,
+      "pat_att": 44
+     }
+    },
+    "defense": {
+     "ua": 273,
+     "a": 298,
+     "tot": 571,
+     "tfl": 44,
+     "sacks": 17,
+     "int": 4,
+     "brup": 19,
+     "qbh": 7,
+     "fr": 4,
+     "ff": 4,
+     "blk": 2,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 98,
+      "conv": 47,
+      "pct": 0.48
+     },
+     "fourth": {
+      "att": 14,
+      "conv": 10,
+      "pct": 0.714
+     },
+     "red_zone": {
+      "att": 60,
+      "scores": 52,
+      "td": 49,
+      "fg": 3,
+      "pct": 0.867
+     }
+    },
+    "misc": {
+     "first_downs": 176,
+     "fd_rush": 80,
+     "fd_pass": 81,
+     "fd_pen": 15,
+     "fum": 7,
+     "fum_lost": 5,
+     "pen": 89,
+     "pen_yds": 779,
+     "top_avg": 1571
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 42,
+     "fg": 11,
+     "xpt": 38,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 1,
+     "pts": 327,
+     "avg_g": 40.9
+    },
+    "totals": {
+     "rush": 1633,
+     "pass": 1964,
+     "plays": 523,
+     "yds": 3597,
+     "avg_p": 6.9,
+     "td": 39,
+     "avg_g": 449.6
+    },
+    "rushing": {
+     "att": 297,
+     "yds": 1633,
+     "avg": 5.5,
+     "td": 19,
+     "long": 59,
+     "avg_g": 204.1
+    },
+    "passing": {
+     "att": 226,
+     "cmp": 139,
+     "int": 4,
+     "pct": 0.615,
+     "yds": 1964,
+     "avg_a": 8.7,
+     "td": 20,
+     "long": 84,
+     "avg_g": 245.5
+    },
+    "returns": {
+     "pr": {
+      "no": 4,
+      "yds": 22,
+      "avg": 5.5,
+      "td": 0,
+      "long": 15
+     },
+     "kr": {
+      "no": 41,
+      "yds": 945,
+      "avg": 23.0,
+      "td": 1,
+      "long": 97
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 25,
+      "yds": 993,
+      "avg": 39.7,
+      "long": 61,
+      "tb": 1,
+      "fc": 6,
+      "i20": 5,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 11,
+      "fga": 16,
+      "pct": 0.688,
+      "long": 48,
+      "blk": 1,
+      "pat_made": 38,
+      "pat_att": 40
+     }
+    },
+    "defense": {
+     "ua": 268,
+     "a": 274,
+     "tot": 542,
+     "tfl": 30,
+     "sacks": 11,
+     "int": 5,
+     "brup": 30,
+     "qbh": 18,
+     "fr": 5,
+     "ff": 5,
+     "blk": 1,
+     "saf": 1
+    },
+    "conversions": {
+     "third": {
+      "att": 110,
+      "conv": 56,
+      "pct": 0.509
+     },
+     "fourth": {
+      "att": 10,
+      "conv": 5,
+      "pct": 0.5
+     },
+     "red_zone": {
+      "att": 55,
+      "scores": 48,
+      "td": 39,
+      "fg": 9,
+      "pct": 0.873
+     }
+    },
+    "misc": {
+     "first_downs": 161,
+     "fd_rush": 73,
+     "fd_pass": 66,
+     "fd_pen": 22,
+     "fum": 5,
+     "fum_lost": 4,
+     "pen": 80,
+     "pen_yds": 620,
+     "top_avg": 1965
+    }
+   },
+   "unattributed": {
+    "rushing_yds": 0,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swacasu",
+   "name": "Alabama State University",
+   "short": "ALST",
+   "conference": "SWAC",
+   "division": "SWAC East",
+   "games": 9,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 27,
+     "fg": 11,
+     "xpt": 26,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 221,
+     "avg_g": 24.6
+    },
+    "totals": {
+     "rush": 1533,
+     "pass": 1295,
+     "plays": 505,
+     "yds": 2828,
+     "avg_p": 5.6,
+     "td": 23,
+     "avg_g": 314.2
+    },
+    "rushing": {
+     "att": 314,
+     "yds": 1533,
+     "avg": 4.9,
+     "td": 18,
+     "long": 76,
+     "avg_g": 170.3
+    },
+    "passing": {
+     "att": 191,
+     "cmp": 122,
+     "int": 7,
+     "pct": 0.639,
+     "yds": 1295,
+     "avg_a": 6.8,
+     "td": 5,
+     "long": 76,
+     "avg_g": 143.9
+    },
+    "returns": {
+     "pr": {
+      "no": 11,
+      "yds": 168,
+      "avg": 15.3,
+      "td": 0,
+      "long": 53
+     },
+     "kr": {
+      "no": 29,
+      "yds": 774,
+      "avg": 26.7,
+      "td": 1,
+      "long": 98
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 37,
+      "yds": 1313,
+      "avg": 35.5,
+      "long": 61,
+      "tb": 1,
+      "fc": 12,
+      "i20": 14,
+      "blk": 2
+     },
+     "fg": {
+      "fgm": 11,
+      "fga": 16,
+      "pct": 0.688,
+      "long": 49,
+      "blk": 2,
+      "pat_made": 26,
+      "pat_att": 27
+     }
+    },
+    "defense": {
+     "ua": 326,
+     "a": 259,
+     "tot": 585,
+     "tfl": 50,
+     "sacks": 14,
+     "int": 8,
+     "brup": 26,
+     "qbh": 9,
+     "fr": 7,
+     "ff": 6,
+     "blk": 3,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 103,
+      "conv": 38,
+      "pct": 0.369
+     },
+     "fourth": {
+      "att": 12,
+      "conv": 4,
+      "pct": 0.333
+     },
+     "red_zone": {
+      "att": 31,
+      "scores": 29,
+      "td": 23,
+      "fg": 6,
+      "pct": 0.935
+     }
+    },
+    "misc": {
+     "first_downs": 143,
+     "fd_rush": 78,
+     "fd_pass": 51,
+     "fd_pen": 14,
+     "fum": 10,
+     "fum_lost": 4,
+     "pen": 53,
+     "pen_yds": 500,
+     "top_avg": 1696
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 25,
+     "fg": 13,
+     "xpt": 20,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 211,
+     "avg_g": 23.4
+    },
+    "totals": {
+     "rush": 1675,
+     "pass": 1612,
+     "plays": 553,
+     "yds": 3287,
+     "avg_p": 5.9,
+     "td": 25,
+     "avg_g": 365.2
+    },
+    "rushing": {
+     "att": 318,
+     "yds": 1675,
+     "avg": 5.3,
+     "td": 12,
+     "long": 76,
+     "avg_g": 186.1
+    },
+    "passing": {
+     "att": 235,
+     "cmp": 143,
+     "int": 8,
+     "pct": 0.609,
+     "yds": 1612,
+     "avg_a": 6.9,
+     "td": 13,
+     "long": 89,
+     "avg_g": 179.1
+    },
+    "returns": {
+     "pr": {
+      "no": 2,
+      "yds": 3,
+      "avg": 1.5,
+      "td": 0,
+      "long": 3
+     },
+     "kr": {
+      "no": 36,
+      "yds": 698,
+      "avg": 19.4,
+      "td": 0,
+      "long": 87
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 34,
+      "yds": 1338,
+      "avg": 39.4,
+      "long": 54,
+      "tb": 3,
+      "fc": 7,
+      "i20": 11,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 13,
+      "fga": 16,
+      "pct": 0.812,
+      "long": 44,
+      "blk": 1,
+      "pat_made": 20,
+      "pat_att": 23
+     }
+    },
+    "defense": {
+     "ua": 289,
+     "a": 267,
+     "tot": 556,
+     "tfl": 35,
+     "sacks": 10,
+     "int": 7,
+     "brup": 10,
+     "qbh": 17,
+     "fr": 4,
+     "ff": 2,
+     "blk": 3,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 120,
+      "conv": 47,
+      "pct": 0.392
+     },
+     "fourth": {
+      "att": 16,
+      "conv": 7,
+      "pct": 0.438
+     },
+     "red_zone": {
+      "att": 46,
+      "scores": 36,
+      "td": 25,
+      "fg": 11,
+      "pct": 0.783
+     }
+    },
+    "misc": {
+     "first_downs": 155,
+     "fd_rush": 70,
+     "fd_pass": 65,
+     "fd_pen": 20,
+     "fum": 8,
+     "fum_lost": 8,
+     "pen": 64,
+     "pen_yds": 572,
+     "top_avg": 1839
+    }
+   },
+   "unattributed": {
+    "rushing_yds": 0,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swacbcu",
+   "name": "Bethune-Cookman University",
+   "short": "BCU",
+   "conference": "SWAC",
+   "division": "SWAC East",
+   "games": 9,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 24,
+     "fg": 6,
+     "xpt": 23,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 185,
+     "avg_g": 20.6
+    },
+    "totals": {
+     "rush": 1764,
+     "pass": 1087,
+     "plays": 572,
+     "yds": 2851,
+     "avg_p": 5.0,
+     "td": 22,
+     "avg_g": 316.8
+    },
+    "rushing": {
+     "att": 371,
+     "yds": 1764,
+     "avg": 4.8,
+     "td": 11,
+     "long": 64,
+     "avg_g": 196.0
+    },
+    "passing": {
+     "att": 201,
+     "cmp": 99,
+     "int": 12,
+     "pct": 0.493,
+     "yds": 1087,
+     "avg_a": 5.4,
+     "td": 11,
+     "long": 48,
+     "avg_g": 120.8
+    },
+    "returns": {
+     "pr": {
+      "no": 12,
+      "yds": 114,
+      "avg": 9.5,
+      "td": 0,
+      "long": 38
+     },
+     "kr": {
+      "no": 40,
+      "yds": 848,
+      "avg": 21.2,
+      "td": 0,
+      "long": 58
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 54,
+      "yds": 2120,
+      "avg": 39.3,
+      "long": 62,
+      "tb": 3,
+      "fc": 8,
+      "i20": 12,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 6,
+      "fga": 8,
+      "pct": 0.75,
+      "long": 33,
+      "blk": 0,
+      "pat_made": 23,
+      "pat_att": 23
+     }
+    },
+    "defense": {
+     "ua": 272,
+     "a": 244,
+     "tot": 516,
+     "tfl": 51,
+     "sacks": 19,
+     "int": 7,
+     "brup": 32,
+     "qbh": 15,
+     "fr": 6,
+     "ff": 3,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 131,
+      "conv": 46,
+      "pct": 0.351
+     },
+     "fourth": {
+      "att": 19,
+      "conv": 9,
+      "pct": 0.474
+     },
+     "red_zone": {
+      "att": 35,
+      "scores": 28,
+      "td": 22,
+      "fg": 6,
+      "pct": 0.8
+     }
+    },
+    "misc": {
+     "first_downs": 145,
+     "fd_rush": 84,
+     "fd_pass": 42,
+     "fd_pen": 19,
+     "fum": 7,
+     "fum_lost": 7,
+     "pen": 54,
+     "pen_yds": 470,
+     "top_avg": 1894
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 39,
+     "fg": 8,
+     "xpt": 38,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 1,
+     "pts": 298,
+     "avg_g": 33.1
+    },
+    "totals": {
+     "rush": 2087,
+     "pass": 1407,
+     "plays": 520,
+     "yds": 3494,
+     "avg_p": 6.7,
+     "td": 37,
+     "avg_g": 388.2
+    },
+    "rushing": {
+     "att": 314,
+     "yds": 2087,
+     "avg": 6.6,
+     "td": 20,
+     "long": 87,
+     "avg_g": 231.9
+    },
+    "passing": {
+     "att": 206,
+     "cmp": 101,
+     "int": 7,
+     "pct": 0.49,
+     "yds": 1407,
+     "avg_a": 6.8,
+     "td": 17,
+     "long": 63,
+     "avg_g": 156.3
+    },
+    "returns": {
+     "pr": {
+      "no": 12,
+      "yds": 44,
+      "avg": 3.7,
+      "td": 0,
+      "long": 16
+     },
+     "kr": {
+      "no": 28,
+      "yds": 643,
+      "avg": 23.0,
+      "td": 0,
+      "long": 65
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 44,
+      "yds": 1693,
+      "avg": 38.5,
+      "long": 59,
+      "tb": 1,
+      "fc": 11,
+      "i20": 17,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 8,
+      "fga": 13,
+      "pct": 0.615,
+      "long": 44,
+      "blk": 0,
+      "pat_made": 38,
+      "pat_att": 39
+     }
+    },
+    "defense": {
+     "ua": 298,
+     "a": 382,
+     "tot": 680,
+     "tfl": 76,
+     "sacks": 25,
+     "int": 12,
+     "brup": 22,
+     "qbh": 14,
+     "fr": 7,
+     "ff": 7,
+     "blk": 0,
+     "saf": 1
+    },
+    "conversions": {
+     "third": {
+      "att": 110,
+      "conv": 41,
+      "pct": 0.373
+     },
+     "fourth": {
+      "att": 8,
+      "conv": 3,
+      "pct": 0.375
+     },
+     "red_zone": {
+      "att": 51,
+      "scores": 43,
+      "td": 37,
+      "fg": 6,
+      "pct": 0.843
+     }
+    },
+    "misc": {
+     "first_downs": 144,
+     "fd_rush": 84,
+     "fd_pass": 45,
+     "fd_pen": 15,
+     "fum": 14,
+     "fum_lost": 6,
+     "pen": 69,
+     "pen_yds": 530,
+     "top_avg": 1653
+    }
+   },
+   "unattributed": {
+    "rushing_yds": -35,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swacfamu",
+   "name": "Florida A&M University",
+   "short": "FAMU",
+   "conference": "SWAC",
+   "division": "SWAC East",
+   "games": 9,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 21,
+     "fg": 13,
+     "xpt": 15,
+     "two_pt": 2,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 184,
+     "avg_g": 20.4
+    },
+    "totals": {
+     "rush": 987,
+     "pass": 1938,
+     "plays": 508,
+     "yds": 2925,
+     "avg_p": 5.8,
+     "td": 19,
+     "avg_g": 325.0
+    },
+    "rushing": {
+     "att": 235,
+     "yds": 987,
+     "avg": 4.2,
+     "td": 6,
+     "long": 81,
+     "avg_g": 109.7
+    },
+    "passing": {
+     "att": 273,
+     "cmp": 142,
+     "int": 13,
+     "pct": 0.52,
+     "yds": 1938,
+     "avg_a": 7.1,
+     "td": 13,
+     "long": 89,
+     "avg_g": 215.3
+    },
+    "returns": {
+     "pr": {
+      "no": 11,
+      "yds": 143,
+      "avg": 13.0,
+      "td": 0,
+      "long": 45
+     },
+     "kr": {
+      "no": 20,
+      "yds": 413,
+      "avg": 20.6,
+      "td": 0,
+      "long": 50
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 46,
+      "yds": 1907,
+      "avg": 41.5,
+      "long": 60,
+      "tb": 1,
+      "fc": 14,
+      "i20": 16,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 13,
+      "fga": 16,
+      "pct": 0.812,
+      "long": 46,
+      "blk": 1,
+      "pat_made": 15,
+      "pat_att": 19
+     }
+    },
+    "defense": {
+     "ua": 343,
+     "a": 280,
+     "tot": 623,
+     "tfl": 27,
+     "sacks": 5,
+     "int": 8,
+     "brup": 21,
+     "qbh": 8,
+     "fr": 10,
+     "ff": 6,
+     "blk": 2,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 117,
+      "conv": 31,
+      "pct": 0.265
+     },
+     "fourth": {
+      "att": 15,
+      "conv": 3,
+      "pct": 0.2
+     },
+     "red_zone": {
+      "att": 39,
+      "scores": 30,
+      "td": 20,
+      "fg": 10,
+      "pct": 0.769
+     }
+    },
+    "misc": {
+     "first_downs": 126,
+     "fd_rush": 42,
+     "fd_pass": 69,
+     "fd_pen": 15,
+     "fum": 13,
+     "fum_lost": 6,
+     "pen": 61,
+     "pen_yds": 494,
+     "top_avg": 1609
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 34,
+     "fg": 7,
+     "xpt": 32,
+     "two_pt": 1,
+     "def_xp": 1,
+     "saf": 1,
+     "pts": 263,
+     "avg_g": 29.2
+    },
+    "totals": {
+     "rush": 2188,
+     "pass": 1420,
+     "plays": 594,
+     "yds": 3608,
+     "avg_p": 6.1,
+     "td": 30,
+     "avg_g": 400.9
+    },
+    "rushing": {
+     "att": 390,
+     "yds": 2188,
+     "avg": 5.6,
+     "td": 19,
+     "long": 67,
+     "avg_g": 243.1
+    },
+    "passing": {
+     "att": 204,
+     "cmp": 119,
+     "int": 8,
+     "pct": 0.583,
+     "yds": 1420,
+     "avg_a": 7.0,
+     "td": 11,
+     "long": 92,
+     "avg_g": 157.8
+    },
+    "returns": {
+     "pr": {
+      "no": 10,
+      "yds": 66,
+      "avg": 6.6,
+      "td": 0,
+      "long": 20
+     },
+     "kr": {
+      "no": 25,
+      "yds": 659,
+      "avg": 26.4,
+      "td": 0,
+      "long": 53
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 44,
+      "yds": 1615,
+      "avg": 36.7,
+      "long": 54,
+      "tb": 2,
+      "fc": 14,
+      "i20": 16,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 7,
+      "fga": 14,
+      "pct": 0.5,
+      "long": 40,
+      "blk": 2,
+      "pat_made": 32,
+      "pat_att": 33
+     }
+    },
+    "defense": {
+     "ua": 271,
+     "a": 222,
+     "tot": 493,
+     "tfl": 66,
+     "sacks": 29,
+     "int": 13,
+     "brup": 26,
+     "qbh": 16,
+     "fr": 6,
+     "ff": 5,
+     "blk": 4,
+     "saf": 1
+    },
+    "conversions": {
+     "third": {
+      "att": 124,
+      "conv": 56,
+      "pct": 0.452
+     },
+     "fourth": {
+      "att": 8,
+      "conv": 6,
+      "pct": 0.75
+     },
+     "red_zone": {
+      "att": 43,
+      "scores": 35,
+      "td": 30,
+      "fg": 5,
+      "pct": 0.814
+     }
+    },
+    "misc": {
+     "first_downs": 165,
+     "fd_rush": 99,
+     "fd_pass": 51,
+     "fd_pen": 15,
+     "fum": 10,
+     "fum_lost": 10,
+     "pen": 71,
+     "pen_yds": 666,
+     "top_avg": 1950
+    }
+   },
+   "unattributed": {
+    "rushing_yds": -25,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swacgsu",
+   "name": "Grambling State University",
+   "short": "GRAM",
+   "conference": "SWAC",
+   "division": "SWAC West",
+   "games": 8,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 34,
+     "fg": 10,
+     "xpt": 28,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 1,
+     "pts": 266,
+     "avg_g": 33.2
+    },
+    "totals": {
+     "rush": 1393,
+     "pass": 1725,
+     "plays": 487,
+     "yds": 3118,
+     "avg_p": 6.4,
+     "td": 30,
+     "avg_g": 389.8
+    },
+    "rushing": {
+     "att": 266,
+     "yds": 1393,
+     "avg": 5.2,
+     "td": 12,
+     "long": 59,
+     "avg_g": 174.1
+    },
+    "passing": {
+     "att": 221,
+     "cmp": 127,
+     "int": 4,
+     "pct": 0.575,
+     "yds": 1725,
+     "avg_a": 7.8,
+     "td": 18,
+     "long": 78,
+     "avg_g": 215.6
+    },
+    "returns": {
+     "pr": {
+      "no": 7,
+      "yds": 106,
+      "avg": 15.1,
+      "td": 0,
+      "long": 39
+     },
+     "kr": {
+      "no": 35,
+      "yds": 965,
+      "avg": 27.6,
+      "td": 4,
+      "long": 100
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 34,
+      "yds": 1407,
+      "avg": 41.4,
+      "long": 61,
+      "tb": 6,
+      "fc": 6,
+      "i20": 13,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 10,
+      "fga": 13,
+      "pct": 0.769,
+      "long": 41,
+      "blk": 0,
+      "pat_made": 28,
+      "pat_att": 31
+     }
+    },
+    "defense": {
+     "ua": 265,
+     "a": 268,
+     "tot": 533,
+     "tfl": 51,
+     "sacks": 21,
+     "int": 4,
+     "brup": 25,
+     "qbh": 19,
+     "fr": 6,
+     "ff": 6,
+     "blk": 0,
+     "saf": 1
+    },
+    "conversions": {
+     "third": {
+      "att": 110,
+      "conv": 47,
+      "pct": 0.427
+     },
+     "fourth": {
+      "att": 12,
+      "conv": 8,
+      "pct": 0.667
+     },
+     "red_zone": {
+      "att": 45,
+      "scores": 38,
+      "td": 30,
+      "fg": 8,
+      "pct": 0.844
+     }
+    },
+    "misc": {
+     "first_downs": 129,
+     "fd_rush": 65,
+     "fd_pass": 52,
+     "fd_pen": 12,
+     "fum": 7,
+     "fum_lost": 7,
+     "pen": 60,
+     "pen_yds": 462,
+     "top_avg": 1769
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 39,
+     "fg": 6,
+     "xpt": 37,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 289,
+     "avg_g": 36.1
+    },
+    "totals": {
+     "rush": 1817,
+     "pass": 1977,
+     "plays": 491,
+     "yds": 3794,
+     "avg_p": 7.7,
+     "td": 37,
+     "avg_g": 474.2
+    },
+    "rushing": {
+     "att": 295,
+     "yds": 1817,
+     "avg": 6.2,
+     "td": 19,
+     "long": 86,
+     "avg_g": 227.1
+    },
+    "passing": {
+     "att": 196,
+     "cmp": 121,
+     "int": 4,
+     "pct": 0.617,
+     "yds": 1977,
+     "avg_a": 10.1,
+     "td": 18,
+     "long": 82,
+     "avg_g": 247.1
+    },
+    "returns": {
+     "pr": {
+      "no": 9,
+      "yds": 158,
+      "avg": 17.6,
+      "td": 1,
+      "long": 76
+     },
+     "kr": {
+      "no": 25,
+      "yds": 377,
+      "avg": 15.1,
+      "td": 0,
+      "long": 29
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 33,
+      "yds": 1303,
+      "avg": 39.5,
+      "long": 55,
+      "tb": 5,
+      "fc": 6,
+      "i20": 7,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 6,
+      "fga": 7,
+      "pct": 0.857,
+      "long": 56,
+      "blk": 0,
+      "pat_made": 37,
+      "pat_att": 38
+     }
+    },
+    "defense": {
+     "ua": 258,
+     "a": 246,
+     "tot": 504,
+     "tfl": 43,
+     "sacks": 16,
+     "int": 4,
+     "brup": 31,
+     "qbh": 30,
+     "fr": 5,
+     "ff": 3,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 95,
+      "conv": 39,
+      "pct": 0.411
+     },
+     "fourth": {
+      "att": 15,
+      "conv": 11,
+      "pct": 0.733
+     },
+     "red_zone": {
+      "att": 42,
+      "scores": 40,
+      "td": 37,
+      "fg": 3,
+      "pct": 0.952
+     }
+    },
+    "misc": {
+     "first_downs": 148,
+     "fd_rush": 71,
+     "fd_pass": 61,
+     "fd_pen": 16,
+     "fum": 9,
+     "fum_lost": 6,
+     "pen": 65,
+     "pen_yds": 498,
+     "top_avg": 1784
+    }
+   },
+   "unattributed": {
+    "rushing_yds": 0,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swacjsu",
+   "name": "Jackson State University",
+   "short": "JKST",
+   "conference": "SWAC",
+   "division": "SWAC East",
+   "games": 8,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 33,
+     "fg": 7,
+     "xpt": 32,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 2,
+     "pts": 257,
+     "avg_g": 32.1
+    },
+    "totals": {
+     "rush": 1367,
+     "pass": 1688,
+     "plays": 522,
+     "yds": 3055,
+     "avg_p": 5.9,
+     "td": 32,
+     "avg_g": 381.9
+    },
+    "rushing": {
+     "att": 291,
+     "yds": 1367,
+     "avg": 4.7,
+     "td": 17,
+     "long": 79,
+     "avg_g": 170.9
+    },
+    "passing": {
+     "att": 231,
+     "cmp": 129,
+     "int": 5,
+     "pct": 0.558,
+     "yds": 1688,
+     "avg_a": 7.3,
+     "td": 15,
+     "long": 81,
+     "avg_g": 211.0
+    },
+    "returns": {
+     "pr": {
+      "no": 10,
+      "yds": 61,
+      "avg": 6.1,
+      "td": 0,
+      "long": 14
+     },
+     "kr": {
+      "no": 33,
+      "yds": 752,
+      "avg": 22.8,
+      "td": 0,
+      "long": 52
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 44,
+      "yds": 1766,
+      "avg": 40.1,
+      "long": 54,
+      "tb": 2,
+      "fc": 16,
+      "i20": 15,
+      "blk": 1
+     },
+     "fg": {
+      "fgm": 7,
+      "fga": 11,
+      "pct": 0.636,
+      "long": 48,
+      "blk": 0,
+      "pat_made": 32,
+      "pat_att": 32
+     }
+    },
+    "defense": {
+     "ua": 297,
+     "a": 194,
+     "tot": 491,
+     "tfl": 38,
+     "sacks": 15,
+     "int": 8,
+     "brup": 21,
+     "qbh": 28,
+     "fr": 5,
+     "ff": 2,
+     "blk": 0,
+     "saf": 2
+    },
+    "conversions": {
+     "third": {
+      "att": 111,
+      "conv": 45,
+      "pct": 0.405
+     },
+     "fourth": {
+      "att": 12,
+      "conv": 8,
+      "pct": 0.667
+     },
+     "red_zone": {
+      "att": 43,
+      "scores": 38,
+      "td": 32,
+      "fg": 6,
+      "pct": 0.884
+     }
+    },
+    "misc": {
+     "first_downs": 148,
+     "fd_rush": 64,
+     "fd_pass": 64,
+     "fd_pen": 20,
+     "fum": 11,
+     "fum_lost": 5,
+     "pen": 59,
+     "pen_yds": 542,
+     "top_avg": 1757
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 26,
+     "fg": 6,
+     "xpt": 22,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 198,
+     "avg_g": 24.8
+    },
+    "totals": {
+     "rush": 1255,
+     "pass": 1458,
+     "plays": 487,
+     "yds": 2713,
+     "avg_p": 5.6,
+     "td": 25,
+     "avg_g": 339.1
+    },
+    "rushing": {
+     "att": 277,
+     "yds": 1255,
+     "avg": 4.5,
+     "td": 12,
+     "long": 81,
+     "avg_g": 156.9
+    },
+    "passing": {
+     "att": 210,
+     "cmp": 118,
+     "int": 8,
+     "pct": 0.562,
+     "yds": 1458,
+     "avg_a": 6.9,
+     "td": 13,
+     "long": 70,
+     "avg_g": 182.2
+    },
+    "returns": {
+     "pr": {
+      "no": 10,
+      "yds": 149,
+      "avg": 14.9,
+      "td": 0,
+      "long": 39
+     },
+     "kr": {
+      "no": 28,
+      "yds": 586,
+      "avg": 20.9,
+      "td": 0,
+      "long": 42
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 47,
+      "yds": 1763,
+      "avg": 37.5,
+      "long": 54,
+      "tb": 3,
+      "fc": 11,
+      "i20": 17,
+      "blk": 2
+     },
+     "fg": {
+      "fgm": 6,
+      "fga": 8,
+      "pct": 0.75,
+      "long": 47,
+      "blk": 0,
+      "pat_made": 22,
+      "pat_att": 23
+     }
+    },
+    "defense": {
+     "ua": 320,
+     "a": 168,
+     "tot": 488,
+     "tfl": 39,
+     "sacks": 12,
+     "int": 5,
+     "brup": 28,
+     "qbh": 20,
+     "fr": 4,
+     "ff": 6,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 120,
+      "conv": 50,
+      "pct": 0.417
+     },
+     "fourth": {
+      "att": 10,
+      "conv": 4,
+      "pct": 0.4
+     },
+     "red_zone": {
+      "att": 34,
+      "scores": 29,
+      "td": 25,
+      "fg": 4,
+      "pct": 0.853
+     }
+    },
+    "misc": {
+     "first_downs": 115,
+     "fd_rush": 46,
+     "fd_pass": 58,
+     "fd_pen": 11,
+     "fum": 6,
+     "fum_lost": 5,
+     "pen": 53,
+     "pen_yds": 456,
+     "top_avg": 1788
+    }
+   },
+   "unattributed": {
+    "rushing_yds": -8,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swacmvsu",
+   "name": "Mississippi Valley State University",
+   "short": "MVSU",
+   "conference": "SWAC",
+   "division": "SWAC East",
+   "games": 8,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 19,
+     "fg": 7,
+     "xpt": 16,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 151,
+     "avg_g": 18.9
+    },
+    "totals": {
+     "rush": 1153,
+     "pass": 1251,
+     "plays": 474,
+     "yds": 2404,
+     "avg_p": 5.1,
+     "td": 19,
+     "avg_g": 300.5
+    },
+    "rushing": {
+     "att": 268,
+     "yds": 1153,
+     "avg": 4.3,
+     "td": 13,
+     "long": 76,
+     "avg_g": 144.1
+    },
+    "passing": {
+     "att": 206,
+     "cmp": 105,
+     "int": 9,
+     "pct": 0.51,
+     "yds": 1251,
+     "avg_a": 6.1,
+     "td": 6,
+     "long": 71,
+     "avg_g": 156.4
+    },
+    "returns": {
+     "pr": {
+      "no": 6,
+      "yds": 29,
+      "avg": 4.8,
+      "td": 0,
+      "long": 14
+     },
+     "kr": {
+      "no": 33,
+      "yds": 627,
+      "avg": 19.0,
+      "td": 0,
+      "long": 40
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 57,
+      "yds": 1980,
+      "avg": 34.7,
+      "long": 68,
+      "tb": 1,
+      "fc": 19,
+      "i20": 8,
+      "blk": 1
+     },
+     "fg": {
+      "fgm": 7,
+      "fga": 12,
+      "pct": 0.583,
+      "long": 46,
+      "blk": 1,
+      "pat_made": 16,
+      "pat_att": 19
+     }
+    },
+    "defense": {
+     "ua": 270,
+     "a": 197,
+     "tot": 467,
+     "tfl": 47,
+     "sacks": 19,
+     "int": 8,
+     "brup": 24,
+     "qbh": 16,
+     "fr": 7,
+     "ff": 7,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 119,
+      "conv": 38,
+      "pct": 0.319
+     },
+     "fourth": {
+      "att": 5,
+      "conv": 3,
+      "pct": 0.6
+     },
+     "red_zone": {
+      "att": 30,
+      "scores": 24,
+      "td": 19,
+      "fg": 5,
+      "pct": 0.8
+     }
+    },
+    "misc": {
+     "first_downs": 108,
+     "fd_rush": 43,
+     "fd_pass": 50,
+     "fd_pen": 15,
+     "fum": 7,
+     "fum_lost": 7,
+     "pen": 91,
+     "pen_yds": 781,
+     "top_avg": 1848
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 37,
+     "fg": 12,
+     "xpt": 35,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 293,
+     "avg_g": 36.6
+    },
+    "totals": {
+     "rush": 1462,
+     "pass": 1579,
+     "plays": 477,
+     "yds": 3041,
+     "avg_p": 6.4,
+     "td": 33,
+     "avg_g": 380.1
+    },
+    "rushing": {
+     "att": 262,
+     "yds": 1462,
+     "avg": 5.6,
+     "td": 20,
+     "long": 68,
+     "avg_g": 182.8
+    },
+    "passing": {
+     "att": 215,
+     "cmp": 126,
+     "int": 8,
+     "pct": 0.586,
+     "yds": 1579,
+     "avg_a": 7.3,
+     "td": 13,
+     "long": 81,
+     "avg_g": 197.4
+    },
+    "returns": {
+     "pr": {
+      "no": 14,
+      "yds": 237,
+      "avg": 16.9,
+      "td": 0,
+      "long": 82
+     },
+     "kr": {
+      "no": 14,
+      "yds": 419,
+      "avg": 29.9,
+      "td": 1,
+      "long": 98
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 39,
+      "yds": 1603,
+      "avg": 41.1,
+      "long": 62,
+      "tb": 2,
+      "fc": 15,
+      "i20": 11,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 12,
+      "fga": 13,
+      "pct": 0.923,
+      "long": 46,
+      "blk": 0,
+      "pat_made": 35,
+      "pat_att": 36
+     }
+    },
+    "defense": {
+     "ua": 287,
+     "a": 173,
+     "tot": 460,
+     "tfl": 60,
+     "sacks": 23,
+     "int": 9,
+     "brup": 18,
+     "qbh": 18,
+     "fr": 7,
+     "ff": 2,
+     "blk": 2,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 95,
+      "conv": 34,
+      "pct": 0.358
+     },
+     "fourth": {
+      "att": 8,
+      "conv": 5,
+      "pct": 0.625
+     },
+     "red_zone": {
+      "att": 48,
+      "scores": 42,
+      "td": 34,
+      "fg": 8,
+      "pct": 0.875
+     }
+    },
+    "misc": {
+     "first_downs": 137,
+     "fd_rush": 63,
+     "fd_pass": 52,
+     "fd_pen": 22,
+     "fum": 9,
+     "fum_lost": 7,
+     "pen": 68,
+     "pen_yds": 635,
+     "top_avg": 1691
+    }
+   },
+   "unattributed": {
+    "rushing_yds": 6,
+    "passing_yds": 20,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swacpvamu",
+   "name": "Prairie View A&M University",
+   "short": "PVAMU",
+   "conference": "SWAC",
+   "division": "SWAC West",
+   "games": 8,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 31,
+     "fg": 9,
+     "xpt": 31,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 244,
+     "avg_g": 30.5
+    },
+    "totals": {
+     "rush": 1482,
+     "pass": 1460,
+     "plays": 498,
+     "yds": 2942,
+     "avg_p": 5.9,
+     "td": 29,
+     "avg_g": 367.8
+    },
+    "rushing": {
+     "att": 273,
+     "yds": 1482,
+     "avg": 5.4,
+     "td": 15,
+     "long": 54,
+     "avg_g": 185.2
+    },
+    "passing": {
+     "att": 225,
+     "cmp": 165,
+     "int": 7,
+     "pct": 0.733,
+     "yds": 1460,
+     "avg_a": 6.5,
+     "td": 14,
+     "long": 48,
+     "avg_g": 182.5
+    },
+    "returns": {
+     "pr": {
+      "no": 7,
+      "yds": 155,
+      "avg": 22.1,
+      "td": 0,
+      "long": 82
+     },
+     "kr": {
+      "no": 21,
+      "yds": 390,
+      "avg": 18.6,
+      "td": 1,
+      "long": 90
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 33,
+      "yds": 1306,
+      "avg": 39.6,
+      "long": 53,
+      "tb": 4,
+      "fc": 11,
+      "i20": 9,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 9,
+      "fga": 10,
+      "pct": 0.9,
+      "long": 44,
+      "blk": 0,
+      "pat_made": 31,
+      "pat_att": 31
+     }
+    },
+    "defense": {
+     "ua": 213,
+     "a": 310,
+     "tot": 523,
+     "tfl": 44,
+     "sacks": 13,
+     "int": 4,
+     "brup": 43,
+     "qbh": 34,
+     "fr": 5,
+     "ff": 1,
+     "blk": 1,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 109,
+      "conv": 49,
+      "pct": 0.45
+     },
+     "fourth": {
+      "att": 11,
+      "conv": 7,
+      "pct": 0.636
+     },
+     "red_zone": {
+      "att": 39,
+      "scores": 36,
+      "td": 29,
+      "fg": 7,
+      "pct": 0.923
+     }
+    },
+    "misc": {
+     "first_downs": 145,
+     "fd_rush": 75,
+     "fd_pass": 53,
+     "fd_pen": 17,
+     "fum": 7,
+     "fum_lost": 3,
+     "pen": 64,
+     "pen_yds": 617,
+     "top_avg": 1805
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 20,
+     "fg": 4,
+     "xpt": 20,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 152,
+     "avg_g": 19.0
+    },
+    "totals": {
+     "rush": 1184,
+     "pass": 1439,
+     "plays": 479,
+     "yds": 2623,
+     "avg_p": 5.5,
+     "td": 19,
+     "avg_g": 327.9
+    },
+    "rushing": {
+     "att": 259,
+     "yds": 1184,
+     "avg": 4.6,
+     "td": 8,
+     "long": 62,
+     "avg_g": 148.0
+    },
+    "passing": {
+     "att": 220,
+     "cmp": 111,
+     "int": 4,
+     "pct": 0.505,
+     "yds": 1439,
+     "avg_a": 6.5,
+     "td": 11,
+     "long": 69,
+     "avg_g": 179.9
+    },
+    "returns": {
+     "pr": {
+      "no": 7,
+      "yds": 4,
+      "avg": 0.6,
+      "td": 0,
+      "long": 18
+     },
+     "kr": {
+      "no": 24,
+      "yds": 402,
+      "avg": 16.8,
+      "td": 0,
+      "long": 83
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 41,
+      "yds": 1410,
+      "avg": 34.4,
+      "long": 68,
+      "tb": 1,
+      "fc": 14,
+      "i20": 9,
+      "blk": 1
+     },
+     "fg": {
+      "fgm": 4,
+      "fga": 9,
+      "pct": 0.444,
+      "long": 49,
+      "blk": 1,
+      "pat_made": 20,
+      "pat_att": 20
+     }
+    },
+    "defense": {
+     "ua": 262,
+     "a": 328,
+     "tot": 590,
+     "tfl": 43,
+     "sacks": 13,
+     "int": 7,
+     "brup": 14,
+     "qbh": 11,
+     "fr": 3,
+     "ff": 2,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 113,
+      "conv": 44,
+      "pct": 0.389
+     },
+     "fourth": {
+      "att": 13,
+      "conv": 3,
+      "pct": 0.231
+     },
+     "red_zone": {
+      "att": 27,
+      "scores": 21,
+      "td": 19,
+      "fg": 2,
+      "pct": 0.778
+     }
+    },
+    "misc": {
+     "first_downs": 121,
+     "fd_rush": 57,
+     "fd_pass": 46,
+     "fd_pen": 18,
+     "fum": 5,
+     "fum_lost": 5,
+     "pen": 70,
+     "pen_yds": 530,
+     "top_avg": 1708
+    }
+   },
+   "unattributed": {
+    "rushing_yds": 0,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swacsu",
+   "name": "Southern University and A&M College",
+   "short": "SOU",
+   "conference": "SWAC",
+   "division": "SWAC West",
+   "games": 9,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 34,
+     "fg": 5,
+     "xpt": 31,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 252,
+     "avg_g": 28.0
+    },
+    "totals": {
+     "rush": 2187,
+     "pass": 1475,
+     "plays": 594,
+     "yds": 3662,
+     "avg_p": 6.2,
+     "td": 32,
+     "avg_g": 406.9
+    },
+    "rushing": {
+     "att": 398,
+     "yds": 2187,
+     "avg": 5.5,
+     "td": 20,
+     "long": 70,
+     "avg_g": 243.0
+    },
+    "passing": {
+     "att": 196,
+     "cmp": 116,
+     "int": 2,
+     "pct": 0.592,
+     "yds": 1475,
+     "avg_a": 7.5,
+     "td": 12,
+     "long": 69,
+     "avg_g": 163.9
+    },
+    "returns": {
+     "pr": {
+      "no": 7,
+      "yds": 21,
+      "avg": 3.0,
+      "td": 0,
+      "long": 12
+     },
+     "kr": {
+      "no": 33,
+      "yds": 560,
+      "avg": 17.0,
+      "td": 0,
+      "long": 31
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 34,
+      "yds": 1172,
+      "avg": 34.5,
+      "long": 47,
+      "tb": 1,
+      "fc": 7,
+      "i20": 13,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 5,
+      "fga": 8,
+      "pct": 0.625,
+      "long": 42,
+      "blk": 1,
+      "pat_made": 31,
+      "pat_att": 33
+     }
+    },
+    "defense": {
+     "ua": 297,
+     "a": 210,
+     "tot": 507,
+     "tfl": 40,
+     "sacks": 17,
+     "int": 8,
+     "brup": 20,
+     "qbh": 14,
+     "fr": 2,
+     "ff": 3,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 139,
+      "conv": 74,
+      "pct": 0.532
+     },
+     "fourth": {
+      "att": 16,
+      "conv": 6,
+      "pct": 0.375
+     },
+     "red_zone": {
+      "att": 43,
+      "scores": 36,
+      "td": 32,
+      "fg": 4,
+      "pct": 0.837
+     }
+    },
+    "misc": {
+     "first_downs": 166,
+     "fd_rush": 88,
+     "fd_pass": 63,
+     "fd_pen": 15,
+     "fum": 6,
+     "fum_lost": 3,
+     "pen": 67,
+     "pen_yds": 519,
+     "top_avg": 2034
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 30,
+     "fg": 8,
+     "xpt": 28,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 232,
+     "avg_g": 25.8
+    },
+    "totals": {
+     "rush": 1699,
+     "pass": 1611,
+     "plays": 499,
+     "yds": 3310,
+     "avg_p": 6.6,
+     "td": 29,
+     "avg_g": 367.8
+    },
+    "rushing": {
+     "att": 272,
+     "yds": 1699,
+     "avg": 6.2,
+     "td": 14,
+     "long": 66,
+     "avg_g": 188.8
+    },
+    "passing": {
+     "att": 227,
+     "cmp": 132,
+     "int": 8,
+     "pct": 0.581,
+     "yds": 1611,
+     "avg_a": 7.1,
+     "td": 15,
+     "long": 88,
+     "avg_g": 179.0
+    },
+    "returns": {
+     "pr": {
+      "no": 4,
+      "yds": 119,
+      "avg": 29.8,
+      "td": 0,
+      "long": 53
+     },
+     "kr": {
+      "no": 35,
+      "yds": 803,
+      "avg": 22.9,
+      "td": 1,
+      "long": 91
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 34,
+      "yds": 1327,
+      "avg": 39.0,
+      "long": 58,
+      "tb": 1,
+      "fc": 14,
+      "i20": 12,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 8,
+      "fga": 10,
+      "pct": 0.8,
+      "long": 46,
+      "blk": 0,
+      "pat_made": 28,
+      "pat_att": 29
+     }
+    },
+    "defense": {
+     "ua": 367,
+     "a": 272,
+     "tot": 639,
+     "tfl": 43,
+     "sacks": 11,
+     "int": 2,
+     "brup": 15,
+     "qbh": 18,
+     "fr": 3,
+     "ff": 4,
+     "blk": 1,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 98,
+      "conv": 31,
+      "pct": 0.316
+     },
+     "fourth": {
+      "att": 20,
+      "conv": 10,
+      "pct": 0.5
+     },
+     "red_zone": {
+      "att": 41,
+      "scores": 34,
+      "td": 29,
+      "fg": 5,
+      "pct": 0.829
+     }
+    },
+    "misc": {
+     "first_downs": 141,
+     "fd_rush": 75,
+     "fd_pass": 52,
+     "fd_pen": 14,
+     "fum": 6,
+     "fum_lost": 2,
+     "pen": 62,
+     "pen_yds": 560,
+     "top_avg": 1516
+    }
+   },
+   "unattributed": {
+    "rushing_yds": 0,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swactsu",
+   "name": "Texas Southern University",
+   "short": "TXSO",
+   "conference": "SWAC",
+   "division": "SWAC West",
+   "games": 9,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 29,
+     "fg": 10,
+     "xpt": 25,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 231,
+     "avg_g": 25.7
+    },
+    "totals": {
+     "rush": 2136,
+     "pass": 1254,
+     "plays": 514,
+     "yds": 3390,
+     "avg_p": 6.6,
+     "td": 28,
+     "avg_g": 376.7
+    },
+    "rushing": {
+     "att": 329,
+     "yds": 2136,
+     "avg": 6.5,
+     "td": 18,
+     "long": 86,
+     "avg_g": 237.3
+    },
+    "passing": {
+     "att": 185,
+     "cmp": 91,
+     "int": 5,
+     "pct": 0.492,
+     "yds": 1254,
+     "avg_a": 6.8,
+     "td": 10,
+     "long": 54,
+     "avg_g": 139.3
+    },
+    "returns": {
+     "pr": {
+      "no": 6,
+      "yds": 9,
+      "avg": 1.5,
+      "td": 0,
+      "long": 4
+     },
+     "kr": {
+      "no": 40,
+      "yds": 739,
+      "avg": 18.5,
+      "td": 0,
+      "long": 54
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 41,
+      "yds": 1545,
+      "avg": 37.7,
+      "long": 53,
+      "tb": 0,
+      "fc": 13,
+      "i20": 11,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 10,
+      "fga": 14,
+      "pct": 0.714,
+      "long": 49,
+      "blk": 3,
+      "pat_made": 25,
+      "pat_att": 26
+     }
+    },
+    "defense": {
+     "ua": 298,
+     "a": 316,
+     "tot": 614,
+     "tfl": 45,
+     "sacks": 17,
+     "int": 3,
+     "brup": 23,
+     "qbh": 11,
+     "fr": 1,
+     "ff": 0,
+     "blk": 2,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 119,
+      "conv": 44,
+      "pct": 0.37
+     },
+     "fourth": {
+      "att": 14,
+      "conv": 9,
+      "pct": 0.643
+     },
+     "red_zone": {
+      "att": 40,
+      "scores": 32,
+      "td": 28,
+      "fg": 4,
+      "pct": 0.8
+     }
+    },
+    "misc": {
+     "first_downs": 137,
+     "fd_rush": 85,
+     "fd_pass": 35,
+     "fd_pen": 17,
+     "fum": 10,
+     "fum_lost": 10,
+     "pen": 81,
+     "pen_yds": 693,
+     "top_avg": 1773
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 42,
+     "fg": 8,
+     "xpt": 39,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 315,
+     "avg_g": 35.0
+    },
+    "totals": {
+     "rush": 1848,
+     "pass": 1906,
+     "plays": 577,
+     "yds": 3754,
+     "avg_p": 6.5,
+     "td": 40,
+     "avg_g": 417.1
+    },
+    "rushing": {
+     "att": 329,
+     "yds": 1848,
+     "avg": 5.6,
+     "td": 21,
+     "long": 76,
+     "avg_g": 205.3
+    },
+    "passing": {
+     "att": 248,
+     "cmp": 149,
+     "int": 3,
+     "pct": 0.601,
+     "yds": 1906,
+     "avg_a": 7.7,
+     "td": 19,
+     "long": 76,
+     "avg_g": 211.8
+    },
+    "returns": {
+     "pr": {
+      "no": 13,
+      "yds": 103,
+      "avg": 7.9,
+      "td": 0,
+      "long": 19
+     },
+     "kr": {
+      "no": 22,
+      "yds": 438,
+      "avg": 19.9,
+      "td": 1,
+      "long": 90
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 40,
+      "yds": 1369,
+      "avg": 34.2,
+      "long": 55,
+      "tb": 1,
+      "fc": 9,
+      "i20": 16,
+      "blk": 2
+     },
+     "fg": {
+      "fgm": 8,
+      "fga": 10,
+      "pct": 0.8,
+      "long": 41,
+      "blk": 1,
+      "pat_made": 39,
+      "pat_att": 41
+     }
+    },
+    "defense": {
+     "ua": 283,
+     "a": 296,
+     "tot": 579,
+     "tfl": 55,
+     "sacks": 27,
+     "int": 5,
+     "brup": 33,
+     "qbh": 15,
+     "fr": 10,
+     "ff": 5,
+     "blk": 4,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 121,
+      "conv": 53,
+      "pct": 0.438
+     },
+     "fourth": {
+      "att": 12,
+      "conv": 7,
+      "pct": 0.583
+     },
+     "red_zone": {
+      "att": 52,
+      "scores": 48,
+      "td": 40,
+      "fg": 8,
+      "pct": 0.923
+     }
+    },
+    "misc": {
+     "first_downs": 174,
+     "fd_rush": 89,
+     "fd_pass": 65,
+     "fd_pen": 20,
+     "fum": 3,
+     "fum_lost": 1,
+     "pen": 66,
+     "pen_yds": 608,
+     "top_avg": 1778
+    }
+   },
+   "unattributed": {
+    "rushing_yds": -1,
+    "passing_yds": 0,
+    "receiving_yds": 0
+   }
+  },
+  {
+   "team_id": "swacuapb",
+   "name": "University of Arkansas at Pine Bluff",
+   "short": "UAPB",
+   "conference": "SWAC",
+   "division": "SWAC West",
+   "games": 8,
+   "tier": "league",
+   "offense": {
+    "scoring": {
+     "td": 38,
+     "fg": 8,
+     "xpt": 36,
+     "two_pt": 0,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 288,
+     "avg_g": 36.0
+    },
+    "totals": {
+     "rush": 1785,
+     "pass": 1464,
+     "plays": 457,
+     "yds": 3249,
+     "avg_p": 7.1,
+     "td": 33,
+     "avg_g": 406.1
+    },
+    "rushing": {
+     "att": 265,
+     "yds": 1785,
+     "avg": 6.7,
+     "td": 16,
+     "long": 87,
+     "avg_g": 223.1
+    },
+    "passing": {
+     "att": 192,
+     "cmp": 106,
+     "int": 5,
+     "pct": 0.552,
+     "yds": 1464,
+     "avg_a": 7.6,
+     "td": 17,
+     "long": 82,
+     "avg_g": 183.0
+    },
+    "returns": {
+     "pr": {
+      "no": 8,
+      "yds": 95,
+      "avg": 11.9,
+      "td": 1,
+      "long": 76
+     },
+     "kr": {
+      "no": 24,
+      "yds": 653,
+      "avg": 27.2,
+      "td": 0,
+      "long": 87
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 30,
+      "yds": 1097,
+      "avg": 36.6,
+      "long": 50,
+      "tb": 3,
+      "fc": 11,
+      "i20": 7,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 8,
+      "fga": 10,
+      "pct": 0.8,
+      "long": 39,
+      "blk": 0,
+      "pat_made": 36,
+      "pat_att": 36
+     }
+    },
+    "defense": {
+     "ua": 307,
+     "a": 262,
+     "tot": 569,
+     "tfl": 53,
+     "sacks": 17,
+     "int": 11,
+     "brup": 17,
+     "qbh": 17,
+     "fr": 0,
+     "ff": 1,
+     "blk": 3,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 94,
+      "conv": 41,
+      "pct": 0.436
+     },
+     "fourth": {
+      "att": 11,
+      "conv": 4,
+      "pct": 0.364
+     },
+     "red_zone": {
+      "att": 45,
+      "scores": 40,
+      "td": 33,
+      "fg": 7,
+      "pct": 0.889
+     }
+    },
+    "misc": {
+     "first_downs": 127,
+     "fd_rush": 67,
+     "fd_pass": 46,
+     "fd_pen": 14,
+     "fum": 4,
+     "fum_lost": 3,
+     "pen": 46,
+     "pen_yds": 342,
+     "top_avg": 1657
+    }
+   },
+   "defense": {
+    "scoring": {
+     "td": 24,
+     "fg": 11,
+     "xpt": 16,
+     "two_pt": 1,
+     "def_xp": 0,
+     "saf": 0,
+     "pts": 195,
+     "avg_g": 24.4
+    },
+    "totals": {
+     "rush": 1475,
+     "pass": 1715,
+     "plays": 538,
+     "yds": 3190,
+     "avg_p": 5.9,
+     "td": 23,
+     "avg_g": 398.8
+    },
+    "rushing": {
+     "att": 289,
+     "yds": 1475,
+     "avg": 5.1,
+     "td": 13,
+     "long": 58,
+     "avg_g": 184.4
+    },
+    "passing": {
+     "att": 249,
+     "cmp": 156,
+     "int": 11,
+     "pct": 0.627,
+     "yds": 1715,
+     "avg_a": 6.9,
+     "td": 10,
+     "long": 78,
+     "avg_g": 214.4
+    },
+    "returns": {
+     "pr": {
+      "no": 7,
+      "yds": 106,
+      "avg": 15.1,
+      "td": 0,
+      "long": 45
+     },
+     "kr": {
+      "no": 31,
+      "yds": 621,
+      "avg": 20.0,
+      "td": 1,
+      "long": 73
+     }
+    },
+    "kicking": {
+     "punting": {
+      "no": 37,
+      "yds": 1420,
+      "avg": 38.4,
+      "long": 51,
+      "tb": 3,
+      "fc": 8,
+      "i20": 8,
+      "blk": 0
+     },
+     "fg": {
+      "fgm": 11,
+      "fga": 16,
+      "pct": 0.688,
+      "long": 49,
+      "blk": 2,
+      "pat_made": 16,
+      "pat_att": 22
+     }
+    },
+    "defense": {
+     "ua": 246,
+     "a": 224,
+     "tot": 470,
+     "tfl": 34,
+     "sacks": 15,
+     "int": 5,
+     "brup": 24,
+     "qbh": 8,
+     "fr": 3,
+     "ff": 1,
+     "blk": 0,
+     "saf": 0
+    },
+    "conversions": {
+     "third": {
+      "att": 122,
+      "conv": 48,
+      "pct": 0.393
+     },
+     "fourth": {
+      "att": 17,
+      "conv": 8,
+      "pct": 0.471
+     },
+     "red_zone": {
+      "att": 38,
+      "scores": 30,
+      "td": 23,
+      "fg": 7,
+      "pct": 0.789
+     }
+    },
+    "misc": {
+     "first_downs": 150,
+     "fd_rush": 72,
+     "fd_pass": 70,
+     "fd_pen": 8,
+     "fum": 5,
+     "fum_lost": 1,
+     "pen": 57,
+     "pen_yds": 487,
+     "top_avg": 1899
+    }
+   },
+   "unattributed": {
+    "rushing_yds": 0,
+    "passing_yds": 0,
+    "receiving_yds": 6
+   }
+  }
+ ]
+}

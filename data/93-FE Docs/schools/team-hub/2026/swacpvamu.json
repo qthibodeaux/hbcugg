@@ -1,0 +1,493 @@
+{
+  "team_id": "swacpvamu",
+  "season": 2026,
+  "season_state": "in_progress",
+  "as_of_week": 13,
+  "generated_at": "2026-11-29T05:17:24-06:00",
+  "header": {
+    "conference": "SWAC",
+    "division": "West",
+    "division_label": "SWAC WEST",
+    "season": 2026,
+    "team_abbreviation": "PVAMU",
+    "school_name": "Prairie View A&M University",
+    "avg_par": 5.5,
+    "roster_count": 110,
+    "transfer_count": 61,
+    "transfer_rate": 55.5,
+    "upperclass_pct": 66.4
+  },
+  "conference_record": {
+    "conference_label": "6-2",
+    "conference_wins": 6,
+    "conference_losses": 2,
+    "overall_label": "7-5",
+    "overall_wins": 7,
+    "overall_losses": 5,
+    "overall_ties": 0,
+    "division_rank": "1st - SWAC West",
+    "last_5": [
+      {
+        "week": 7,
+        "result": "W",
+        "home_away": "home",
+        "opponent_id": "swacalc",
+        "opponent_short": "ALCN",
+        "score_team": 41,
+        "score_opponent": 38,
+        "score": "W 41-38",
+        "game_path_id": "alcpvamu26"
+      },
+      {
+        "week": 8,
+        "result": "W",
+        "home_away": "away",
+        "opponent_id": null,
+        "opponent_short": "ETAMU",
+        "score_team": 30,
+        "score_opponent": 19,
+        "score": "W 30-19",
+        "game_path_id": null
+      },
+      {
+        "week": 10,
+        "result": "W",
+        "home_away": "home",
+        "opponent_id": "swacaamu",
+        "opponent_short": "AAMU",
+        "score_team": 31,
+        "score_opponent": 10,
+        "score": "W 31-10",
+        "game_path_id": "aamupvamu26"
+      },
+      {
+        "week": 11,
+        "result": "W",
+        "home_away": "away",
+        "opponent_id": "swacuapb",
+        "opponent_short": "UAPB",
+        "score_team": 13,
+        "score_opponent": 10,
+        "score": "W 13-10",
+        "game_path_id": "pvamuuapb26"
+      },
+      {
+        "week": 12,
+        "result": "W",
+        "home_away": "away",
+        "opponent_id": "swacasu",
+        "opponent_short": "ALST",
+        "score_team": 45,
+        "score_opponent": 10,
+        "score": "W 45-10",
+        "game_path_id": "pvamuasu26"
+      }
+    ]
+  },
+  "previous_game": {
+    "game_id": "PVAMUASU21112026",
+    "game_path_id": "pvamuasu26",
+    "week": 12,
+    "date": "2026-11-21",
+    "opponent_id": "swacasu",
+    "opponent_name": "Bama State",
+    "result": "W",
+    "score_team": 45,
+    "score_opponent": 10,
+    "score": "W 45-10",
+    "venue": {
+      "stadium_name": "ASU Stadium",
+      "venue_label": "ASU Stadium",
+      "city": "Montgomery",
+      "neutral_site_name": null
+    },
+    "tag": "",
+    "headline": "W 45-10 vs ALST",
+    "is_rivalry": false,
+    "is_homecoming": false,
+    "is_conference_championship": false,
+    "is_celebration_bowl": false,
+    "win_probability": 0.5263
+  },
+  "next_game": {
+    "game_id": "2026-12-05_swacaamu_at_swacpvamu",
+    "preview_path_id": "2026-12-05_swacaamu_at_swacpvamu",
+    "date": "2026-12-05",
+    "kickoff": "13:00",
+    "opponent_id": "swacaamu",
+    "opponent_name": "AAMU",
+    "opponent_short_name": "AAMU",
+    "opponent_mascot": "Bulldogs",
+    "opponent_logo": null,
+    "home_away": "home",
+    "venue": {
+      "stadium_name": "Panther Stadium at Blackshear Field",
+      "venue_label": "SWAC Football Championship",
+      "city": "Prairie View",
+      "neutral_site_name": null
+    },
+    "broadcast": null,
+    "tag": "Conference Championship",
+    "headline": "Hosts AAMU at SWAC Football Championship",
+    "is_rivalry": false,
+    "is_homecoming": false,
+    "is_conference_championship": true,
+    "is_celebration_bowl": false,
+    "win_probability": 0.5419
+  },
+  "season_summary": null,
+  "coach_carousel": [
+    {
+      "coach_id": "PERS_00012482",
+      "name": "Tremaine Jackson",
+      "role": "Head Coach",
+      "role_title": "Head Football Coach",
+      "role_group": "head_coach",
+      "image_url": "https://pvpanthers.com/images/2026/10/28/Tremaine_Jackson-_HC__2_.jpg",
+      "tenure_year": 2,
+      "metric": {
+        "key": "net_epa_yoy",
+        "label": "NET EPA YoY",
+        "value": -0.1259,
+        "display": "-0.13",
+        "scope": "vs 2025",
+        "higher_is_better": true,
+        "is_improvement": false,
+        "direction": "down"
+      }
+    },
+    {
+      "coach_id": "PERS_00012488",
+      "name": "Clifford Fedd",
+      "role": "Offensive Coordinator",
+      "role_title": "Offensive Coordinator",
+      "role_group": "coordinator",
+      "image_url": null,
+      "tenure_year": 2,
+      "metric": {
+        "key": "off_epa_yoy",
+        "label": "OFF EPA YoY",
+        "value": -0.0699,
+        "display": "-0.07",
+        "scope": "vs 2025",
+        "higher_is_better": true,
+        "is_improvement": false,
+        "direction": "down"
+      }
+    },
+    {
+      "coach_id": "PERS_00012484",
+      "name": "Brandon Andersen",
+      "role": "Defensive Coordinator",
+      "role_title": "Defensive Coordinator",
+      "role_group": "coordinator",
+      "image_url": "https://pvpanthers.com/images/2026/4/21/28_Brandon_Anderson.jpg",
+      "tenure_year": 2,
+      "metric": {
+        "key": "def_epa_yoy",
+        "label": "DEF EPA YoY",
+        "value": -0.0559,
+        "display": "-0.06",
+        "scope": "vs 2025",
+        "higher_is_better": true,
+        "is_improvement": false,
+        "direction": "down"
+      }
+    }
+  ],
+  "unit_carousel": {
+    "scope": "conference",
+    "scope_total": 18,
+    "available_units": [
+      "passing",
+      "rushing",
+      "defensive_havoc",
+      "efficiency",
+      "special_teams"
+    ],
+    "slides": [
+      {
+        "unit": "passing",
+        "label": "Passing Production",
+        "metrics": [
+          {
+            "key": "completion_pct",
+            "label": "COMP %",
+            "value": 73.3,
+            "display": "73.3%",
+            "rank": 1,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "pass_yards_per_game",
+            "label": "PASS YDS/GM",
+            "value": 182.5,
+            "display": "182.5",
+            "rank": 9,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "pass_touchdowns_per_game",
+            "label": "PASS TD/GM",
+            "value": 1.75,
+            "display": "1.75",
+            "rank": 7,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "interceptions_per_game",
+            "label": "INT/GM",
+            "value": 0.875,
+            "display": "0.88",
+            "rank": 13,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          }
+        ]
+      },
+      {
+        "unit": "rushing",
+        "label": "Rushing Production",
+        "metrics": [
+          {
+            "key": "rush_yards_per_game",
+            "label": "RUSH YDS/GM",
+            "value": 185.2,
+            "display": "185.2",
+            "rank": 9,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "rush_touchdowns_per_game",
+            "label": "RUSH TD/GM",
+            "value": 1.875,
+            "display": "1.88",
+            "rank": 10,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "stuff_rate",
+            "label": "STUFF RATE",
+            "value": 24.18,
+            "display": "24.2%",
+            "rank": 14,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          },
+          {
+            "key": "power_success_rate",
+            "label": "POWER SUCC %",
+            "value": 72.92,
+            "display": "72.9%",
+            "rank": 4,
+            "tied": true,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "defensive_havoc",
+        "label": "Defensive Havoc",
+        "metrics": [
+          {
+            "key": "havoc_rate_forced",
+            "label": "HAVOC FORCED",
+            "value": 18.85,
+            "display": "18.9%",
+            "rank": 5,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "havoc_rate_allowed",
+            "label": "HAVOC ALLOWED",
+            "value": 13.46,
+            "display": "13.5%",
+            "rank": 5,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          },
+          {
+            "key": "sacks_per_game",
+            "label": "SACKS/GM",
+            "value": 1.625,
+            "display": "1.62",
+            "rank": 15,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "turnovers_forced_per_game",
+            "label": "TO FORCED/GM",
+            "value": 1.125,
+            "display": "1.12",
+            "rank": 13,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "efficiency",
+        "label": "Offensive Efficiency",
+        "metrics": [
+          {
+            "key": "success_rate",
+            "label": "SUCCESS RATE",
+            "value": 44.95,
+            "display": "45.0%",
+            "rank": 5,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "epa_per_play",
+            "label": "EPA/PLAY",
+            "value": 0.0304,
+            "display": "+0.03",
+            "rank": 9,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "third_down_conversion_rate",
+            "label": "3RD DOWN %",
+            "value": 45.0,
+            "display": "45.0%",
+            "rank": 3,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "red_zone_td_rate",
+            "label": "RZ TD %",
+            "value": 72.7,
+            "display": "72.7%",
+            "rank": 6,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "special_teams",
+        "label": "Special Teams",
+        "metrics": [
+          {
+            "key": "field_goal_pct",
+            "label": "FG %",
+            "value": 90.0,
+            "display": "90.0%",
+            "rank": 3,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "punt_avg_gross",
+            "label": "PUNT AVG",
+            "value": 39.6,
+            "display": "39.6",
+            "rank": 6,
+            "tied": true,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "kickoff_touchback_rate",
+            "label": "TOUCHBACK %",
+            "value": 37.0,
+            "display": "37.0%",
+            "rank": 3,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "kickoff_return_avg",
+            "label": "KO RET AVG",
+            "value": 18.6,
+            "display": "18.6",
+            "rank": 14,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      }
+    ]
+  },
+  "top_stat": {
+    "unit": "passing",
+    "key": "completion_pct",
+    "label": "COMP %",
+    "value": 73.3,
+    "display": "73.3%",
+    "rank": 1,
+    "total": 18,
+    "sentence": "Completion percentage"
+  },
+  "star_impact": {
+    "person_id": "PERS_00012215",
+    "full_name": "Tevin Carter",
+    "last_name": "Carter",
+    "position": "QB",
+    "class_year": "Sr.",
+    "image_url": "https://pvpanthers.com/images/2026/4/21/11_Tevin_Carter.jpg",
+    "from_game": {
+      "game_id": "PVAMUASU21112026",
+      "game_path_id": "pvamuasu26",
+      "week": 12,
+      "opponent_name": "Bama State",
+      "result": "W",
+      "score": "W 45-10"
+    },
+    "game_par": 9.57,
+    "season_par": 88.09,
+    "par_per_game": 11.01,
+    "stat_line": [
+      {
+        "label": "CMP/ATT",
+        "value": "11/13"
+      },
+      {
+        "label": "PASS YDS",
+        "value": "68"
+      },
+      {
+        "label": "PASS TD",
+        "value": "0"
+      },
+      {
+        "label": "RUSH",
+        "value": "6-29"
+      },
+      {
+        "label": "RUSH TD",
+        "value": "3"
+      }
+    ],
+    "profile_url": "/player/PERS_00012215"
+  }
+}

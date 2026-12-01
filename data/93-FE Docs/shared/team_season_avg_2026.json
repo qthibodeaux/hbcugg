@@ -1,0 +1,709 @@
+{
+  "season": 2026,
+  "generated_at": "2026-11-29T11:20:13.577516+00:00",
+  "teams": {
+    "swacalc": {
+      "rushing": {
+        "stopRate": 0.297,
+        "stuffRate": 0.1729,
+        "tflRate": 0.0827,
+        "powerStopRate": 0.1333,
+        "successRate": 0.5338,
+        "opportunityRate": 0.5113,
+        "yardsPerCarry": 6.0,
+        "lineYardsPerRush": 3.3402,
+        "highlightYardsPerRush": 2.6372,
+        "highlightYardsPerOpportunity": 5.1578
+      },
+      "passing": {
+        "pressureRate": 0.1032,
+        "explosiveRate": 0.2206,
+        "completionRate": 0.6481,
+        "ypa": 10.4444
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1373,
+        "explosivePreventionRate": 0.8534,
+        "havocRateForced": 0.1373,
+        "sackRateForced": 0.0315,
+        "yardsPerPlayAllowed": 6.4787,
+        "bendDontBreakIndex": 11.49,
+        "tflRateForced": 0.0557,
+        "passDefendedRateForced": 0.0427
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 5.5,
+        "lineYardsPerRushAllowed": 3.0571,
+        "successRateAllowed": 0.473,
+        "opportunityRateAllowed": 0.4831,
+        "highlightYardsPerRushAllowed": 2.4598,
+        "highlightYardsPerOpportunityAllowed": 5.0917,
+        "stuffRateAllowed": 0.2128
+      }
+    },
+    "swacaamu": {
+      "rushing": {
+        "stopRate": 0.2626,
+        "stuffRate": 0.165,
+        "tflRate": 0.0943,
+        "powerStopRate": 0.2381,
+        "successRate": 0.5118,
+        "opportunityRate": 0.532,
+        "yardsPerCarry": 6.6,
+        "lineYardsPerRush": 3.4017,
+        "highlightYardsPerRush": 3.1505,
+        "highlightYardsPerOpportunity": 5.922
+      },
+      "passing": {
+        "pressureRate": 0.0856,
+        "explosiveRate": 0.1438,
+        "completionRate": 0.5645,
+        "ypa": 7.3484
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1863,
+        "explosivePreventionRate": 0.8923,
+        "havocRateForced": 0.1863,
+        "sackRateForced": 0.0359,
+        "yardsPerPlayAllowed": 4.7094,
+        "bendDontBreakIndex": 13.31,
+        "tflRateForced": 0.0786,
+        "passDefendedRateForced": 0.0667
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 4.1,
+        "lineYardsPerRushAllowed": 2.5475,
+        "successRateAllowed": 0.3625,
+        "opportunityRateAllowed": 0.4437,
+        "highlightYardsPerRushAllowed": 1.5837,
+        "highlightYardsPerOpportunityAllowed": 3.5693,
+        "stuffRateAllowed": 0.2125
+      }
+    },
+    "swacasu": {
+      "rushing": {
+        "stopRate": 0.2994,
+        "stuffRate": 0.1847,
+        "tflRate": 0.1019,
+        "powerStopRate": 0.4,
+        "successRate": 0.4268,
+        "opportunityRate": 0.4841,
+        "yardsPerCarry": 4.9,
+        "lineYardsPerRush": 3.086,
+        "highlightYardsPerRush": 1.7962,
+        "highlightYardsPerOpportunity": 3.7104
+      },
+      "passing": {
+        "pressureRate": 0.1343,
+        "explosiveRate": 0.1194,
+        "completionRate": 0.6387,
+        "ypa": 6.7801
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1625,
+        "explosivePreventionRate": 0.8728,
+        "havocRateForced": 0.1625,
+        "sackRateForced": 0.0247,
+        "yardsPerPlayAllowed": 5.6661,
+        "bendDontBreakIndex": 15.2,
+        "tflRateForced": 0.0742,
+        "passDefendedRateForced": 0.0601
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 5.3,
+        "lineYardsPerRushAllowed": 2.8063,
+        "successRateAllowed": 0.3899,
+        "opportunityRateAllowed": 0.456,
+        "highlightYardsPerRushAllowed": 2.461,
+        "highlightYardsPerOpportunityAllowed": 5.3969,
+        "stuffRateAllowed": 0.2201
+      }
+    },
+    "swacbcu": {
+      "rushing": {
+        "stopRate": 0.3019,
+        "stuffRate": 0.2453,
+        "tflRate": 0.1509,
+        "powerStopRate": 0.3,
+        "successRate": 0.4151,
+        "opportunityRate": 0.4609,
+        "yardsPerCarry": 4.8,
+        "lineYardsPerRush": 2.6518,
+        "highlightYardsPerRush": 2.103,
+        "highlightYardsPerOpportunity": 4.5628
+      },
+      "passing": {
+        "pressureRate": 0.1726,
+        "explosiveRate": 0.1018,
+        "completionRate": 0.4925,
+        "ypa": 5.408
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1911,
+        "explosivePreventionRate": 0.8349,
+        "havocRateForced": 0.1911,
+        "sackRateForced": 0.0353,
+        "yardsPerPlayAllowed": 6.269,
+        "bendDontBreakIndex": 11.98,
+        "tflRateForced": 0.0779,
+        "passDefendedRateForced": 0.0724
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 6.6,
+        "lineYardsPerRushAllowed": 2.993,
+        "successRateAllowed": 0.4682,
+        "opportunityRateAllowed": 0.5064,
+        "highlightYardsPerRushAllowed": 3.6535,
+        "highlightYardsPerOpportunityAllowed": 7.2147,
+        "stuffRateAllowed": 0.2038
+      }
+    },
+    "swacfamu": {
+      "rushing": {
+        "stopRate": 0.3021,
+        "stuffRate": 0.3021,
+        "tflRate": 0.2,
+        "powerStopRate": 0.6667,
+        "successRate": 0.3362,
+        "opportunityRate": 0.4043,
+        "yardsPerCarry": 4.2,
+        "lineYardsPerRush": 2.1132,
+        "highlightYardsPerRush": 2.0868,
+        "highlightYardsPerOpportunity": 5.1615
+      },
+      "passing": {
+        "pressureRate": 0.149,
+        "explosiveRate": 0.1325,
+        "completionRate": 0.5201,
+        "ypa": 7.0989
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1052,
+        "explosivePreventionRate": 0.8865,
+        "havocRateForced": 0.1052,
+        "sackRateForced": 0.0083,
+        "yardsPerPlayAllowed": 5.9983,
+        "bendDontBreakIndex": 15.55,
+        "tflRateForced": 0.0384,
+        "passDefendedRateForced": 0.0484
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 5.6,
+        "lineYardsPerRushAllowed": 3.5156,
+        "successRateAllowed": 0.4923,
+        "opportunityRateAllowed": 0.5615,
+        "highlightYardsPerRushAllowed": 2.0946,
+        "highlightYardsPerOpportunityAllowed": 3.7304,
+        "stuffRateAllowed": 0.1513
+      }
+    },
+    "swacjsu": {
+      "rushing": {
+        "stopRate": 0.3058,
+        "stuffRate": 0.1924,
+        "tflRate": 0.1271,
+        "powerStopRate": 0.2692,
+        "successRate": 0.433,
+        "opportunityRate": 0.4502,
+        "yardsPerCarry": 4.7,
+        "lineYardsPerRush": 2.668,
+        "highlightYardsPerRush": 2.0296,
+        "highlightYardsPerOpportunity": 4.5082
+      },
+      "passing": {
+        "pressureRate": 0.1317,
+        "explosiveRate": 0.1481,
+        "completionRate": 0.5584,
+        "ypa": 7.3074
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1414,
+        "explosivePreventionRate": 0.8845,
+        "havocRateForced": 0.1414,
+        "sackRateForced": 0.0299,
+        "yardsPerPlayAllowed": 5.2012,
+        "bendDontBreakIndex": 13.67,
+        "tflRateForced": 0.0518,
+        "passDefendedRateForced": 0.0578
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 4.5,
+        "lineYardsPerRushAllowed": 2.5798,
+        "successRateAllowed": 0.3682,
+        "opportunityRateAllowed": 0.426,
+        "highlightYardsPerRushAllowed": 1.9509,
+        "highlightYardsPerOpportunityAllowed": 4.5796,
+        "stuffRateAllowed": 0.2202
+      }
+    },
+    "swacmvsu": {
+      "rushing": {
+        "stopRate": 0.3034,
+        "stuffRate": 0.2509,
+        "tflRate": 0.1536,
+        "powerStopRate": 0.2857,
+        "successRate": 0.3483,
+        "opportunityRate": 0.4232,
+        "yardsPerCarry": 4.3,
+        "lineYardsPerRush": 2.4064,
+        "highlightYardsPerRush": 1.912,
+        "highlightYardsPerOpportunity": 4.518
+      },
+      "passing": {
+        "pressureRate": 0.179,
+        "explosiveRate": 0.1266,
+        "completionRate": 0.5097,
+        "ypa": 6.0728
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1754,
+        "explosivePreventionRate": 0.869,
+        "havocRateForced": 0.1754,
+        "sackRateForced": 0.0383,
+        "yardsPerPlayAllowed": 5.9254,
+        "bendDontBreakIndex": 10.77,
+        "tflRateForced": 0.0605,
+        "passDefendedRateForced": 0.0645
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 5.6,
+        "lineYardsPerRushAllowed": 2.9466,
+        "successRateAllowed": 0.4504,
+        "opportunityRateAllowed": 0.4847,
+        "highlightYardsPerRushAllowed": 2.6336,
+        "highlightYardsPerOpportunityAllowed": 5.4335,
+        "stuffRateAllowed": 0.2443
+      }
+    },
+    "swacpvamu": {
+      "rushing": {
+        "stopRate": 0.2967,
+        "stuffRate": 0.2454,
+        "tflRate": 0.1209,
+        "powerStopRate": 0.2632,
+        "successRate": 0.4432,
+        "opportunityRate": 0.5018,
+        "yardsPerCarry": 5.4,
+        "lineYardsPerRush": 2.8736,
+        "highlightYardsPerRush": 2.5549,
+        "highlightYardsPerOpportunity": 5.0915
+      },
+      "passing": {
+        "pressureRate": 0.1008,
+        "explosiveRate": 0.1261,
+        "completionRate": 0.7333,
+        "ypa": 6.4889
+      },
+      "defense_impact": {
+        "disruptionRate": 0.189,
+        "explosivePreventionRate": 0.8984,
+        "havocRateForced": 0.189,
+        "sackRateForced": 0.0264,
+        "yardsPerPlayAllowed": 5.126,
+        "bendDontBreakIndex": 17.39,
+        "tflRateForced": 0.0671,
+        "passDefendedRateForced": 0.0955
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 4.6,
+        "lineYardsPerRushAllowed": 2.7826,
+        "successRateAllowed": 0.3938,
+        "opportunityRateAllowed": 0.4595,
+        "highlightYardsPerRushAllowed": 1.7888,
+        "highlightYardsPerOpportunityAllowed": 3.8929,
+        "stuffRateAllowed": 0.1931
+      }
+    },
+    "swacsu": {
+      "rushing": {
+        "stopRate": 0.3065,
+        "stuffRate": 0.1508,
+        "tflRate": 0.0905,
+        "powerStopRate": 0.28,
+        "successRate": 0.4221,
+        "opportunityRate": 0.4899,
+        "yardsPerCarry": 5.3,
+        "lineYardsPerRush": 3.0477,
+        "highlightYardsPerRush": 2.4472,
+        "highlightYardsPerOpportunity": 4.9953
+      },
+      "passing": {
+        "pressureRate": 0.1401,
+        "explosiveRate": 0.1498,
+        "completionRate": 0.5918,
+        "ypa": 7.5255
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1415,
+        "explosivePreventionRate": 0.8605,
+        "havocRateForced": 0.1415,
+        "sackRateForced": 0.0329,
+        "yardsPerPlayAllowed": 6.2171,
+        "bendDontBreakIndex": 14.26,
+        "tflRateForced": 0.0523,
+        "passDefendedRateForced": 0.0543
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 6.2,
+        "lineYardsPerRushAllowed": 3.307,
+        "successRateAllowed": 0.4706,
+        "opportunityRateAllowed": 0.511,
+        "highlightYardsPerRushAllowed": 2.9393,
+        "highlightYardsPerOpportunityAllowed": 5.7521,
+        "stuffRateAllowed": 0.1544
+      }
+    },
+    "swactsu": {
+      "rushing": {
+        "stopRate": 0.2644,
+        "stuffRate": 0.1672,
+        "tflRate": 0.1003,
+        "powerStopRate": 0.1667,
+        "successRate": 0.4498,
+        "opportunityRate": 0.5046,
+        "yardsPerCarry": 6.5,
+        "lineYardsPerRush": 3.2729,
+        "highlightYardsPerRush": 3.2195,
+        "highlightYardsPerOpportunity": 6.3803
+      },
+      "passing": {
+        "pressureRate": 0.1981,
+        "explosiveRate": 0.1321,
+        "completionRate": 0.4919,
+        "ypa": 6.7784
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1279,
+        "explosivePreventionRate": 0.8586,
+        "havocRateForced": 0.1279,
+        "sackRateForced": 0.0286,
+        "yardsPerPlayAllowed": 6.138,
+        "bendDontBreakIndex": 12.11,
+        "tflRateForced": 0.0556,
+        "passDefendedRateForced": 0.0438
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 5.6,
+        "lineYardsPerRushAllowed": 3.1258,
+        "successRateAllowed": 0.4742,
+        "opportunityRateAllowed": 0.5167,
+        "highlightYardsPerRushAllowed": 2.4912,
+        "highlightYardsPerOpportunityAllowed": 4.8214,
+        "stuffRateAllowed": 0.1763
+      }
+    },
+    "swacuapb": {
+      "rushing": {
+        "stopRate": 0.2792,
+        "stuffRate": 0.1698,
+        "tflRate": 0.0792,
+        "powerStopRate": 0.3125,
+        "successRate": 0.4792,
+        "opportunityRate": 0.5585,
+        "yardsPerCarry": 6.7,
+        "lineYardsPerRush": 3.4826,
+        "highlightYardsPerRush": 3.2532,
+        "highlightYardsPerOpportunity": 5.8249
+      },
+      "passing": {
+        "pressureRate": 0.1111,
+        "explosiveRate": 0.1401,
+        "completionRate": 0.5521,
+        "ypa": 7.625
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1586,
+        "explosivePreventionRate": 0.8793,
+        "havocRateForced": 0.1586,
+        "sackRateForced": 0.0306,
+        "yardsPerPlayAllowed": 5.5369,
+        "bendDontBreakIndex": 16.26,
+        "tflRateForced": 0.0757,
+        "passDefendedRateForced": 0.0505
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 5.1,
+        "lineYardsPerRushAllowed": 3.0408,
+        "successRateAllowed": 0.4602,
+        "opportunityRateAllowed": 0.5087,
+        "highlightYardsPerRushAllowed": 2.063,
+        "highlightYardsPerOpportunityAllowed": 4.0554,
+        "stuffRateAllowed": 0.1834
+      }
+    },
+    "swacgsu": {
+      "rushing": {
+        "stopRate": 0.282,
+        "stuffRate": 0.1692,
+        "tflRate": 0.1128,
+        "powerStopRate": 0.3333,
+        "successRate": 0.4286,
+        "opportunityRate": 0.5075,
+        "yardsPerCarry": 5.1,
+        "lineYardsPerRush": 3.0831,
+        "highlightYardsPerRush": 2.1538,
+        "highlightYardsPerOpportunity": 4.2439
+      },
+      "passing": {
+        "pressureRate": 0.1941,
+        "explosiveRate": 0.1392,
+        "completionRate": 0.5747,
+        "ypa": 7.8054
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1758,
+        "explosivePreventionRate": 0.8301,
+        "havocRateForced": 0.1758,
+        "sackRateForced": 0.041,
+        "yardsPerPlayAllowed": 7.2129,
+        "bendDontBreakIndex": 13.43,
+        "tflRateForced": 0.0703,
+        "passDefendedRateForced": 0.0566
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 6.1,
+        "lineYardsPerRushAllowed": 2.9468,
+        "successRateAllowed": 0.4542,
+        "opportunityRateAllowed": 0.4881,
+        "highlightYardsPerRushAllowed": 3.2125,
+        "highlightYardsPerOpportunityAllowed": 6.5816,
+        "stuffRateAllowed": 0.1898
+      }
+    },
+    "meacdsu": {
+      "rushing": {
+        "stopRate": 0.2806,
+        "stuffRate": 0.259,
+        "tflRate": 0.1583,
+        "powerStopRate": 0.3333,
+        "successRate": 0.3957,
+        "opportunityRate": 0.446,
+        "yardsPerCarry": 4.9,
+        "lineYardsPerRush": 2.5633,
+        "highlightYardsPerRush": 2.3647,
+        "highlightYardsPerOpportunity": 5.302
+      },
+      "passing": {
+        "pressureRate": 0.2185,
+        "explosiveRate": 0.1589,
+        "completionRate": 0.5401,
+        "ypa": 6.0438
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1459,
+        "explosivePreventionRate": 0.8632,
+        "havocRateForced": 0.1459,
+        "sackRateForced": 0.0304,
+        "yardsPerPlayAllowed": 5.3678,
+        "bendDontBreakIndex": 14.36,
+        "tflRateForced": 0.0608,
+        "passDefendedRateForced": 0.0486
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 5.0,
+        "lineYardsPerRushAllowed": 2.9791,
+        "successRateAllowed": 0.4407,
+        "opportunityRateAllowed": 0.5028,
+        "highlightYardsPerRushAllowed": 2.0379,
+        "highlightYardsPerOpportunityAllowed": 4.0531,
+        "stuffRateAllowed": 0.2203
+      }
+    },
+    "meachu": {
+      "rushing": {
+        "stopRate": 0.2667,
+        "stuffRate": 0.1641,
+        "tflRate": 0.1077,
+        "powerStopRate": 0.4737,
+        "successRate": 0.4051,
+        "opportunityRate": 0.4974,
+        "yardsPerCarry": 5.2,
+        "lineYardsPerRush": 3.1282,
+        "highlightYardsPerRush": 2.0564,
+        "highlightYardsPerOpportunity": 4.1343
+      },
+      "passing": {
+        "pressureRate": 0.201,
+        "explosiveRate": 0.1106,
+        "completionRate": 0.5163,
+        "ypa": 5.625
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1293,
+        "explosivePreventionRate": 0.8575,
+        "havocRateForced": 0.1293,
+        "sackRateForced": 0.0237,
+        "yardsPerPlayAllowed": 6.2243,
+        "bendDontBreakIndex": 14.93,
+        "tflRateForced": 0.0369,
+        "passDefendedRateForced": 0.058
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 6.5,
+        "lineYardsPerRushAllowed": 3.4425,
+        "successRateAllowed": 0.4462,
+        "opportunityRateAllowed": 0.5215,
+        "highlightYardsPerRushAllowed": 3.0575,
+        "highlightYardsPerOpportunityAllowed": 5.8629,
+        "stuffRateAllowed": 0.1774
+      }
+    },
+    "meacmsu": {
+      "rushing": {
+        "stopRate": 0.3514,
+        "stuffRate": 0.2072,
+        "tflRate": 0.1171,
+        "powerStopRate": 0.25,
+        "successRate": 0.3423,
+        "opportunityRate": 0.4234,
+        "yardsPerCarry": 4.7,
+        "lineYardsPerRush": 2.6874,
+        "highlightYardsPerRush": 1.9703,
+        "highlightYardsPerOpportunity": 4.6535
+      },
+      "passing": {
+        "pressureRate": 0.2023,
+        "explosiveRate": 0.0809,
+        "completionRate": 0.6,
+        "ypa": 5.1375
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1564,
+        "explosivePreventionRate": 0.8528,
+        "havocRateForced": 0.1564,
+        "sackRateForced": 0.0337,
+        "yardsPerPlayAllowed": 5.316,
+        "bendDontBreakIndex": 13.43,
+        "tflRateForced": 0.0552,
+        "passDefendedRateForced": 0.0583
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 5.2,
+        "lineYardsPerRushAllowed": 3.1006,
+        "successRateAllowed": 0.4699,
+        "opportunityRateAllowed": 0.488,
+        "highlightYardsPerRushAllowed": 2.1042,
+        "highlightYardsPerOpportunityAllowed": 4.3119,
+        "stuffRateAllowed": 0.1807
+      }
+    },
+    "meacnccu": {
+      "rushing": {
+        "stopRate": 0.2615,
+        "stuffRate": 0.1835,
+        "tflRate": 0.0872,
+        "powerStopRate": 0.375,
+        "successRate": 0.4954,
+        "opportunityRate": 0.5596,
+        "yardsPerCarry": 5.9,
+        "lineYardsPerRush": 3.3876,
+        "highlightYardsPerRush": 2.5252,
+        "highlightYardsPerOpportunity": 4.5125
+      },
+      "passing": {
+        "pressureRate": 0.1472,
+        "explosiveRate": 0.1269,
+        "completionRate": 0.5475,
+        "ypa": 6.1061
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1917,
+        "explosivePreventionRate": 0.8584,
+        "havocRateForced": 0.1917,
+        "sackRateForced": 0.0531,
+        "yardsPerPlayAllowed": 5.469,
+        "bendDontBreakIndex": 14.48,
+        "tflRateForced": 0.0531,
+        "passDefendedRateForced": 0.0796
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 5.4,
+        "lineYardsPerRushAllowed": 3.1759,
+        "successRateAllowed": 0.4337,
+        "opportunityRateAllowed": 0.5,
+        "highlightYardsPerRushAllowed": 2.2398,
+        "highlightYardsPerOpportunityAllowed": 4.4796,
+        "stuffRateAllowed": 0.1687
+      }
+    },
+    "meacnsu": {
+      "rushing": {
+        "stopRate": 0.2721,
+        "stuffRate": 0.2041,
+        "tflRate": 0.1224,
+        "powerStopRate": 0.1111,
+        "successRate": 0.3878,
+        "opportunityRate": 0.4694,
+        "yardsPerCarry": 5.1,
+        "lineYardsPerRush": 2.9721,
+        "highlightYardsPerRush": 2.1435,
+        "highlightYardsPerOpportunity": 4.5665
+      },
+      "passing": {
+        "pressureRate": 0.1951,
+        "explosiveRate": 0.1585,
+        "completionRate": 0.6225,
+        "ypa": 7.2252
+      },
+      "defense_impact": {
+        "disruptionRate": 0.1818,
+        "explosivePreventionRate": 0.8809,
+        "havocRateForced": 0.1818,
+        "sackRateForced": 0.0376,
+        "yardsPerPlayAllowed": 5.2132,
+        "bendDontBreakIndex": 14.98,
+        "tflRateForced": 0.047,
+        "passDefendedRateForced": 0.0846
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 5.1,
+        "lineYardsPerRushAllowed": 2.8368,
+        "successRateAllowed": 0.4,
+        "opportunityRateAllowed": 0.529,
+        "highlightYardsPerRushAllowed": 2.3181,
+        "highlightYardsPerOpportunityAllowed": 4.382,
+        "stuffRateAllowed": 0.2194
+      }
+    },
+    "meacscsu": {
+      "rushing": {
+        "stopRate": 0.3425,
+        "stuffRate": 0.2008,
+        "tflRate": 0.0827,
+        "powerStopRate": 0.35,
+        "successRate": 0.4843,
+        "opportunityRate": 0.5079,
+        "yardsPerCarry": 5.9,
+        "lineYardsPerRush": 3.0531,
+        "highlightYardsPerRush": 2.8445,
+        "highlightYardsPerOpportunity": 5.6005
+      },
+      "passing": {
+        "pressureRate": 0.1455,
+        "explosiveRate": 0.15,
+        "completionRate": 0.6381,
+        "ypa": 7.319
+      },
+      "defense_impact": {
+        "disruptionRate": 0.215,
+        "explosivePreventionRate": 0.8995,
+        "havocRateForced": 0.215,
+        "sackRateForced": 0.0607,
+        "yardsPerPlayAllowed": 4.2664,
+        "bendDontBreakIndex": 19.02,
+        "tflRateForced": 0.0818,
+        "passDefendedRateForced": 0.0701
+      },
+      "rushing_defense": {
+        "yardsPerCarryAllowed": 4.7,
+        "lineYardsPerRushAllowed": 2.0848,
+        "successRateAllowed": 0.3212,
+        "opportunityRateAllowed": 0.3576,
+        "highlightYardsPerRushAllowed": 2.5879,
+        "highlightYardsPerOpportunityAllowed": 7.2369,
+        "stuffRateAllowed": 0.303
+      }
+    }
+  },
+  "basis": "Counted over the season's League plays and divided once (stats/team-analytics hub_{season}.json); the same numbers Team Analytics prints."
+}

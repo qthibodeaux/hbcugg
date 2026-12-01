@@ -1,0 +1,475 @@
+{
+  "team_id": "meacscsu",
+  "season": 2026,
+  "season_state": "complete",
+  "as_of_week": 13,
+  "generated_at": "2026-11-29T05:17:24-06:00",
+  "header": {
+    "conference": "MEAC",
+    "division": "",
+    "division_label": "MEAC",
+    "season": 2026,
+    "team_abbreviation": "SCSU",
+    "school_name": "South Carolina State University",
+    "avg_par": 7.7,
+    "roster_count": 101,
+    "transfer_count": 48,
+    "transfer_rate": 47.5,
+    "upperclass_pct": 60.4
+  },
+  "conference_record": {
+    "conference_label": "5-0",
+    "conference_wins": 5,
+    "conference_losses": 0,
+    "overall_label": "10-2",
+    "overall_wins": 10,
+    "overall_losses": 2,
+    "overall_ties": 0,
+    "division_rank": "1st - MEAC",
+    "last_5": [
+      {
+        "week": 8,
+        "result": "W",
+        "home_away": "home",
+        "opponent_id": "meacnsu",
+        "opponent_short": "NSU",
+        "score_team": 22,
+        "score_opponent": 7,
+        "score": "W 22-7",
+        "game_path_id": "nsuscsu26"
+      },
+      {
+        "week": 9,
+        "result": "W",
+        "home_away": "away",
+        "opponent_id": "meacmsu",
+        "opponent_short": "MSU",
+        "score_team": 51,
+        "score_opponent": 10,
+        "score": "W 51-10",
+        "game_path_id": "scsumsu26"
+      },
+      {
+        "week": 10,
+        "result": "W",
+        "home_away": "away",
+        "opponent_id": "meachu",
+        "opponent_short": "HOW",
+        "score_team": 35,
+        "score_opponent": 28,
+        "score": "W 35-28",
+        "game_path_id": "scsuhu26"
+      },
+      {
+        "week": 11,
+        "result": "W",
+        "home_away": "home",
+        "opponent_id": "meacnccu",
+        "opponent_short": "NCCU",
+        "score_team": 38,
+        "score_opponent": 24,
+        "score": "W 38-24",
+        "game_path_id": "nccuscsu26"
+      },
+      {
+        "week": 12,
+        "result": "W",
+        "home_away": "home",
+        "opponent_id": "meacdsu",
+        "opponent_short": "DSU",
+        "score_team": 26,
+        "score_opponent": 16,
+        "score": "W 26-16",
+        "game_path_id": "dsuscsu26"
+      }
+    ]
+  },
+  "previous_game": {
+    "game_id": "DSUSCSU21112026",
+    "game_path_id": "dsuscsu26",
+    "week": 12,
+    "date": "2026-11-21",
+    "opponent_id": "meacdsu",
+    "opponent_name": "Del State",
+    "result": "W",
+    "score_team": 26,
+    "score_opponent": 16,
+    "score": "W 26-16",
+    "venue": {
+      "stadium_name": "Oliver C. Dawson Stadium",
+      "venue_label": "Oliver C. Dawson Stadium",
+      "city": "Orangeburg",
+      "neutral_site_name": null
+    },
+    "tag": "",
+    "headline": "W 26-16 vs DSU",
+    "is_rivalry": false,
+    "is_homecoming": false,
+    "is_conference_championship": false,
+    "is_celebration_bowl": false,
+    "win_probability": 0.6276
+  },
+  "next_game": null,
+  "season_summary": {
+    "headline": "Finished 10-2, 1st - MEAC.",
+    "record": "10-2",
+    "wins": 10,
+    "losses": 2,
+    "conference_record": "5-0",
+    "conference_wins": 5,
+    "conference_losses": 0,
+    "division_finish": "1st - MEAC",
+    "avg_par": 7.7,
+    "games_played": 12
+  },
+  "coach_carousel": [
+    {
+      "coach_id": "PERS_00001813",
+      "name": "Chennis Berry",
+      "role": "Head Coach",
+      "role_title": "Head Football Coach",
+      "role_group": "head_coach",
+      "image_url": "https://www.scsuathletics.com/images/2024/2/14/Chennis_B__1_.jpg",
+      "tenure_year": 3,
+      "metric": {
+        "key": "net_epa_yoy",
+        "label": "NET EPA YoY",
+        "value": 0.0619,
+        "display": "+0.06",
+        "scope": "vs 2025",
+        "higher_is_better": true,
+        "is_improvement": true,
+        "direction": "up"
+      }
+    },
+    {
+      "coach_id": "PERS_00014568",
+      "name": "KJ Black",
+      "role": "Offensive Coordinator",
+      "role_title": "Offensive Coordinator, Quarterbacks",
+      "role_group": "coordinator",
+      "image_url": null,
+      "tenure_year": 1,
+      "metric": {
+        "key": "off_epa_yoy",
+        "label": "OFF EPA YoY",
+        "value": -0.0236,
+        "display": "-0.02",
+        "scope": "vs 2025",
+        "higher_is_better": true,
+        "is_improvement": false,
+        "direction": "down"
+      }
+    },
+    {
+      "coach_id": "PERS_00014569",
+      "name": "Alvin Fosselman II",
+      "role": "Defensive Coordinator",
+      "role_title": "Co-Defensive Coordinator | Special Teams Coordinator | Safeties Coach",
+      "role_group": "coordinator",
+      "image_url": null,
+      "tenure_year": 1,
+      "metric": {
+        "key": "def_epa_yoy",
+        "label": "DEF EPA YoY",
+        "value": 0.0854,
+        "display": "+0.09",
+        "scope": "vs 2025",
+        "higher_is_better": true,
+        "is_improvement": true,
+        "direction": "up"
+      }
+    }
+  ],
+  "unit_carousel": {
+    "scope": "conference",
+    "scope_total": 18,
+    "available_units": [
+      "passing",
+      "rushing",
+      "defensive_havoc",
+      "efficiency",
+      "special_teams"
+    ],
+    "slides": [
+      {
+        "unit": "passing",
+        "label": "Passing Production",
+        "metrics": [
+          {
+            "key": "completion_pct",
+            "label": "COMP %",
+            "value": 63.8,
+            "display": "63.8%",
+            "rank": 4,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "pass_yards_per_game",
+            "label": "PASS YDS/GM",
+            "value": 219.6,
+            "display": "219.6",
+            "rank": 3,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "pass_touchdowns_per_game",
+            "label": "PASS TD/GM",
+            "value": 1.714,
+            "display": "1.71",
+            "rank": 8,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "interceptions_per_game",
+            "label": "INT/GM",
+            "value": 0.286,
+            "display": "0.29",
+            "rank": 2,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          }
+        ]
+      },
+      {
+        "unit": "rushing",
+        "label": "Rushing Production",
+        "metrics": [
+          {
+            "key": "rush_yards_per_game",
+            "label": "RUSH YDS/GM",
+            "value": 214.0,
+            "display": "214.0",
+            "rank": 6,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "rush_touchdowns_per_game",
+            "label": "RUSH TD/GM",
+            "value": 2.286,
+            "display": "2.29",
+            "rank": 3,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "stuff_rate",
+            "label": "STUFF RATE",
+            "value": 20.11,
+            "display": "20.1%",
+            "rank": 11,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          },
+          {
+            "key": "power_success_rate",
+            "label": "POWER SUCC %",
+            "value": 69.29,
+            "display": "69.3%",
+            "rank": 8,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "defensive_havoc",
+        "label": "Defensive Havoc",
+        "metrics": [
+          {
+            "key": "havoc_rate_forced",
+            "label": "HAVOC FORCED",
+            "value": 21.58,
+            "display": "21.6%",
+            "rank": 1,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "havoc_rate_allowed",
+            "label": "HAVOC ALLOWED",
+            "value": 12.09,
+            "display": "12.1%",
+            "rank": 3,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          },
+          {
+            "key": "sacks_per_game",
+            "label": "SACKS/GM",
+            "value": 3.714,
+            "display": "3.71",
+            "rank": 1,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "turnovers_forced_per_game",
+            "label": "TO FORCED/GM",
+            "value": 1.0,
+            "display": "1.00",
+            "rank": 15,
+            "tied": true,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "efficiency",
+        "label": "Offensive Efficiency",
+        "metrics": [
+          {
+            "key": "success_rate",
+            "label": "SUCCESS RATE",
+            "value": 46.04,
+            "display": "46.0%",
+            "rank": 3,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "epa_per_play",
+            "label": "EPA/PLAY",
+            "value": 0.0607,
+            "display": "+0.06",
+            "rank": 8,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "third_down_conversion_rate",
+            "label": "3RD DOWN %",
+            "value": 38.7,
+            "display": "38.7%",
+            "rank": 9,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "red_zone_td_rate",
+            "label": "RZ TD %",
+            "value": 67.3,
+            "display": "67.3%",
+            "rank": 12,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "special_teams",
+        "label": "Special Teams",
+        "metrics": [
+          {
+            "key": "field_goal_pct",
+            "label": "FG %",
+            "value": 91.7,
+            "display": "91.7%",
+            "rank": 2,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "punt_avg_gross",
+            "label": "PUNT AVG",
+            "value": 40.7,
+            "display": "40.7",
+            "rank": 4,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "kickoff_touchback_rate",
+            "label": "TOUCHBACK %",
+            "value": 51.1,
+            "display": "51.1%",
+            "rank": 1,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "kickoff_return_avg",
+            "label": "KO RET AVG",
+            "value": 20.8,
+            "display": "20.8",
+            "rank": 10,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      }
+    ]
+  },
+  "top_stat": {
+    "unit": "defensive_havoc",
+    "key": "sacks_per_game",
+    "label": "SACKS/GM",
+    "value": 3.714,
+    "display": "3.71",
+    "rank": 1,
+    "total": 18,
+    "sentence": "Sacks per game"
+  },
+  "star_impact": {
+    "person_id": "PERS_00013278",
+    "full_name": "Keely Watson",
+    "last_name": "Watson",
+    "position": "QB",
+    "class_year": "Gr.",
+    "image_url": "https://www.scsuathletics.com/images/2026/8/30/Watson__Keely.jpg",
+    "from_game": {
+      "game_id": "DSUSCSU21112026",
+      "game_path_id": "dsuscsu26",
+      "week": 12,
+      "opponent_name": "Del State",
+      "result": "W",
+      "score": "W 26-16"
+    },
+    "game_par": 10.68,
+    "season_par": 69.81,
+    "par_per_game": 9.97,
+    "stat_line": [
+      {
+        "label": "CMP/ATT",
+        "value": "19/33"
+      },
+      {
+        "label": "PASS YDS",
+        "value": "211"
+      },
+      {
+        "label": "PASS TD",
+        "value": "1"
+      },
+      {
+        "label": "RUSH",
+        "value": "2-7"
+      }
+    ],
+    "profile_url": "/player/PERS_00013278"
+  }
+}

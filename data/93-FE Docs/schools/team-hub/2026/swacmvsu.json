@@ -1,0 +1,479 @@
+{
+  "team_id": "swacmvsu",
+  "season": 2026,
+  "season_state": "complete",
+  "as_of_week": 13,
+  "generated_at": "2026-11-29T05:17:24-06:00",
+  "header": {
+    "conference": "SWAC",
+    "division": "East",
+    "division_label": "SWAC EAST",
+    "season": 2026,
+    "team_abbreviation": "MVSU",
+    "school_name": "Mississippi Valley State University",
+    "avg_par": 7.7,
+    "roster_count": 74,
+    "transfer_count": 44,
+    "transfer_rate": 59.5,
+    "upperclass_pct": 58.1
+  },
+  "conference_record": {
+    "conference_label": "2-6",
+    "conference_wins": 2,
+    "conference_losses": 6,
+    "overall_label": "3-9",
+    "overall_wins": 3,
+    "overall_losses": 9,
+    "overall_ties": 0,
+    "division_rank": "6th - SWAC East",
+    "last_5": [
+      {
+        "week": 7,
+        "result": "L",
+        "home_away": "home",
+        "opponent_id": "swacbcu",
+        "opponent_short": "BCU",
+        "score_team": 14,
+        "score_opponent": 34,
+        "score": "L 14-34",
+        "game_path_id": "bcumvsu26"
+      },
+      {
+        "week": 9,
+        "result": "L",
+        "home_away": "home",
+        "opponent_id": "swacalc",
+        "opponent_short": "ALCN",
+        "score_team": 17,
+        "score_opponent": 52,
+        "score": "L 17-52",
+        "game_path_id": "alcmvsu26"
+      },
+      {
+        "week": 10,
+        "result": "L",
+        "home_away": "away",
+        "opponent_id": "swacjsu",
+        "opponent_short": "JKST",
+        "score_team": 7,
+        "score_opponent": 38,
+        "score": "L 7-38",
+        "game_path_id": "mvsujsu26"
+      },
+      {
+        "week": 11,
+        "result": "L",
+        "home_away": "away",
+        "opponent_id": "swacfamu",
+        "opponent_short": "FAMU",
+        "score_team": 13,
+        "score_opponent": 16,
+        "score": "L 13-16",
+        "game_path_id": "mvsufamu26"
+      },
+      {
+        "week": 12,
+        "result": "L",
+        "home_away": "home",
+        "opponent_id": "swacaamu",
+        "opponent_short": "AAMU",
+        "score_team": 19,
+        "score_opponent": 51,
+        "score": "L 19-51",
+        "game_path_id": "aamumvsu26"
+      }
+    ]
+  },
+  "previous_game": {
+    "game_id": "AAMUMVSU21112026",
+    "game_path_id": "aamumvsu26",
+    "week": 12,
+    "date": "2026-11-21",
+    "opponent_id": "swacaamu",
+    "opponent_name": "AAMU",
+    "result": "L",
+    "score_team": 19,
+    "score_opponent": 51,
+    "score": "L 19-51",
+    "venue": {
+      "stadium_name": "Rice-Totten Stadium",
+      "venue_label": "Rice-Totten Stadium",
+      "city": "Itta Bena",
+      "neutral_site_name": null
+    },
+    "tag": "",
+    "headline": "L 19-51 vs AAMU",
+    "is_rivalry": false,
+    "is_homecoming": false,
+    "is_conference_championship": false,
+    "is_celebration_bowl": false,
+    "win_probability": 0.4438
+  },
+  "next_game": null,
+  "season_summary": {
+    "headline": "Finished 3-9, 6th - SWAC East.",
+    "record": "3-9",
+    "wins": 3,
+    "losses": 9,
+    "conference_record": "2-6",
+    "conference_wins": 2,
+    "conference_losses": 6,
+    "division_finish": "6th - SWAC East",
+    "avg_par": 7.7,
+    "games_played": 12
+  },
+  "coach_carousel": [
+    {
+      "coach_id": "PERS_00001088",
+      "name": "Terrell Buckley",
+      "role": "Head Coach",
+      "role_title": "Head Coach",
+      "role_group": "head_coach",
+      "image_url": "https://mvsusports.com/images/2026/8/14/BUCKLEY.png",
+      "tenure_year": 2,
+      "metric": {
+        "key": "net_epa_yoy",
+        "label": "NET EPA YoY",
+        "value": 0.0235,
+        "display": "+0.02",
+        "scope": "vs 2025",
+        "higher_is_better": true,
+        "is_improvement": true,
+        "direction": "up"
+      }
+    },
+    {
+      "coach_id": "PERS_00001094",
+      "name": "Grant Simms",
+      "role": "Offensive Coordinator",
+      "role_title": "Associate Head Coach | Offensive Coordinator | Wide Receiver",
+      "role_group": "coordinator",
+      "image_url": "https://mvsusports.com/images/2026/8/14/2766.png",
+      "tenure_year": 4,
+      "metric": {
+        "key": "off_epa_yoy",
+        "label": "OFF EPA YoY",
+        "value": 0.0131,
+        "display": "+0.01",
+        "scope": "vs 2025",
+        "higher_is_better": true,
+        "is_improvement": true,
+        "direction": "up"
+      }
+    },
+    {
+      "coach_id": "PERS_00001092",
+      "name": "Kelvin Smith",
+      "role": "Defensive Coordinator",
+      "role_title": "Defensive Coordinator | Co-Special Teams | Linebackers",
+      "role_group": "coordinator",
+      "image_url": "https://mvsusports.com/images/2026/8/14/DSC05194.JPG",
+      "tenure_year": 2,
+      "metric": {
+        "key": "def_epa_yoy",
+        "label": "DEF EPA YoY",
+        "value": 0.0104,
+        "display": "+0.01",
+        "scope": "vs 2025",
+        "higher_is_better": true,
+        "is_improvement": true,
+        "direction": "up"
+      }
+    }
+  ],
+  "unit_carousel": {
+    "scope": "conference",
+    "scope_total": 18,
+    "available_units": [
+      "passing",
+      "rushing",
+      "defensive_havoc",
+      "efficiency",
+      "special_teams"
+    ],
+    "slides": [
+      {
+        "unit": "passing",
+        "label": "Passing Production",
+        "metrics": [
+          {
+            "key": "completion_pct",
+            "label": "COMP %",
+            "value": 51.0,
+            "display": "51.0%",
+            "rank": 16,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "pass_yards_per_game",
+            "label": "PASS YDS/GM",
+            "value": 156.4,
+            "display": "156.4",
+            "rank": 15,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "pass_touchdowns_per_game",
+            "label": "PASS TD/GM",
+            "value": 0.75,
+            "display": "0.75",
+            "rank": 17,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "interceptions_per_game",
+            "label": "INT/GM",
+            "value": 1.125,
+            "display": "1.12",
+            "rank": 14,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          }
+        ]
+      },
+      {
+        "unit": "rushing",
+        "label": "Rushing Production",
+        "metrics": [
+          {
+            "key": "rush_yards_per_game",
+            "label": "RUSH YDS/GM",
+            "value": 144.1,
+            "display": "144.1",
+            "rank": 15,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "rush_touchdowns_per_game",
+            "label": "RUSH TD/GM",
+            "value": 1.625,
+            "display": "1.62",
+            "rank": 11,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "stuff_rate",
+            "label": "STUFF RATE",
+            "value": 25.35,
+            "display": "25.4%",
+            "rank": 16,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          },
+          {
+            "key": "power_success_rate",
+            "label": "POWER SUCC %",
+            "value": 48.96,
+            "display": "49.0%",
+            "rank": 15,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "defensive_havoc",
+        "label": "Defensive Havoc",
+        "metrics": [
+          {
+            "key": "havoc_rate_forced",
+            "label": "HAVOC FORCED",
+            "value": 17.54,
+            "display": "17.5%",
+            "rank": 8,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "havoc_rate_allowed",
+            "label": "HAVOC ALLOWED",
+            "value": 18.35,
+            "display": "18.4%",
+            "rank": 14,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          },
+          {
+            "key": "sacks_per_game",
+            "label": "SACKS/GM",
+            "value": 2.375,
+            "display": "2.38",
+            "rank": 5,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "turnovers_forced_per_game",
+            "label": "TO FORCED/GM",
+            "value": 1.875,
+            "display": "1.88",
+            "rank": 4,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "efficiency",
+        "label": "Offensive Efficiency",
+        "metrics": [
+          {
+            "key": "success_rate",
+            "label": "SUCCESS RATE",
+            "value": 34.18,
+            "display": "34.2%",
+            "rank": 17,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "epa_per_play",
+            "label": "EPA/PLAY",
+            "value": -0.1145,
+            "display": "-0.11",
+            "rank": 15,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "third_down_conversion_rate",
+            "label": "3RD DOWN %",
+            "value": 31.9,
+            "display": "31.9%",
+            "rank": 16,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "red_zone_td_rate",
+            "label": "RZ TD %",
+            "value": 63.5,
+            "display": "63.5%",
+            "rank": 14,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "special_teams",
+        "label": "Special Teams",
+        "metrics": [
+          {
+            "key": "field_goal_pct",
+            "label": "FG %",
+            "value": 58.3,
+            "display": "58.3%",
+            "rank": 15,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "punt_avg_gross",
+            "label": "PUNT AVG",
+            "value": 34.7,
+            "display": "34.7",
+            "rank": 17,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "kickoff_touchback_rate",
+            "label": "TOUCHBACK %",
+            "value": 41.2,
+            "display": "41.2%",
+            "rank": 2,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "kickoff_return_avg",
+            "label": "KO RET AVG",
+            "value": 19.0,
+            "display": "19.0",
+            "rank": 13,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      }
+    ]
+  },
+  "top_stat": {
+    "unit": "special_teams",
+    "key": "kickoff_touchback_rate",
+    "label": "TOUCHBACK %",
+    "value": 41.2,
+    "display": "41.2%",
+    "rank": 2,
+    "total": 18,
+    "sentence": "Touchback rate"
+  },
+  "star_impact": {
+    "person_id": "PERS_00013687",
+    "full_name": "Tyrell Johnson",
+    "last_name": "Johnson",
+    "position": "DB",
+    "class_year": "Fr.",
+    "image_url": "https://mvsusports.com/images/2026/8/2/JOHNSON_TYRELL.jpg",
+    "from_game": {
+      "game_id": "AAMUMVSU21112026",
+      "game_path_id": "aamumvsu26",
+      "week": 12,
+      "opponent_name": "AAMU",
+      "result": "L",
+      "score": "L 19-51"
+    },
+    "game_par": 19.3,
+    "season_par": 27.21,
+    "par_per_game": 5.44,
+    "stat_line": [
+      {
+        "label": "FF",
+        "value": "1"
+      },
+      {
+        "label": "FR",
+        "value": "1"
+      },
+      {
+        "label": "TKL",
+        "value": "0"
+      },
+      {
+        "label": "TFL",
+        "value": "0"
+      },
+      {
+        "label": "SACK",
+        "value": "0"
+      }
+    ],
+    "profile_url": "/player/PERS_00013687"
+  }
+}

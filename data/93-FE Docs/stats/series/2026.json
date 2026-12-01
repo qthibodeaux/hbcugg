@@ -1,0 +1,801 @@
+{
+ "season": 2026,
+ "generated_at": "2026-11-29T05:22:20-06:00",
+ "definition": "A series is a set of downs; converted = it ended in a first down or a touchdown. chains_moved_on = the down the first down came on (none = never moved). Offense: the team's series. Defense: its opponents' series.",
+ "scope": "games between two of the 18 with play-by-play (game payload series_summary)",
+ "garbage_time": "included (the payload's series_summary does not split it)",
+ "teams": [
+  {
+   "team_id": "meacdsu",
+   "games": 5,
+   "offense": {
+    "series": 121,
+    "converted": 73,
+    "conversion_rate": 0.6033,
+    "chains_moved_on": {
+     "1st": 22,
+     "2nd": 27,
+     "3rd": 21,
+     "4th": 3,
+     "none": 48
+    },
+    "results": {
+     "td": 13,
+     "first_down": 60,
+     "fg": 5,
+     "punt": 27,
+     "turnover": 10,
+     "other": 6
+    }
+   },
+   "defense": {
+    "series": 143,
+    "converted": 100,
+    "conversion_rate": 0.6993,
+    "chains_moved_on": {
+     "1st": 32,
+     "2nd": 39,
+     "3rd": 26,
+     "4th": 3,
+     "none": 43
+    },
+    "results": {
+     "td": 16,
+     "first_down": 84,
+     "fg": 4,
+     "punt": 20,
+     "turnover": 12,
+     "other": 7
+    }
+   }
+  },
+  {
+   "team_id": "meachu",
+   "games": 6,
+   "offense": {
+    "series": 163,
+    "converted": 100,
+    "conversion_rate": 0.6135,
+    "chains_moved_on": {
+     "1st": 31,
+     "2nd": 33,
+     "3rd": 33,
+     "4th": 3,
+     "none": 63
+    },
+    "results": {
+     "td": 14,
+     "first_down": 86,
+     "fg": 5,
+     "punt": 35,
+     "turnover": 17,
+     "other": 6
+    }
+   },
+   "defense": {
+    "series": 165,
+    "converted": 109,
+    "conversion_rate": 0.6606,
+    "chains_moved_on": {
+     "1st": 35,
+     "2nd": 45,
+     "3rd": 27,
+     "4th": 2,
+     "none": 56
+    },
+    "results": {
+     "td": 19,
+     "first_down": 90,
+     "fg": 8,
+     "punt": 34,
+     "turnover": 6,
+     "other": 8
+    }
+   }
+  },
+  {
+   "team_id": "meacmsu",
+   "games": 5,
+   "offense": {
+    "series": 112,
+    "converted": 60,
+    "conversion_rate": 0.5357,
+    "chains_moved_on": {
+     "1st": 20,
+     "2nd": 21,
+     "3rd": 16,
+     "4th": 3,
+     "none": 52
+    },
+    "results": {
+     "td": 8,
+     "first_down": 52,
+     "fg": 4,
+     "punt": 32,
+     "turnover": 7,
+     "other": 9
+    }
+   },
+   "defense": {
+    "series": 142,
+    "converted": 100,
+    "conversion_rate": 0.7042,
+    "chains_moved_on": {
+     "1st": 32,
+     "2nd": 35,
+     "3rd": 31,
+     "4th": 2,
+     "none": 42
+    },
+    "results": {
+     "td": 17,
+     "first_down": 83,
+     "fg": 4,
+     "punt": 26,
+     "turnover": 10,
+     "other": 2
+    }
+   }
+  },
+  {
+   "team_id": "meacnccu",
+   "games": 6,
+   "offense": {
+    "series": 179,
+    "converted": 127,
+    "conversion_rate": 0.7095,
+    "chains_moved_on": {
+     "1st": 36,
+     "2nd": 51,
+     "3rd": 32,
+     "4th": 8,
+     "none": 52
+    },
+    "results": {
+     "td": 23,
+     "first_down": 104,
+     "fg": 8,
+     "punt": 29,
+     "turnover": 9,
+     "other": 6
+    }
+   },
+   "defense": {
+    "series": 150,
+    "converted": 95,
+    "conversion_rate": 0.6333,
+    "chains_moved_on": {
+     "1st": 35,
+     "2nd": 38,
+     "3rd": 20,
+     "4th": 2,
+     "none": 55
+    },
+    "results": {
+     "td": 18,
+     "first_down": 77,
+     "fg": 1,
+     "punt": 36,
+     "turnover": 10,
+     "other": 8
+    }
+   }
+  },
+  {
+   "team_id": "meacnsu",
+   "games": 5,
+   "offense": {
+    "series": 136,
+    "converted": 89,
+    "conversion_rate": 0.6544,
+    "chains_moved_on": {
+     "1st": 24,
+     "2nd": 37,
+     "3rd": 27,
+     "4th": 1,
+     "none": 47
+    },
+    "results": {
+     "td": 12,
+     "first_down": 77,
+     "fg": 1,
+     "punt": 20,
+     "turnover": 16,
+     "other": 10
+    }
+   },
+   "defense": {
+    "series": 133,
+    "converted": 84,
+    "conversion_rate": 0.6316,
+    "chains_moved_on": {
+     "1st": 25,
+     "2nd": 27,
+     "3rd": 27,
+     "4th": 5,
+     "none": 49
+    },
+    "results": {
+     "td": 13,
+     "first_down": 71,
+     "fg": 8,
+     "punt": 22,
+     "turnover": 15,
+     "other": 4
+    }
+   }
+  },
+  {
+   "team_id": "meacscsu",
+   "games": 7,
+   "offense": {
+    "series": 211,
+    "converted": 154,
+    "conversion_rate": 0.7299,
+    "chains_moved_on": {
+     "1st": 59,
+     "2nd": 53,
+     "3rd": 36,
+     "4th": 6,
+     "none": 57
+    },
+    "results": {
+     "td": 28,
+     "first_down": 126,
+     "fg": 11,
+     "punt": 34,
+     "turnover": 9,
+     "other": 3
+    }
+   },
+   "defense": {
+    "series": 164,
+    "converted": 89,
+    "conversion_rate": 0.5427,
+    "chains_moved_on": {
+     "1st": 23,
+     "2nd": 26,
+     "3rd": 34,
+     "4th": 6,
+     "none": 75
+    },
+    "results": {
+     "td": 12,
+     "first_down": 77,
+     "fg": 4,
+     "punt": 44,
+     "turnover": 13,
+     "other": 14
+    }
+   }
+  },
+  {
+   "team_id": "swacaamu",
+   "games": 9,
+   "offense": {
+    "series": 271,
+    "converted": 196,
+    "conversion_rate": 0.7232,
+    "chains_moved_on": {
+     "1st": 68,
+     "2nd": 80,
+     "3rd": 45,
+     "4th": 3,
+     "none": 75
+    },
+    "results": {
+     "td": 43,
+     "first_down": 153,
+     "fg": 9,
+     "punt": 38,
+     "turnover": 15,
+     "other": 13
+    }
+   },
+   "defense": {
+    "series": 239,
+    "converted": 148,
+    "conversion_rate": 0.6192,
+    "chains_moved_on": {
+     "1st": 36,
+     "2nd": 57,
+     "3rd": 46,
+     "4th": 9,
+     "none": 91
+    },
+    "results": {
+     "td": 25,
+     "first_down": 123,
+     "fg": 11,
+     "punt": 52,
+     "turnover": 21,
+     "other": 7
+    }
+   }
+  },
+  {
+   "team_id": "swacalc",
+   "games": 8,
+   "offense": {
+    "series": 254,
+    "converted": 203,
+    "conversion_rate": 0.7992,
+    "chains_moved_on": {
+     "1st": 81,
+     "2nd": 69,
+     "3rd": 45,
+     "4th": 8,
+     "none": 51
+    },
+    "results": {
+     "td": 46,
+     "first_down": 157,
+     "fg": 5,
+     "punt": 25,
+     "turnover": 12,
+     "other": 9
+    }
+   },
+   "defense": {
+    "series": 233,
+    "converted": 175,
+    "conversion_rate": 0.7511,
+    "chains_moved_on": {
+     "1st": 50,
+     "2nd": 65,
+     "3rd": 55,
+     "4th": 5,
+     "none": 58
+    },
+    "results": {
+     "td": 37,
+     "first_down": 138,
+     "fg": 10,
+     "punt": 25,
+     "turnover": 13,
+     "other": 10
+    }
+   }
+  },
+  {
+   "team_id": "swacasu",
+   "games": 9,
+   "offense": {
+    "series": 230,
+    "converted": 152,
+    "conversion_rate": 0.6609,
+    "chains_moved_on": {
+     "1st": 50,
+     "2nd": 60,
+     "3rd": 38,
+     "4th": 4,
+     "none": 78
+    },
+    "results": {
+     "td": 23,
+     "first_down": 129,
+     "fg": 11,
+     "punt": 37,
+     "turnover": 19,
+     "other": 11
+    }
+   },
+   "defense": {
+    "series": 238,
+    "converted": 160,
+    "conversion_rate": 0.6723,
+    "chains_moved_on": {
+     "1st": 44,
+     "2nd": 62,
+     "3rd": 47,
+     "4th": 7,
+     "none": 78
+    },
+    "results": {
+     "td": 25,
+     "first_down": 135,
+     "fg": 13,
+     "punt": 33,
+     "turnover": 23,
+     "other": 9
+    }
+   }
+  },
+  {
+   "team_id": "swacbcu",
+   "games": 9,
+   "offense": {
+    "series": 240,
+    "converted": 148,
+    "conversion_rate": 0.6167,
+    "chains_moved_on": {
+     "1st": 37,
+     "2nd": 56,
+     "3rd": 46,
+     "4th": 9,
+     "none": 92
+    },
+    "results": {
+     "td": 22,
+     "first_down": 126,
+     "fg": 6,
+     "punt": 54,
+     "turnover": 25,
+     "other": 7
+    }
+   },
+   "defense": {
+    "series": 247,
+    "converted": 166,
+    "conversion_rate": 0.6721,
+    "chains_moved_on": {
+     "1st": 65,
+     "2nd": 57,
+     "3rd": 41,
+     "4th": 3,
+     "none": 81
+    },
+    "results": {
+     "td": 37,
+     "first_down": 129,
+     "fg": 8,
+     "punt": 44,
+     "turnover": 17,
+     "other": 12
+    }
+   }
+  },
+  {
+   "team_id": "swacfamu",
+   "games": 9,
+   "offense": {
+    "series": 228,
+    "converted": 131,
+    "conversion_rate": 0.5746,
+    "chains_moved_on": {
+     "1st": 43,
+     "2nd": 53,
+     "3rd": 31,
+     "4th": 3,
+     "none": 98
+    },
+    "results": {
+     "td": 20,
+     "first_down": 111,
+     "fg": 13,
+     "punt": 46,
+     "turnover": 30,
+     "other": 8
+    }
+   },
+   "defense": {
+    "series": 262,
+    "converted": 180,
+    "conversion_rate": 0.687,
+    "chains_moved_on": {
+     "1st": 53,
+     "2nd": 65,
+     "3rd": 56,
+     "4th": 6,
+     "none": 82
+    },
+    "results": {
+     "td": 30,
+     "first_down": 150,
+     "fg": 7,
+     "punt": 44,
+     "turnover": 17,
+     "other": 14
+    }
+   }
+  },
+  {
+   "team_id": "swacgsu",
+   "games": 8,
+   "offense": {
+    "series": 208,
+    "converted": 147,
+    "conversion_rate": 0.7067,
+    "chains_moved_on": {
+     "1st": 37,
+     "2nd": 55,
+     "3rd": 47,
+     "4th": 8,
+     "none": 61
+    },
+    "results": {
+     "td": 30,
+     "first_down": 117,
+     "fg": 9,
+     "punt": 34,
+     "turnover": 13,
+     "other": 5
+    }
+   },
+   "defense": {
+    "series": 229,
+    "converted": 167,
+    "conversion_rate": 0.7293,
+    "chains_moved_on": {
+     "1st": 55,
+     "2nd": 62,
+     "3rd": 39,
+     "4th": 11,
+     "none": 62
+    },
+    "results": {
+     "td": 36,
+     "first_down": 131,
+     "fg": 6,
+     "punt": 33,
+     "turnover": 14,
+     "other": 9
+    }
+   }
+  },
+  {
+   "team_id": "swacjsu",
+   "games": 8,
+   "offense": {
+    "series": 235,
+    "converted": 160,
+    "conversion_rate": 0.6809,
+    "chains_moved_on": {
+     "1st": 47,
+     "2nd": 60,
+     "3rd": 45,
+     "4th": 8,
+     "none": 75
+    },
+    "results": {
+     "td": 32,
+     "first_down": 128,
+     "fg": 7,
+     "punt": 44,
+     "turnover": 13,
+     "other": 11
+    }
+   },
+   "defense": {
+    "series": 207,
+    "converted": 129,
+    "conversion_rate": 0.6232,
+    "chains_moved_on": {
+     "1st": 37,
+     "2nd": 39,
+     "3rd": 49,
+     "4th": 4,
+     "none": 78
+    },
+    "results": {
+     "td": 25,
+     "first_down": 104,
+     "fg": 6,
+     "punt": 46,
+     "turnover": 20,
+     "other": 6
+    }
+   }
+  },
+  {
+   "team_id": "swacmvsu",
+   "games": 8,
+   "offense": {
+    "series": 203,
+    "converted": 112,
+    "conversion_rate": 0.5517,
+    "chains_moved_on": {
+     "1st": 37,
+     "2nd": 34,
+     "3rd": 38,
+     "4th": 3,
+     "none": 91
+    },
+    "results": {
+     "td": 19,
+     "first_down": 93,
+     "fg": 7,
+     "punt": 57,
+     "turnover": 16,
+     "other": 11
+    }
+   },
+   "defense": {
+    "series": 221,
+    "converted": 149,
+    "conversion_rate": 0.6742,
+    "chains_moved_on": {
+     "1st": 47,
+     "2nd": 62,
+     "3rd": 34,
+     "4th": 5,
+     "none": 73
+    },
+    "results": {
+     "td": 34,
+     "first_down": 115,
+     "fg": 12,
+     "punt": 39,
+     "turnover": 15,
+     "other": 6
+    }
+   }
+  },
+  {
+   "team_id": "swacpvamu",
+   "games": 8,
+   "offense": {
+    "series": 222,
+    "converted": 157,
+    "conversion_rate": 0.7072,
+    "chains_moved_on": {
+     "1st": 51,
+     "2nd": 50,
+     "3rd": 49,
+     "4th": 7,
+     "none": 65
+    },
+    "results": {
+     "td": 29,
+     "first_down": 128,
+     "fg": 9,
+     "punt": 33,
+     "turnover": 15,
+     "other": 8
+    }
+   },
+   "defense": {
+    "series": 195,
+    "converted": 122,
+    "conversion_rate": 0.6256,
+    "chains_moved_on": {
+     "1st": 33,
+     "2nd": 42,
+     "3rd": 44,
+     "4th": 3,
+     "none": 73
+    },
+    "results": {
+     "td": 19,
+     "first_down": 103,
+     "fg": 4,
+     "punt": 41,
+     "turnover": 19,
+     "other": 9
+    }
+   }
+  },
+  {
+   "team_id": "swacsu",
+   "games": 9,
+   "offense": {
+    "series": 249,
+    "converted": 183,
+    "conversion_rate": 0.7349,
+    "chains_moved_on": {
+     "1st": 42,
+     "2nd": 61,
+     "3rd": 74,
+     "4th": 6,
+     "none": 66
+    },
+    "results": {
+     "td": 32,
+     "first_down": 151,
+     "fg": 5,
+     "punt": 33,
+     "turnover": 16,
+     "other": 12
+    }
+   },
+   "defense": {
+    "series": 226,
+    "converted": 156,
+    "conversion_rate": 0.6903,
+    "chains_moved_on": {
+     "1st": 54,
+     "2nd": 61,
+     "3rd": 31,
+     "4th": 10,
+     "none": 70
+    },
+    "results": {
+     "td": 29,
+     "first_down": 127,
+     "fg": 8,
+     "punt": 34,
+     "turnover": 19,
+     "other": 9
+    }
+   }
+  },
+  {
+   "team_id": "swactsu",
+   "games": 9,
+   "offense": {
+    "series": 222,
+    "converted": 146,
+    "conversion_rate": 0.6577,
+    "chains_moved_on": {
+     "1st": 40,
+     "2nd": 53,
+     "3rd": 44,
+     "4th": 9,
+     "none": 76
+    },
+    "results": {
+     "td": 27,
+     "first_down": 119,
+     "fg": 9,
+     "punt": 41,
+     "turnover": 17,
+     "other": 9
+    }
+   },
+   "defense": {
+    "series": 255,
+    "converted": 191,
+    "conversion_rate": 0.749,
+    "chains_moved_on": {
+     "1st": 66,
+     "2nd": 67,
+     "3rd": 52,
+     "4th": 6,
+     "none": 64
+    },
+    "results": {
+     "td": 39,
+     "first_down": 152,
+     "fg": 7,
+     "punt": 39,
+     "turnover": 10,
+     "other": 8
+    }
+   }
+  },
+  {
+   "team_id": "swacuapb",
+   "games": 8,
+   "offense": {
+    "series": 201,
+    "converted": 143,
+    "conversion_rate": 0.7114,
+    "chains_moved_on": {
+     "1st": 45,
+     "2nd": 54,
+     "3rd": 40,
+     "4th": 4,
+     "none": 58
+    },
+    "results": {
+     "td": 31,
+     "first_down": 112,
+     "fg": 8,
+     "punt": 30,
+     "turnover": 13,
+     "other": 7
+    }
+   },
+   "defense": {
+    "series": 236,
+    "converted": 161,
+    "conversion_rate": 0.6822,
+    "chains_moved_on": {
+     "1st": 48,
+     "2nd": 58,
+     "3rd": 48,
+     "4th": 7,
+     "none": 75
+    },
+    "results": {
+     "td": 21,
+     "first_down": 140,
+     "fg": 11,
+     "punt": 37,
+     "turnover": 18,
+     "other": 9
+    }
+   }
+  }
+ ]
+}

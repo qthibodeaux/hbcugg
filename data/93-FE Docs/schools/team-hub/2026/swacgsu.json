@@ -1,0 +1,452 @@
+{
+  "team_id": "swacgsu",
+  "season": 2026,
+  "season_state": "complete",
+  "as_of_week": 13,
+  "generated_at": "2026-11-29T05:17:24-06:00",
+  "header": {
+    "conference": "SWAC",
+    "division": "West",
+    "division_label": "SWAC WEST",
+    "season": 2026,
+    "team_abbreviation": "GRAM",
+    "school_name": "Grambling State University",
+    "avg_par": 7.7,
+    "roster_count": 101,
+    "transfer_count": 49,
+    "transfer_rate": 48.5,
+    "upperclass_pct": 32.7
+  },
+  "conference_record": {
+    "conference_label": "3-5",
+    "conference_wins": 3,
+    "conference_losses": 5,
+    "overall_label": "5-6",
+    "overall_wins": 5,
+    "overall_losses": 6,
+    "overall_ties": 0,
+    "division_rank": "5th - SWAC West",
+    "last_5": [
+      {
+        "week": 7,
+        "result": "L",
+        "home_away": "away",
+        "opponent_id": "swacaamu",
+        "opponent_short": "AAMU",
+        "score_team": 31,
+        "score_opponent": 61,
+        "score": "L 31-61",
+        "game_path_id": "gsuaamu26"
+      },
+      {
+        "week": 9,
+        "result": "L",
+        "home_away": "away",
+        "opponent_id": "swactsu",
+        "opponent_short": "TXSO",
+        "score_team": 20,
+        "score_opponent": 23,
+        "score": "L 20-23",
+        "game_path_id": "gsutsu26"
+      },
+      {
+        "week": 10,
+        "result": "L",
+        "home_away": "home",
+        "opponent_id": "swacuapb",
+        "opponent_short": "UAPB",
+        "score_team": 32,
+        "score_opponent": 35,
+        "score": "L 32-35",
+        "game_path_id": "uapbgsu26"
+      },
+      {
+        "week": 11,
+        "result": "W",
+        "home_away": "away",
+        "opponent_id": "swacbcu",
+        "opponent_short": "BCU",
+        "score_team": 32,
+        "score_opponent": 21,
+        "score": "W 32-21",
+        "game_path_id": "gsubcu26"
+      },
+      {
+        "week": 13,
+        "result": "L",
+        "home_away": "away",
+        "opponent_id": "swacsu",
+        "opponent_short": "SOU",
+        "score_team": 29,
+        "score_opponent": 31,
+        "score": "L 29-31",
+        "game_path_id": "gsusu26"
+      }
+    ]
+  },
+  "previous_game": {
+    "game_id": "GRAMSU28112026",
+    "game_path_id": "gsusu26",
+    "week": 13,
+    "date": "2026-11-28",
+    "opponent_id": "swacsu",
+    "opponent_name": "Southern",
+    "result": "L",
+    "score_team": 29,
+    "score_opponent": 31,
+    "score": "L 29-31",
+    "venue": {
+      "stadium_name": "Caesars Superdome",
+      "venue_label": "Bayou Classic",
+      "city": "New Orleans",
+      "neutral_site_name": "Bayou Classic"
+    },
+    "tag": "Bayou Classic",
+    "headline": "L 29-31 vs SOU",
+    "is_rivalry": false,
+    "is_homecoming": false,
+    "is_conference_championship": false,
+    "is_celebration_bowl": false,
+    "win_probability": 0.4694
+  },
+  "next_game": null,
+  "season_summary": {
+    "headline": "Finished 5-6, 5th - SWAC West.",
+    "record": "5-6",
+    "wins": 5,
+    "losses": 6,
+    "conference_record": "3-5",
+    "conference_wins": 3,
+    "conference_losses": 5,
+    "division_finish": "5th - SWAC West",
+    "avg_par": 7.7,
+    "games_played": 11
+  },
+  "coach_carousel": [
+    {
+      "coach_id": "PERS_00004567",
+      "name": "Mickey Joseph",
+      "role": "Head Coach",
+      "role_title": "Head Coach",
+      "role_group": "head_coach",
+      "image_url": "https://gsutigers.com/images/2024/2/19/Mickey_Joseph.jpg",
+      "tenure_year": 3,
+      "metric": {
+        "key": "net_epa_yoy",
+        "label": "NET EPA YoY",
+        "value": 0.0291,
+        "display": "+0.03",
+        "scope": "vs 2025",
+        "higher_is_better": true,
+        "is_improvement": true,
+        "direction": "up"
+      }
+    },
+    {
+      "coach_id": "PERS_00004568",
+      "name": "Jason Rollins",
+      "role": "Defensive Coordinator",
+      "role_title": "Defensive Coordinator",
+      "role_group": "coordinator",
+      "image_url": "https://gsutigers.com/images/2024/2/22/Jason_Rollins.jpg",
+      "tenure_year": 3,
+      "metric": {
+        "key": "def_epa_yoy",
+        "label": "DEF EPA YoY",
+        "value": -0.2523,
+        "display": "-0.25",
+        "scope": "vs 2025",
+        "higher_is_better": true,
+        "is_improvement": false,
+        "direction": "down"
+      }
+    }
+  ],
+  "unit_carousel": {
+    "scope": "conference",
+    "scope_total": 18,
+    "available_units": [
+      "passing",
+      "rushing",
+      "defensive_havoc",
+      "efficiency",
+      "special_teams"
+    ],
+    "slides": [
+      {
+        "unit": "passing",
+        "label": "Passing Production",
+        "metrics": [
+          {
+            "key": "completion_pct",
+            "label": "COMP %",
+            "value": 57.5,
+            "display": "57.5%",
+            "rank": 8,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "pass_yards_per_game",
+            "label": "PASS YDS/GM",
+            "value": 215.6,
+            "display": "215.6",
+            "rank": 5,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "pass_touchdowns_per_game",
+            "label": "PASS TD/GM",
+            "value": 2.25,
+            "display": "2.25",
+            "rank": 2,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "interceptions_per_game",
+            "label": "INT/GM",
+            "value": 0.5,
+            "display": "0.50",
+            "rank": 3,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          }
+        ]
+      },
+      {
+        "unit": "rushing",
+        "label": "Rushing Production",
+        "metrics": [
+          {
+            "key": "rush_yards_per_game",
+            "label": "RUSH YDS/GM",
+            "value": 174.1,
+            "display": "174.1",
+            "rank": 10,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "rush_touchdowns_per_game",
+            "label": "RUSH TD/GM",
+            "value": 1.5,
+            "display": "1.50",
+            "rank": 12,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "stuff_rate",
+            "label": "STUFF RATE",
+            "value": 16.49,
+            "display": "16.5%",
+            "rank": 3,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          },
+          {
+            "key": "power_success_rate",
+            "label": "POWER SUCC %",
+            "value": 72.92,
+            "display": "72.9%",
+            "rank": 4,
+            "tied": true,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "defensive_havoc",
+        "label": "Defensive Havoc",
+        "metrics": [
+          {
+            "key": "havoc_rate_forced",
+            "label": "HAVOC FORCED",
+            "value": 17.63,
+            "display": "17.6%",
+            "rank": 7,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "havoc_rate_allowed",
+            "label": "HAVOC ALLOWED",
+            "value": 16.7,
+            "display": "16.7%",
+            "rank": 10,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": false
+          },
+          {
+            "key": "sacks_per_game",
+            "label": "SACKS/GM",
+            "value": 2.625,
+            "display": "2.62",
+            "rank": 3,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "turnovers_forced_per_game",
+            "label": "TO FORCED/GM",
+            "value": 1.25,
+            "display": "1.25",
+            "rank": 12,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "efficiency",
+        "label": "Offensive Efficiency",
+        "metrics": [
+          {
+            "key": "success_rate",
+            "label": "SUCCESS RATE",
+            "value": 42.64,
+            "display": "42.6%",
+            "rank": 10,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "epa_per_play",
+            "label": "EPA/PLAY",
+            "value": 0.119,
+            "display": "+0.12",
+            "rank": 4,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "third_down_conversion_rate",
+            "label": "3RD DOWN %",
+            "value": 42.7,
+            "display": "42.7%",
+            "rank": 5,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "red_zone_td_rate",
+            "label": "RZ TD %",
+            "value": 67.1,
+            "display": "67.1%",
+            "rank": 13,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      },
+      {
+        "unit": "special_teams",
+        "label": "Special Teams",
+        "metrics": [
+          {
+            "key": "field_goal_pct",
+            "label": "FG %",
+            "value": 76.9,
+            "display": "76.9%",
+            "rank": 7,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "punt_avg_gross",
+            "label": "PUNT AVG",
+            "value": 41.4,
+            "display": "41.4",
+            "rank": 3,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "kickoff_touchback_rate",
+            "label": "TOUCHBACK %",
+            "value": 31.4,
+            "display": "31.4%",
+            "rank": 6,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          },
+          {
+            "key": "kickoff_return_avg",
+            "label": "KO RET AVG",
+            "value": 27.6,
+            "display": "27.6",
+            "rank": 1,
+            "tied": false,
+            "total": 18,
+            "higher_is_better": true
+          }
+        ]
+      }
+    ]
+  },
+  "top_stat": {
+    "unit": "special_teams",
+    "key": "kickoff_return_avg",
+    "label": "KO RET AVG",
+    "value": 27.6,
+    "display": "27.6",
+    "rank": 1,
+    "total": 18,
+    "sentence": "Kickoff return average"
+  },
+  "star_impact": {
+    "person_id": "PERS_00013586",
+    "full_name": "Lonell Cunningham",
+    "last_name": "Cunningham",
+    "position": "DB",
+    "class_year": "Fr.",
+    "image_url": "https://gsutigers.com/images/2026/7/7/Lonell_Cunningham_.jpg",
+    "from_game": {
+      "game_id": "GRAMSU28112026",
+      "game_path_id": "gsusu26",
+      "week": 13,
+      "opponent_name": "Southern",
+      "result": "L",
+      "score": "L 29-31"
+    },
+    "game_par": 20.84,
+    "season_par": 32.95,
+    "par_per_game": 4.71,
+    "stat_line": [
+      {
+        "label": "FF",
+        "value": "1"
+      },
+      {
+        "label": "FR",
+        "value": "1"
+      },
+      {
+        "label": "TKL",
+        "value": "8"
+      }
+    ],
+    "profile_url": "/player/PERS_00013586"
+  }
+}
